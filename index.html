@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セスナ172 コックピット教室</title>
+<meta name="claude:search" content="セスナ172Sのアナログ計器（基本6計器とエンジン計器）を、スライダーで針を動かしながら読み方としくみを学べる中高生向けの学習アプリ。実機風の黒い計器盤をタップすると、日本語と英語の解説、色帯の数値、注意点が表示される。フライトシミュレーターの計器パネルや操縦教本に近い内容。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#14181d,#e6eaee);--mute:light-dark(#55606b,#9ca7b2);--line:light-dark(#e1e5ea,#262c32);--blue:light-dark(#1f6fd1,#62adff);--pan:#25282c;--dink:#eef1f4;--dmute:#adb7c1;--sel:#62b4ff;--ps:#4aa3ff;--vac:#3fc8ad;--ele:#f2c94c;--eng:#ff8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.en,.num{font-family:B612,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c4045"/><stop offset="1" stop-color="#2a2d31"/></linearGradient>
+<radialGradient id="bez" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#5a5e63"/><stop offset="1" stop-color="#1a1c1e"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16529a"/><stop offset="1" stop-color="#4b9be2"/></linearGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83512a"/><stop offset="1" stop-color="#4a2c13"/></linearGradient>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#f3f2ec"/><rect x="3" width="3" height="6" fill="#111"/></pattern>
+<clipPath id="aic"><circle cx="100" cy="100" r="70"/></clipPath>
+</defs>
+</svg>
+
+<style>
+.top{background:linear-gradient(light-dark(#1f66c2,#0b2240),light-dark(#5aa2ea,#18406f));color:#fff;padding-bottom:18px}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:.01em}
+.top p{margin:10px 0 0;max-width:46em;color:#e9f2fd}
+.links{display:flex;gap:8px;margin-top:18px;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.links a:hover{background:rgba(255,255,255,.15)}
+</style>
+<header class="band top">
+<div class="in">
+<h1>セスナ172 コックピット教室</h1>
+<p>操縦席のアナログ計器を、針を動かしながら読み解こう。計器をタップすると、読み方・しくみ・注意点が出てくる。目盛りの数値はセスナ172S（アナログ計器版）の公開資料にもとづいている。</p>
+<nav class="links scroll" aria-label="ページ内リンク"><a href="#panel-area">計器パネル</a><a href="#vspeed">172Sの速度</a><a href="#links-sys">計器のつながり</a><a href="#scan-sec">計器の見回し方</a><a href="#next-up">これから追加</a></nav>
+</div>
+</header>
+
+<style>
+.deck{background:var(--pan);color:var(--dink)}
+.dgrid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.dgrid{grid-template-columns:minmax(0,600px) minmax(0,1fr)}.pcol{position:sticky;top:12px;align-self:start}}
+.panel{background:linear-gradient(#3a3d42,#2e3135);border-radius:16px;padding:14px 14px 12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -3px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35)}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dmute);padding:2px 4px 8px}
+.strip.mid{border-top:1px solid #4a4e54;margin-top:6px;padding-top:10px}
+.lamp{font-family:B612,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;padding:4px 10px;border-radius:4px;background:#1a1b1d;color:#4b3434;border:1px solid #111}
+.lamp.on{background:#e5322d;color:#fff;box-shadow:0 0 14px rgba(229,50,45,.7)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+.ins{background:none;border:0;padding:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:18px;transition:opacity .25s}
+.ins svg{width:100%;height:auto;display:block;border-radius:16px;transition:box-shadow .2s}
+.ins span{font-size:13px;color:var(--dmute);line-height:1.3;text-align:center}
+.ins.sel svg{box-shadow:0 0 0 3px var(--sel),0 0 18px rgba(98,180,255,.55)}
+.ins.sel span{color:#fff}
+.ins.scan svg{box-shadow:0 0 0 4px #fff,0 0 26px rgba(255,255,255,.7)}
+.panel[data-sys] .ins{opacity:.28}
+.panel[data-sys=ps] .ins.ps,.panel[data-sys=vac] .ins.vac,.panel[data-sys=ele] .ins.ele,.panel[data-sys=eng] .ins.eng{opacity:1}
+.panel[data-sys=ps] .ins.ps svg{box-shadow:0 0 0 3px var(--ps)}.panel[data-sys=vac] .ins.vac svg{box-shadow:0 0 0 3px var(--vac)}.panel[data-sys=ele] .ins.ele svg{box-shadow:0 0 0 3px var(--ele)}.panel[data-sys=eng] .ins.eng svg{box-shadow:0 0 0 3px var(--eng)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.tools b{font-size:13px;font-weight:400;color:var(--dmute);margin-right:2px}
+.tb{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #4d5258;background:#30343a;color:var(--dink);font-size:14px}
+.tb:hover{background:#3a3f46}
+.tb[aria-pressed=true]{background:var(--c,#62b4ff);color:#111;border-color:transparent;font-weight:700}
+.tb.ps{--c:var(--ps)}.tb.vac{--c:var(--vac)}.tb.ele{--c:var(--ele)}.tb.eng{--c:var(--eng)}
+.note{font-size:14px;color:var(--dmute);margin:10px 2px 0;min-height:1.7em}
+.sample{font-size:13px;color:var(--dmute);margin:8px 2px 0}
+@media(max-width:420px){.grid3{gap:6px}.ins span{font-size:13px}.panel{padding:10px 8px}}
+</style>
+<style>
+.info h2{font-size:clamp(28px,3.4vw,38px)}
+.ihead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ihead p{margin:6px 0 0;color:var(--dmute)}
+.chip{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;color:#111;font-weight:700;white-space:nowrap}
+.chip.ps{background:var(--ps)}.chip.vac{background:var(--vac)}.chip.ele{background:var(--ele)}.chip.eng{background:var(--eng)}
+.iwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;margin-top:18px;align-items:start}
+#big{width:100%;max-width:320px;height:auto;display:block;margin:0 auto;border-radius:18px}
+.ctl{margin-bottom:6px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--dmute)}
+.ctl output{font-family:B612,Arial,sans-serif;color:#fff;font-weight:700}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sel)}
+.qb{margin:2px 0 10px}
+#read{margin:10px 0 0;display:grid;gap:6px}
+#read div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #3d4248;padding-top:6px;font-size:14px}
+#read dt{color:var(--dmute)}#read dd{margin:0;text-align:right;font-weight:700}
+.st{display:inline-block;padding:2px 10px;border-radius:6px;font-size:13px;font-weight:700}
+.c-w{background:#f3f2ec;color:#111}.c-g{background:#2fae4e;color:#fff}.c-y{background:#f2c230;color:#111}.c-r{background:#e5322d;color:#fff}.c-n{background:#4a4f56;color:#fff}
+.ibody{margin-top:22px;max-width:44em}
+.ibody h3{font-size:18px;margin:22px 0 6px;color:#fff}
+.ibody p,.ibody ul{margin:0;color:#dfe4e9}
+.ibody ul{padding-left:1.2em}.ibody li{margin:4px 0}
+.ibody strong{color:#fff}
+.ibody table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.ibody th{text-align:left;color:var(--dmute);font-weight:400;border-bottom:1px solid #4a4f56;padding:6px 8px 6px 0}
+.ibody td{border-bottom:1px solid #3a3f45;padding:8px 8px 8px 0;vertical-align:top}
+.sw{display:inline-block;width:26px;height:10px;border-radius:3px;margin-top:6px}
+.sw.w{background:#f3f2ec}.sw.g{background:#2fae4e}.sw.y{background:#f2c230}.sw.r{background:#e5322d;height:14px;width:5px;margin-left:10px}.sw.g2{background:#2fae4e;height:6px;margin-top:8px}.sw.g3{background:#2fae4e;height:3px;margin-top:9px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+</style>
+<main>
+<section class="band deck" id="panel-area" aria-label="計器パネル">
+<div class="in dgrid">
+<div class="pcol">
+<div class="panel" id="panel">
+<div class="strip"><span>基本6計器（シックスパック）</span><span class="en">C172S ANALOG</span></div>
+<div class="grid3" id="g-flight"></div>
+<div class="strip mid"><span>エンジン計器</span><span class="lamp" id="lamp" title="油圧警告灯">OIL PRESS</span></div>
+<div class="grid3" id="g-eng"></div>
+</div>
+<div class="tools" role="group" aria-label="系統で色分け">
+<b>系統で見る</b>
+<button class="tb ps" data-sys="ps" aria-pressed="false">ピトー静圧系</button>
+<button class="tb vac" data-sys="vac" aria-pressed="false">真空系</button>
+<button class="tb ele" data-sys="ele" aria-pressed="false">電気</button>
+<button class="tb eng" data-sys="eng" aria-pressed="false">エンジン</button>
+</div>
+<div class="tools">
+<button class="tb" id="scanbtn">スキャンを再生</button>
+<button class="tb" id="reset">最初の状態に戻す</button>
+</div>
+<p class="note" id="sysnote">計器をタップすると右（スマホでは下）に解説が出る。</p>
+<p class="sample">最初の表示は、高度4,500ftを巡航中の一例（学習用の値）。</p>
+</div>
+
+<article class="info" id="info">
+<div class="ihead"><div><h2 id="iname">速度計</h2><p id="ien" class="en">Airspeed Indicator</p></div><span id="isys" class="chip ps">ピトー静圧系</span></div>
+<div class="iwrap">
+<svg id="big" viewBox="0 0 200 200" role="img" aria-label="選んだ計器の拡大表示"></svg>
+<div><div id="ctrls"></div><dl id="read"></dl></div>
+</div>
+<div class="ibody" id="ibody"></div>
+<nav class="pn" aria-label="計器の切り替え"><button class="tb" id="prev">← 前の計器</button><button class="tb" id="next">次の計器 →</button></nav>
+</article>
+</div>
+</section>
+
+<style>
+.sec h2{font-size:clamp(28px,3.6vw,40px)}
+.lead{max-width:44em;color:var(--mute);margin:10px 0 0}
+.track{position:relative;height:46px;margin:26px 0 4px}
+.track i{position:absolute;display:block;border-radius:3px}
+.axis{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.vrows{margin-top:22px;display:grid;gap:4px}
+.vr{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.vr .k{font-family:B612,Arial,sans-serif;font-weight:700;font-size:17px}
+.vr .k small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.vbar{position:relative;height:26px;background:light-dark(#eef3f9,#1a2027);border-radius:6px}
+.vbar b{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:light-dark(#fff,#06121f);font-weight:700;font-family:B612,Arial,sans-serif;font-size:14px;white-space:nowrap}
+.vr p{grid-column:2;margin:0;font-size:14px;color:var(--mute)}
+.mini{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section class="band sec" id="vspeed">
+<div class="in">
+<h2>色帯の境目には、決まった速度がある</h2>
+<p class="lead">速度計の白・緑・黄・赤の境目は、それぞれ意味のある速度（V速度）。172Sの主な速度を、速度計と同じ色帯の上に並べた。単位はすべてノット（指示対気速度、KIAS）。</p>
+<div class="track" id="track" aria-hidden="true"></div>
+<div class="axis" id="axis" aria-hidden="true"></div>
+<div class="vrows" id="vrows"></div>
+<p class="mini">進入（着陸に向かって降りていくとき）の速度の目安は、フラップを上げて65〜75kt、フラップ30°で60〜70kt。Va（設計運動速度）は重さで変わり、2,200lbでは98kt、1,900lbでは90kt。</p>
+</div>
+</section>
+
+<style>
+.sys{margin-top:22px;display:grid;gap:0}
+.sr{display:grid;grid-template-columns:minmax(0,15em) 28px minmax(0,1fr);gap:8px 14px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.sr .src b{display:block;font-size:17px}
+.sr .src small{color:var(--mute);font-size:13px}
+.sr .ar{font-size:22px;color:var(--mute);text-align:center}
+.sr .to{display:flex;flex-wrap:wrap;gap:8px}
+.sr .to button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--c);background:transparent;color:var(--ink);font-size:15px}
+.sr .to button:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.sr .fail{grid-column:1/-1;font-size:14px;color:var(--mute);margin:0}
+.sr .fail::before{content:"故障すると：";color:var(--ink);font-weight:700}
+@media(max-width:600px){.sr{grid-template-columns:minmax(0,1fr)}.sr .ar{display:none}}
+</style>
+<section class="band sec" id="links-sys" style="background:light-dark(#f4f8fd,#13181e)">
+<div class="in">
+<h2>計器は4つの「元」から情報をもらう</h2>
+<p class="lead">どの計器がどこから動く力や情報をもらっているかを知っておくと、1つが壊れたときに、ほかのどの計器を信じればよいかがわかる。名前を押すとパネルでその計器を開く。</p>
+<div class="sys" id="sys"></div>
+</div>
+</section>
+
+<style>
+.scan2{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center;margin-top:20px}
+@media(min-width:820px){.scan2{grid-template-columns:minmax(0,1fr) minmax(0,360px)}}
+.scan2 ol{margin:0;padding-left:1.4em}.scan2 li{margin:6px 0}
+#scanfig{width:100%;max-width:360px;display:block;margin:0 auto}
+</style>
+<section class="band sec" id="scan-sec">
+<div class="in">
+<h2>姿勢指示器を中心に見回す</h2>
+<div class="scan2">
+<div>
+<p class="lead" style="margin-top:0">パイロットは1つの計器をじっと見続けない。姿勢指示器（AI）を中心にして、ほかの計器へちらっと目を移しては中心に戻る。これを放射状のスキャン（ラジアルスキャン）という。</p>
+<ol>
+<li>姿勢指示器で、機首の角度と傾きを決める</li>
+<li>速度計・高度計・昇降計で、その結果を確かめる</li>
+<li>方向指示器と旋回計で、向きと旋回の具合を確かめる</li>
+<li>ときどきエンジン計器も見回して、異常がないか確かめる</li>
+</ol>
+<p><button class="tb" id="scanbtn2" style="background:var(--blue);color:#fff;border:0;margin-top:12px">パネルでスキャンを再生</button></p>
+</div>
+<svg id="scanfig" viewBox="0 0 300 210" role="img" aria-label="姿勢指示器を中心に、ほかの5つの計器へ矢印が伸びる図"></svg>
+</div>
+</div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:22px;border-top:3px solid var(--blue)}
+.steps div{padding:14px 16px 14px 0}
+.steps b{display:block;font-size:16px}
+.steps span{font-size:14px;color:var(--mute)}
+.steps .now b{color:var(--blue)}
+</style>
+<section class="band sec" id="next-up">
+<div class="in">
+<h2>これから追加する内容</h2>
+<div class="steps">
+<div class="now"><b>計器パネル（いまここ）</b><span>基本6計器とエンジン計器の読み方</span></div>
+<div><b>飛行の場面</b><span>離陸・上昇、水平飛行・旋回、降下・着陸で計器がどう動くか</span></div>
+<div><b>操縦装置</b><span>操縦輪・ラダー・スロットル・ミクスチャー・フラップ・トリム</span></div>
+<div><b>航空の基礎知識と用語集</b><span>揚力、気象、空のルール、無線の言葉</span></div>
+<div><b>写真と資格への道のり</b><span>実機の写真、自家用操縦士までの流れ、参考リンク</span></div>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer h2{font-size:18px;color:var(--ink);margin-bottom:6px}
+footer ul{margin:6px 0 0;padding-left:1.2em}footer li{margin:3px 0}
+footer a{color:var(--blue)}
+</style>
+<footer class="band">
+<div class="in">
+<h2>注意と出典</h2>
+<p>このアプリは学習用です。実際の飛行には、必ずその機体の飛行規程（POH/AFM）を使ってください。色帯や限界の数値はセスナ172S（アナログ計器版）の公開資料にもとづいています。計器の文字盤のデザインは学習用に描き起こしたもので、実機とは細部が異なります。</p>
+<ul>
+<li><a href="https://rotatepilot.com/guides/cessna-172-guide">Cessna 172 Skyhawk: specs, V-speeds（172S POHにもとづく速度と色帯）</a></li>
+<li><a href="https://www.pilotscafe.com/c172s-sp-skyhawk-orientation/">C172S (SP) Skyhawk Orientation（油圧の範囲と警告灯）</a></li>
+<li><a href="https://www.manualslib.com/manual/1447153/Cessna-172r.html?page=180">Cessna 172R 情報マニュアル（油温計・回転計の説明）</a></li>
+<li><a href="https://aircraftspruce.com/catalog/inpages/sliTach3.php">Aircraft Spruce 回転計一覧（172Sの3段の緑帯）</a></li>
+<li><a href="https://simtuts.com/type-rating/c172/fuel-system">C172S Fuel System（燃料タンクの容量と切り替えレバー）</a></li>
+<li><a href="https://www.data.jma.go.jp/haneda-airport/weather_topics/file/rjtt_wt20151030.pdf">東京航空地方気象台「WEATHER TOPICS」（QNHの説明）</a></li>
+<li><a href="https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf">FAA Pilot's Handbook of Aeronautical Knowledge 第8章 Flight Instruments（計器のしくみ・英語）</a></li>
+<li><a href="https://www.se.edu/aviation/wp-content/uploads/sites/4/2023/11/180hp-STC-POH-Supplement.pdf">180馬力エンジンの172の飛行規程追補（回転計の高度別の緑帯）</a></li>
+</ul>
+</div>
+</footer>
+
+<script>
+{
+const R=Math.PI/180,fx=n=>(+n).toFixed(1),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pt=(r,d,cx=100,cy=100)=>[cx+r*Math.sin(d*R),cy-r*Math.cos(d*R)];
+const W='#f3f2ec',RED='#e5322d',GRN='#2fae4e',YEL='#f2c230',ORG='#ff8a1f';
+const arc=(r,d1,d2,c,w,cx=100,cy=100)=>{if(d2<=d1)return'';const[a,b]=pt(r,d1,cx,cy),[x,y]=pt(r,d2,cx,cy);return `<path d="M${fx(a)} ${fx(b)}A${r} ${r} 0 ${d2-d1>180?1:0} 1 ${fx(x)} ${fx(y)}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
+const tk=(r1,r2,d,c=W,w=2,cx=100,cy=100)=>{const[a,b]=pt(r1,d,cx,cy),[x,y]=pt(r2,d,cx,cy);return `<line x1="${fx(a)}" y1="${fx(b)}" x2="${fx(x)}" y2="${fx(y)}" stroke="${c}" stroke-width="${w}"/>`};
+const tx=(x,y,s,z=12,o='')=>`<text x="${fx(x)}" y="${fx(y)}" font-size="${z}" ${o}>${s}</text>`;
+const tr=(r,d,s,z=12,o='',cx=100,cy=100)=>{const[x,y]=pt(r,d,cx,cy);return tx(x,y,s,z,o)};
+const poly=(p,c)=>`<polygon points="${p.map(q=>fx(q[0])+','+fx(q[1])).join(' ')}" fill="${c}"/>`;
+const ndl=(d,len,w,c=W,tail=12,cx=100,cy=100)=>poly([pt(tail,d+180,cx,cy),pt(w/2,d-90,cx,cy),pt(len,d,cx,cy),pt(w/2,d+90,cx,cy)],c);
+const tri=(r1,r2,d,s=3)=>poly([pt(r1,d),pt(r2,d-s),pt(r2,d+s)],W);
+const hub=(cx=100,cy=100,r=6)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#26282b" stroke="#585c61" stroke-width="1.5"/>`;
+const screw=(x,y,a)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#4d5156" stroke="#17191b"/>`+tk(-4.5,4.5,a,'#1b1d1f',1.6,x,y);
+const knob=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#3a3d41" stroke="#111" stroke-width="3" stroke-dasharray="2 2"/><circle cx="${x}" cy="${y}" r="7" fill="#2b2e31"/>`;
+const frame=(g,k)=>`<rect x="1" y="1" width="198" height="198" rx="16" fill="url(#plate)"/>${screw(13,13,30)}${screw(187,13,75)}${screw(13,187,120)}${screw(187,187,10)}<circle cx="100" cy="100" r="95" fill="url(#bez)"/><circle cx="100" cy="100" r="88" fill="#0b0c0d"/><g fill="${W}" font-family="B612,Arial,sans-serif" font-weight="700" text-anchor="middle" dominant-baseline="central">${g}</g>${k?knob(k[0],k[1]):''}<path d="M40 60A70 70 0 0 1 148 32" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10" stroke-linecap="round"/>`;
+
+/* 速度計 */
+const aA=v=>v<=40?v/40*20:20+(cl(v,40,200)-40)/160*320;
+function dASI(s){let g=arc(80,aA(48),aA(129),GRN,7)+arc(80,aA(129),aA(163),YEL,7)+arc(72,aA(40),aA(85),W,5)+tk(64,87,aA(163),RED,3.5);
+for(let v=40;v<=200;v+=5)g+=tk(v%10?80:74,87,aA(v),W,v%10?1.2:2.2);
+for(let v=40;v<=200;v+=20)g+=tr(57,aA(v),v,13);
+return frame(g+tx(100,74,'AIRSPEED',7)+tx(100,130,'KNOTS',8)+ndl(aA(cl(s.asi,0,200)),76,7,W,16)+hub())}
+
+/* 姿勢指示器 */
+function dAI(s){const k=2.4,p=cl(s.pitch,-25,25),b=cl(s.bank,-90,90);let lad='';
+for(const q of [5,10,15,20,-5,-10,-15,-20]){const y=100-q*k,l=Math.abs(q)%10?14:30;lad+=`<line x1="${100-l/2}" y1="${fx(y)}" x2="${100+l/2}" y2="${fx(y)}" stroke="${W}" stroke-width="1.6"/>`;if(!(Math.abs(q)%10))lad+=tx(100-l/2-9,y,Math.abs(q),8)+tx(100+l/2+9,y,Math.abs(q),8)}
+let g=`<g transform="rotate(${fx(-b)} 100 100)"><path d="M12 100A88 88 0 0 1 188 100Z" fill="#2f78c8"/><path d="M12 100A88 88 0 0 0 188 100Z" fill="#6b4220"/><g clip-path="url(#aic)"><g transform="translate(0 ${fx(p*k)})"><rect x="-100" y="-200" width="400" height="300" fill="url(#sky)"/><rect x="-100" y="100" width="400" height="300" fill="url(#gnd)"/><line x1="-100" y1="100" x2="300" y2="100" stroke="${W}" stroke-width="2"/>${lad}</g></g><polygon points="100,29 94,40 106,40" fill="${W}"/></g>`;
+for(const d of [-90,-60,-30,30,60,90])g+=tk(72,87,d,W,2.6);
+for(const d of [-20,-10,10,20])g+=tk(79,87,d,W,2);
+g+=tri(80,87,-45)+tri(80,87,45)+'<polygon points="100,22 94,12 106,12" fill="'+ORG+'"/>';
+g+=`<path d="M54 100H83L100 112L117 100H146" fill="none" stroke="${ORG}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="100" r="3.2" fill="${ORG}"/>`;
+return frame(g,[100,182])}
+
+/* 高度計 */
+const indAlt=s=>s.alt+(s.kset-s.qnh)*1000;
+function dALT(s){const ind=indAlt(s),m=(n,q)=>((n%q)+q)%q;let g='';
+for(let i=0;i<50;i++)g+=tk(i%5?80:73,87,i*7.2,W,i%5?1.2:2.2);
+for(let d=0;d<10;d++)g+=tr(63,d*36,d,16);
+g+=`<rect x="128" y="92" width="36" height="16" rx="2" fill="#000" stroke="#555"/>`+tx(146,100.5,s.kset.toFixed(2),9.5)+`<rect x="36" y="92" width="36" height="16" rx="2" fill="#000" stroke="#555"/>`+tx(54,100.5,Math.round(s.kset*33.8639),9.5);
+g+=`<rect x="88" y="58" width="24" height="11" fill="${ind<10000?'url(#hatch)':'#000'}" stroke="#555"/>`+tx(100,130,'100 FEET',7)+tx(100,141,'ALT',7);
+const d3=m(ind,100000)/100000*360,d2=m(ind,10000)/10000*360,d1=m(ind,1000)/1000*360;
+g+=tk(0,80,d3,W,1.4)+tri(86,76,d3,5)+ndl(d2,48,12,W,8)+ndl(d1,78,5,W,14)+hub();
+return frame(g,[30,170])}
+
+/* 旋回計 */
+function dTC(s){const a=cl(s.rate/3*18,-36,36),t=cl(s.ball,-1,1),u=(t*.92+1)/2,bx=(1-u)**2*62+2*(1-u)*u*100+u*u*138,by=(1-u)**2*146+2*(1-u)*u*168+u*u*146;
+let g=tk(70,87,270,W,3)+tk(70,87,90,W,3)+tk(70,87,252,W,3)+tk(70,87,108,W,3)+tr(60,244,'L',13)+tr(60,116,'R',13);
+g+=tx(100,44,'TURN COORDINATOR',7)+tx(100,55,'NO PITCH INFORMATION',5.5)+tx(100,127,'2 MIN.',8)+tx(100,177,'D.C. ELEC.',6);
+g+=`<path d="M62 146Q100 168 138 146" fill="none" stroke="#e9e5d6" stroke-width="16" stroke-linecap="round"/><line x1="92" y1="148" x2="92" y2="166" stroke="#222" stroke-width="1.5"/><line x1="108" y1="148" x2="108" y2="166" stroke="#222" stroke-width="1.5"/><circle cx="${fx(bx)}" cy="${fx(by)}" r="6.5" fill="#111"/>`;
+g+=`<g transform="rotate(${fx(a)} 100 100)"><rect x="34" y="97" width="132" height="6" rx="3" fill="${W}"/><rect x="85" y="86" width="30" height="3.5" rx="1.5" fill="${W}"/><rect x="98" y="78" width="4" height="22" rx="2" fill="${W}"/><circle cx="100" cy="100" r="8" fill="${W}"/><circle cx="100" cy="100" r="3" fill="#111"/></g>`;
+return frame(g)}
+
+/* 方向指示器 */
+function dHI(s){let c='';for(let d=0;d<360;d+=5)c+=tk(d%10?80:73,87,d,W,d%10?1.2:2);
+const L={0:'N',90:'E',180:'S',270:'W'};for(let d=0;d<360;d+=30){const[x,y]=pt(61,d);c+=tx(x,y,L[d]??d/10,14,`transform="rotate(${d} ${fx(x)} ${fx(y)})"`)}
+let g=`<g transform="rotate(${fx(-s.hdg)} 100 100)">${c}</g>`;
+for(const d of [45,90,135,180,225,270,315])g+=tri(88,94,d);
+g+=tk(62,90,0,ORG,3.5)+`<path d="M100 78V124M78 100H122M91 121H109" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`;
+return frame(g,[30,170])}
+
+/* 昇降計 */
+const vA=v=>270+cl(v,-2000,2000)/2000*170;
+function dVSI(s){let g='';for(let v=-2000;v<=2000;v+=100)g+=tk(v%500?80:73,87,vA(v),W,v%500?1.2:2.2);
+for(const v of [0,500,1000,1500,2000,-500,-1000,-1500,-2000])g+=tr(60,vA(v),Math.abs(v)/100,13);
+g+=tx(116,70,'UP',9)+tx(116,130,'DOWN',9)+tx(126,85,'VERTICAL SPEED',5.5)+tx(126,115,'100 FT PER MIN',5);
+return frame(g+ndl(vA(s.vsShow),76,7,W,16)+hub())}
+
+/* 回転計 */
+const tA=r=>225+cl(r,0,3500)/3500*270;
+function dTACH(s){let g=arc(79,tA(2100),tA(2500),GRN,9)+arc(80.5,tA(2500),tA(2600),GRN,6)+arc(82,tA(2600),tA(2700),GRN,3)+tk(64,87,tA(2700),RED,3.5);
+for(let r=0;r<=3500;r+=100)g+=tk(r%500?80:73,87,tA(r),W,r%500?1.2:2.2);
+for(let r=0;r<=3500;r+=500)g+=tr(59,tA(r),r/100,13);
+g+=tx(100,66,'RPM',9)+tx(100,78,'× 100',7)+`<rect x="72" y="126" width="56" height="15" rx="2" fill="#000" stroke="#555"/>`+tx(100,134,'2847.3',9)+tx(100,150,'HOURS',6);
+return frame(g+ndl(tA(s.rpm),76,7,W,16)+hub())}
+
+/* 2針の小型計器（燃料計・油温油圧計） */
+function half(o,side){const cx=side?170:30,f=v=>cl((v-o.min)/(o.max-o.min),0,1),dg=v=>side?225+f(v)*90:135-f(v)*90;let g='';
+for(const [a,b,c] of o.arcs){const d1=dg(a),d2=dg(b);g+=arc(57,Math.min(d1,d2),Math.max(d1,d2),c,6,cx,100)}
+for(const v of o.ticks)g+=tk(53,62,dg(v),W,1.6,cx,100);
+for(const v of o.reds)g+=tk(49,63,dg(v),RED,3.2,cx,100);
+for(const v of o.labels)g+=tr(41,dg(v),v,11,'',cx,100);
+return g+ndl(dg(o.v),62,6,W,10,cx,100)+hub(cx,100,7)}
+const dual=(top,bot,ul,ur,l,r)=>frame(tx(100,58,top,8)+tx(100,142,bot,6.5)+tx(89,100,ul,8)+tx(111,100,ur,8)+'<line x1="100" y1="72" x2="100" y2="128" stroke="#444" stroke-width="1.5"/>'+half(l,0)+half(r,1));
+const fuelO=v=>({v,min:0,max:26.5,arcs:[],reds:[0],ticks:[5,10,15,20,25,26.5],labels:[0,10,20]});
+const dFUEL=s=>dual('FUEL QTY','U.S. GAL','L','R',fuelO(s.fl),fuelO(s.fr));
+const dOIL=s=>dual('OIL','TEMP | PRESS','°F','PSI',{v:s.ot,min:60,max:260,arcs:[[100,245,GRN]],reds:[245],ticks:[100,150,200],labels:[100,200]},{v:s.op,min:0,max:120,arcs:[[50,90,GRN]],reds:[20,115],ticks:[0,25,50,75,100],labels:[0,50,100]});
+
+/* 状態 */
+const D0={asi:110,pitch:2,bank:0,alt:4500,qnh:29.92,kset:29.92,rate:0,ball:0,hdg:90,vs:0,vsShow:0,rpm:2400,fl:20,fr:18,ot:180,op:70};
+const S={...D0};
+const ch=(c,t)=>`<span class="st ${c}">${t}</span>`;
+const n0=n=>Math.round(n).toLocaleString('ja-JP');
+const mk=rows=>`<table><thead><tr><th>色</th><th>範囲</th><th>意味</th></tr></thead><tbody>${rows.map(([c,r,m])=>`<tr><td><span class="sw ${c}"></span></td><td class="num">${r}</td><td>${m}</td></tr>`).join('')}</tbody></table>`;
+const SYS={ps:'ピトー静圧系',vac:'真空系',ele:'電気',eng:'エンジン'};
+const SYSNOTE={
+ps:'ピトー静圧系：主翼の下のピトー管と胴体横の静圧孔から空気の圧力を取り込む。速度計はピトー管の全圧と静圧の両方、高度計と昇降計は静圧だけを使う。',
+vac:'真空系：エンジンで回るバキュームポンプが空気を吸い出し、その流れでジャイロを回す。ポンプが壊れると、姿勢指示器と方向指示器が少しずつ狂っていく。',
+ele:'電気：旋回計のジャイロは電気モーターで回る。真空系が壊れたときに頼れるもう1つの姿勢の手がかりになる。燃料計・油温計・油圧計も電気で表示するが、ここではエンジン計器として分けている。',
+eng:'エンジン：回転計はエンジンから回転を伝えるケーブルで、燃料計・油温計・油圧計はセンサーの電気信号で動く。'};
+
+const INS={
+asi:{ja:'速度計',en:'Airspeed Indicator（ASI）',sys:'ps',d:dASI,
+c:[['asi','対気速度',0,200,1,'kt']],
+r:s=>{const v=s.asi;let st;
+if(v<40)st=ch('c-n','白帯より遅い：空中なら失速する速さ（地上なら走行中）');
+else if(v<48)st=ch('c-w','白帯だけ：フラップを下げないと失速する速さ');
+else if(v<=85)st=ch('c-w','白と緑が重なる')+' '+ch('c-g','フラップ上げでも下げでも飛べる');
+else if(v<=110)st=ch('c-g','緑帯：通常範囲（フラップは10°まで）');
+else if(v<=129)st=ch('c-g','緑帯：通常範囲（フラップは上げる）');
+else if(v<163)st=ch('c-y','黄帯：穏やかな空気の中だけ');
+else st=ch('c-r','赤線以上：超過禁止');
+return [['指示対気速度',v+' kt'],['時速に直すと','約 '+n0(v*1.852)+' km/h'],['いまの範囲',st]]},
+b:`<h3>何がわかる？</h3><p>飛行機が<strong>まわりの空気に対して</strong>どれだけの速さで進んでいるか（対気速度）。地面に対する速さ（対地速度）とは違い、向かい風の中では、対気速度が同じでも地面に対しては遅く進む。翼が飛行機を支える力は空気との速さで決まるので、パイロットにとって一番大事な速度になる。</p>
+<h3>読み方</h3><p>単位はノット（kt）。1ktは1時間に1海里（1,852m）進む速さ。大きな数字は20ktごと、長い目盛りは10kt、短い目盛りは5kt。針の先がどの色帯にあるかを見れば、いまの速度が安全な範囲かが一目でわかる。</p>
+<h3>172Sの色帯</h3>${mk([['w','40–85 kt','フラップを下げて飛べる範囲。下端はフラップ全開（着陸の形）での失速速度 Vso、上端はフラップ10°〜30°で出してよい最大速度 Vfe'],['g','48–129 kt','通常の運用範囲。下端はフラップを上げたときの失速速度 Vs1、上端は最大構造巡航速度 Vno'],['y','129–163 kt','注意範囲。乱気流のない穏やかな空気の中でだけ使う'],['r','163 kt','超過禁止速度 Vne。どんなときも超えてはいけない']])}
+<h3>しくみ</h3><p>主翼の下に突き出した<strong>ピトー管</strong>が、前から当たる空気の圧力（全圧）を受ける。胴体の横にある<strong>静圧孔</strong>は、まわりの空気の圧力（静圧）を取り込む。計器の中の薄い金属の袋（ダイヤフラム）に全圧を、ケースに静圧を入れると、その差（動圧）の分だけ袋がふくらみ、歯車で針を回す。</p>
+<h3>ここに注意</h3><ul><li>表示されるのは指示対気速度（IAS）。高い所では空気が薄いので、本当の速さ（真対気速度、TAS）は表示より大きい。目安は1,000ftごとに約2%。</li><li>ピトー管が氷や虫でふさがると、正しい速度が出なくなる。飛ぶ前の点検でカバーを外し、穴を確かめる。</li><li>色帯の数字は172Sのもの。機種や年式が違えば数字も違う。</li></ul>
+<h3>英語で言うと</h3><p class="en">KIAS (Knots Indicated Airspeed) / Stall / Flaps / Never-exceed speed</p>`},
+ai:{ja:'姿勢指示器',en:'Attitude Indicator（AI）',sys:'vac',d:dAI,
+c:[['pitch','ピッチ（機首の上げ下げ）',-25,25,1,'°'],['bank','バンク（傾き）',-60,60,1,'°']],
+r:s=>{const p=s.pitch,b=s.bank;return [['ピッチ',p>0?'機首上げ '+p+'°':p<0?'機首下げ '+(-p)+'°':'水平'],['バンク',b>0?'右へ '+b+'°':b<0?'左へ '+(-b)+'°':'傾きなし'],['標準率旋回のバンク角の目安','約 '+Math.round(s.asi*.15)+'°（'+s.asi+'kt のとき）']]},
+b:`<h3>何がわかる？</h3><p>機体が水平線に対してどれだけ機首を上げ下げしているか（ピッチ）と、左右にどれだけ傾いているか（バンク）。雲の中など外が見えないときは、この計器が窓の外の景色の代わりになる。計器で飛ぶときの中心となる計器。</p>
+<h3>読み方</h3><p>中央のオレンジ色の小さな飛行機は計器に固定されていて、自分の機体を表す。後ろの青（空）と茶（地面）の境目が人工の水平線。小さな飛行機が水平線より上にあれば機首上げ。中の白い線は5°ごとのピッチ目盛り。上の目盛りはバンク角で、10°・20°・30°・60°・90°に線、45°に小さな三角がある。空の側についた白い三角が指す目盛りが、いまのバンク角。</p>
+<h3>しくみ</h3><p>中にある<strong>ジャイロ</strong>（高速で回るこま）は、回っている間ずっと同じ向きを保とうとする（剛性）。機体が傾いてもジャイロは傾かないので、そのずれが表示になる。172Sでは、エンジンで回るバキュームポンプが空気を吸い出し、その空気の流れでジャイロを回している。</p>
+<h3>ここに注意</h3><ul><li>バキュームポンプが壊れるとジャイロの回転がゆっくり落ち、少しずつ間違った姿勢を示す。急に止まらないので気づきにくい。旋回計（電気）や高度計と見比べて確かめる。</li><li>機種によっては、上の三角が傾きと反対側へ動くように見えるものがある（この再現もそのタイプ）。上の目盛りは「何度傾いているか」を読むのに使い、「どちらへ傾いているか」は小さな飛行機と水平線の関係で判断する。</li><li>1秒に3°向きを変える標準率旋回に必要なバンク角の目安は、真対気速度（kt）の約15%。速度を10で割って、その半分を足すと求められる（100ktなら10＋5で約15°）。</li></ul>
+<h3>英語で言うと</h3><p class="en">Pitch / Bank / Artificial horizon / Gyroscope</p>`},
+alt:{ja:'高度計',en:'Altimeter（ALT）',sys:'ps',d:dALT,
+c:[['alt','実際の高度',0,14000,50,'ft'],['qnh','その日の気圧（QNH）',29.00,30.80,.01,'inHg'],['kset','高度計に合わせた気圧',29.00,30.80,.01,'inHg'],['btn','QNHに合わせる']],
+r:s=>{const ind=indAlt(s),df=Math.round(ind-s.alt);return [['高度計の表示',n0(ind)+' ft'],['実際の高度',n0(s.alt)+' ft（約 '+n0(s.alt*.3048)+' m）'],['ずれ',Math.abs(df)<10?ch('c-g','表示と実際が一致'):df>0?ch('c-r','実際は表示より '+n0(df)+' ft 低い'):ch('c-y','実際は表示より '+n0(-df)+' ft 高い')],['QNHをhPaで',n0(s.qnh*33.8639)+' hPa']]},
+b:`<h3>何がわかる？</h3><p>平均海面からの高さ（高度）を、フィート（ft）で示す。1ftは約30cm。</p>
+<h3>読み方</h3><p>3本の針を時計のように読む。<strong>長い針</strong>が100ft単位（1周で1,000ft）、<strong>短く太い針</strong>が1,000ft単位（1周で10,000ft）、先に小さな三角のついた<strong>細い針</strong>が10,000ft単位。たとえば太い針が4と5の間、長い針が5を指していれば4,500ft。10,000ftより低いと、上の小窓に斜線の模様が見える。右の小窓には、合わせた気圧がインチ（inHg）で出る。左の小窓は、この再現で同じ値をhPaに直して表示したもの。</p>
+<h3>しくみ</h3><p>気圧は高く上がるほど下がる。中の密閉された金属の袋（アネロイド）は、外の気圧が下がるとふくらみ、その動きを歯車で針に伝える。低い高度では、約1,000ft上がるごとに気圧が約1インチ（約34hPa）下がる。</p>
+<h3>高度計を合わせる（高度計規正）</h3><p>気圧は天気によって毎日変わるので、そのときの値に合わせないと高度がずれる。日本では、着陸したとき滑走路の標高を示すように合わせる値<strong>QNH</strong>が主に使われ、気象台はhPaとインチの両方で通報している。標準の気圧は29.92 inHg（1013.25 hPa）。</p>
+<h3>ここに注意</h3><ul><li>気圧の高い所から低い所へ、合わせ直さずに飛ぶと、実際の高度は表示より低くなる。「High to low, look out below（高から低へは下に注意）」と覚える。スライダーで「その日の気圧」だけを下げると体験できる。</li><li>気温が標準より低いときも、実際の高度は表示より低くなる。</li></ul>
+<h3>英語で言うと</h3><p class="en">Altitude / Altimeter setting / Kollsman window / MSL (Mean Sea Level)</p>`},
+tc:{ja:'旋回計',en:'Turn Coordinator（TC）',sys:'ele',d:dTC,
+c:[['rate','旋回率（1秒に何度）',-6,6,.1,'°/秒'],['ball','ボールの位置',-1,1,.05,'']],
+r:s=>{const r=s.rate,b=s.ball,ar=Math.abs(r);let bs;
+if(Math.abs(b)<.12)bs=ch('c-g','真ん中：釣り合っている');
+else if(ar<.2)bs=ch('c-y',(b>0?'右':'左')+'にずれ：横滑りしている');
+else bs=(b>0)===(r>0)?ch('c-y','内側にずれ：内滑り（スリップ）'):ch('c-y','外側にずれ：外滑り（スキッド）');
+return [['旋回率',(r>0?'右 ':r<0?'左 ':'')+ar.toFixed(1)+' °/秒'+(Math.abs(ar-3)<.15?'（標準率）':'')],['360°回るのに',ar<.2?'旋回していない':Math.round(360/ar)+' 秒（約 '+(360/ar/60).toFixed(1)+' 分）'],['ボール',bs],['踏むペダル',Math.abs(b)<.12?'そのままでよい':(b>0?'右':'左')+'のラダーペダル']]},
+b:`<h3>何がわかる？</h3><p>向きを変える速さ（旋回率）と、旋回がきれいに釣り合っているか。</p>
+<h3>読み方</h3><p>後ろから見た形の小さな飛行機の翼が「L」や「R」の印に重なると<strong>標準率旋回</strong>。1秒に3°ずつ向きを変え、2分で360°回る。これが文字盤の「2 MIN.」の意味。下のガラス管のボールが2本の線の間にあれば、横滑りのない釣り合った旋回（協調旋回）。</p>
+<h3>しくみ</h3><p>少し傾けて取り付けたジャイロが、向きを変える動き（ヨー）と傾く動き（ロール）の両方を感じとる。このジャイロは<strong>電気モーター</strong>で回るので、真空系が壊れても使える。ボールは液体の中の玉で、重力と遠心力を合わせた向きへ転がる。</p>
+<h3>ここに注意</h3><ul><li>機首の上げ下げはわからない（文字盤の NO PITCH INFORMATION）。翼の傾きはバンク角そのものではなく、旋回の速さを表す。</li><li>ボールがずれたら「Step on the ball（ボールを踏め）」。ボールが寄っている側のラダーペダルを踏むと真ん中に戻る。</li><li>旋回の内側にずれるのが内滑り（スリップ）、外側にずれるのが外滑り（スキッド）。</li></ul>
+<h3>英語で言うと</h3><p class="en">Rate of turn / Standard-rate turn / Inclinometer / Coordinated turn</p>`},
+hi:{ja:'方向指示器',en:'Heading Indicator（HI）',sys:'vac',d:dHI,
+c:[['hdg','機首方位',0,359,1,'°']],
+r:s=>{const h=s.hdg,nm=['北','北東','東','南東','南','南西','西','北西'][Math.round(h/45)%8];return [['機首方位',String(h).padStart(3,'0')+'°'],['おおよその向き',nm],['読み方',(h<5||h>354)?'N（360°）':'数字×10で読む']]},
+b:`<h3>何がわかる？</h3><p>機首が向いている方位。北を000°（360°）として、時計回りに数える。</p>
+<h3>読み方</h3><p>上のオレンジの線（ラバーライン）の下の数字が、いまの方位。数字は10倍して読む：3なら030°、33なら330°。N＝北（360°）、E＝東（090°）、S＝南（180°）、W＝西（270°）。まわりの小さな三角は45°ごとの目印で、斜めの方位へ向きを変えるときの目安になる。</p>
+<h3>しくみ</h3><p>姿勢指示器と同じく、ジャイロの剛性を使う。172Sでは真空系で回る。磁気コンパスは加速や旋回のときに揺れたりずれたりするが、方向指示器は安定していて読みやすい。ただし、自分で北を見つける力はない。</p>
+<h3>ここに注意</h3><ul><li>ジャイロはわずかずつずれていく（プリセッション）。中の部品の摩擦に加えて、地球が1時間に15°ずつ自転していることも原因になる。まっすぐ安定して飛んでいるときに磁気コンパスと見比べ、左下のつまみで合わせ直す。目安はおよそ15分ごと。</li></ul>
+<h3>英語で言うと</h3><p class="en">Heading / Lubber line / Precession / Magnetic compass</p>`},
+vsi:{ja:'昇降計',en:'Vertical Speed Indicator（VSI）',sys:'ps',d:dVSI,
+c:[['vs','実際の昇降率',-2000,2000,50,'ft/分']],
+r:s=>{const gap=Math.abs(s.vs-s.vsShow);return [['実際の昇降率',(s.vs>0?'+':'')+n0(s.vs)+' ft/分'],['計器の表示',(s.vsShow>0.5?'+':'')+n0(s.vsShow)+' ft/分'],['針の状態',gap>40?ch('c-y','追いかけている途中（遅れ）'):ch('c-g','落ち着いた')]]},
+b:`<h3>何がわかる？</h3><p>1分あたり何フィート上昇・降下しているか（昇降率）。</p>
+<h3>読み方</h3><p>左の0が水平飛行。針が上へ動けば上昇（UP）、下へ動けば降下（DOWN）。数字は100倍して読む：5なら毎分500ft。</p>
+<h3>しくみ</h3><p>中の袋には静圧が直接入り、ケースには細い穴（キャリブレーテッド・リーク）を通ってゆっくり入る。上昇や降下で外の気圧が変わると、袋とケースの圧力に差ができて針が動く。</p>
+<h3>ここに注意</h3><ul><li>上がっているか下がっているかの「向き」はすぐ出るが、正しい数字に落ち着くまで数秒かかる。スライダーを大きく動かして、針の遅れを確かめてみよう。</li><li>針を追いかけて操縦すると機体が上下に揺れる。姿勢指示器で機首の角度を決め、昇降計は確認に使う。</li><li>172Sの海面上での最大上昇率は毎分約730ft。</li></ul>
+<h3>英語で言うと</h3><p class="en">Vertical speed / fpm (feet per minute) / Climb / Descent</p>`},
+tach:{ja:'回転計',en:'Tachometer（TACH）',sys:'eng',d:dTACH,
+c:[['rpm','エンジン回転数',0,3000,10,'rpm']],
+r:s=>{const r=s.rpm;let st;
+if(r<1000)st=ch('c-n','アイドル付近（低い回転）');
+else if(r<2100)st=ch('c-n','緑帯より下（点検・降下など）');
+else if(r<=2500)st=ch('c-g','緑帯：どの高度でも通常範囲');
+else if(r<=2600)st=ch('c-g','緑帯：約5,000ft以上での範囲');
+else if(r<2700)st=ch('c-g','緑帯：約10,000ft以上での範囲');
+else if(r===2700)st=ch('c-r','赤線：最大回転数');
+else st=ch('c-r','赤線を超えている！');
+return [['回転数',n0(r)+' rpm'],['いまの範囲',st],['1秒あたり','約 '+n0(r/60)+' 回転']]},
+b:`<h3>何がわかる？</h3><p>エンジンの1分あたりの回転数（rpm）。172Sのプロペラはエンジンに直接つながり、羽根の角度が変わらない<strong>固定ピッチ</strong>。そのため回転数が、そのままエンジン出力の目安になる。</p>
+<h3>読み方</h3><p>数字は100倍して読む：24なら2,400rpm。緑の帯が通常の範囲、赤線が最大の2,700rpm。</p>
+<h3>172Sの目盛り</h3>${mk([['g','2,100–2,500 rpm','通常範囲（帯の太い部分）。どの高度でも使える'],['g2','2,500–2,600 rpm','高度約5,000ft以上で使える範囲（帯の中くらいの部分）'],['g3','2,600–2,700 rpm','高度約10,000ft以上で使える範囲（帯の細い部分）'],['r','2,700 rpm','最大回転数']])}
+<p style="margin-top:8px">高い所では空気が薄く、同じ回転数でもエンジンの出す力が小さくなるため、上限が高度で変わる。</p>
+<h3>しくみ</h3><p>エンジンの回転をケーブルで計器まで伝えて針を回す、機械式の計器。下の小窓（アワーメーター）は、エンジンを回した時間を0.1時間単位で記録する（表示の数字は例）。エンジンは燃料噴射式4気筒のライカミング IO-360-L2A で、2,700rpmで180馬力を出す。</p>
+<h3>ここに注意</h3><ul><li>固定ピッチなので、機首を下げて速度が増えると、スロットルを動かさなくても回転が上がる。赤線を超えそうなら、スロットルを少し戻す。</li></ul>
+<h3>英語で言うと</h3><p class="en">RPM (revolutions per minute) / Throttle / Fixed-pitch propeller</p>`},
+fuel:{ja:'燃料計',en:'Fuel Quantity Indicator',sys:'eng',d:dFUEL,
+c:[['fl','左タンク',0,26.5,.5,'gal'],['fr','右タンク',0,26.5,.5,'gal']],
+r:s=>{const t=s.fl+s.fr;return [['左タンク',s.fl.toFixed(1)+' gal'],['右タンク',s.fr.toFixed(1)+' gal'],['合計（使える量）',t.toFixed(1)+' gal（約 '+n0(t*3.785)+' L）'],['状態',(s.fl<=0||s.fr<=0)?ch('c-r','使える燃料がないタンクがある'):ch('c-g','両方のタンクに燃料あり')]]},
+b:`<h3>何がわかる？</h3><p>左右の主翼の中にある燃料タンクの、燃料の量（米ガロン）。</p>
+<h3>読み方</h3><p>左半分がL（左タンク）、右半分がR（右タンク）。針が下にいくほど少ない。赤線の0は「使える燃料が残っていない」という意味。</p>
+<h3>172Sの燃料</h3><ul><li>タンクは左右に1つずつ、それぞれ28ガロン（約106L）。そのうち1.5ガロンはタンクから吸い出せない「使えない燃料」で、使えるのは26.5ガロン。</li><li>合計56ガロンのうち、使えるのは53ガロン。</li></ul>
+<h3>しくみ</h3><p>タンクの中の浮き（フロート）の高さを電気の信号に変えて、計器に表示する。</p>
+<h3>ここに注意</h3><ul><li>燃料計には誤差があり、機体の傾きや揺れでも表示が変わる。飛ぶ前には必ず主翼の上からタンクをのぞき、目で量を確かめる。</li><li>燃料切り替えレバーは、離陸・上昇・着陸ではBOTH（両方）にする。LEFTやRIGHTは水平飛行中だけに使う。</li></ul>
+<h3>英語で言うと</h3><p class="en">Fuel quantity / Usable fuel / Fuel selector</p>`},
+oil:{ja:'油温計・油圧計',en:'Oil Temperature / Oil Pressure',sys:'eng',d:dOIL,
+c:[['ot','油温',60,260,1,'°F'],['op','油圧',0,120,1,'psi']],
+r:s=>{const t=s.ot,p=s.op;return [['油温',t+' °F（約 '+n0((t-32)*5/9)+' °C）'],['油温の範囲',t>=245?ch('c-r','赤線：最高温度'):t>=100?ch('c-g','緑帯：通常範囲'):ch('c-n','緑帯より低い（暖機中）')],['油圧',p+' psi'],['油圧の範囲',p<20?ch('c-r','赤線より下：警告灯が点灯'):p>=115?ch('c-r','赤線：最高圧力'):(p>=50&&p<=90)?ch('c-g','緑帯：通常範囲'):ch('c-y','緑帯の外')]]},
+b:`<h3>何がわかる？</h3><p>エンジンオイルの温度（油温）と圧力（油圧）。オイルは部品のすき間に膜を作ってこすれ合いを防ぎ、熱も運び出す。エンジンにとっての血液のようなもの。</p>
+<h3>読み方</h3><p>左半分が油温（°F、華氏）、右半分が油圧（psi＝1平方インチあたり何ポンドの力か）。</p>
+<h3>172Sの目盛り</h3>${mk([['g','油温 100–245 °F','通常範囲（約38〜118°C）'],['r','油温 245 °F','最高温度'],['r','油圧 20 psi','最低圧力。これより下がると警告灯「OIL PRESS」が点く'],['g','油圧 50–90 psi','通常範囲'],['r','油圧 115 psi','最高圧力']])}
+<h3>しくみ</h3><p>油温はオイルの通り道にある温度センサー、油圧は圧力センサーの電気信号で針を動かす。パネル上部の警告灯は、油圧が20psiを下回ると赤く点く（スライダーで油圧を下げると体験できる）。</p>
+<h3>ここに注意</h3><ul><li>エンジンをかけたら、まず油圧が緑の範囲まで上がるかを確かめる（寒い日は時間がかかる）。</li><li>油圧が下がって油温が上がる組み合わせは、エンジンが長くはもたない危険なサイン。</li></ul>
+<h3>英語で言うと</h3><p class="en">Oil temperature / Oil pressure / psi (pounds per square inch) / Annunciator</p>`}
+};
+const ORDER=['asi','ai','alt','tc','hi','vsi','tach','fuel','oil'];
+const DEP={asi:'asi',pitch:'ai',bank:'ai',alt:'alt',qnh:'alt',kset:'alt',rate:'tc',ball:'tc',hdg:'hi',vs:'vsi',rpm:'tach',fl:'fuel',fr:'fuel',ot:'oil',op:'oil'};
+const $=id=>document.getElementById(id);
+let sel='asi';
+
+/* パネル */
+const btnHTML=id=>`<button class="ins ${INS[id].sys}" data-id="${id}" aria-label="${INS[id].ja}"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><span>${INS[id].ja}</span></button>`;
+$('g-flight').innerHTML=ORDER.slice(0,6).map(btnHTML).join('');
+$('g-eng').innerHTML=ORDER.slice(6).map(btnHTML).join('');
+const pv=id=>document.querySelector(`.ins[data-id="${id}"] svg`);
+function draw(id){const m=INS[id].d(S);pv(id).innerHTML=m;if(id===sel){$('big').innerHTML=m;readout()}if(id==='oil')$('lamp').classList.toggle('on',S.op<20)}
+function readout(){$('read').innerHTML=INS[sel].r(S).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+function fmt(k,v){if(k==='hdg')return String(v).padStart(3,'0')+'°';
+if(k==='ball')return Math.abs(v)<.12?'真ん中':(v>0?'右へ ':'左へ ')+Math.round(Math.abs(v)*100)+'%';
+if(k==='rate')return (v>0?'右 ':v<0?'左 ':'')+Math.abs(v).toFixed(1)+' °/秒';
+if(k==='bank')return v>0?'右 '+v+'°':v<0?'左 '+(-v)+'°':'0°';
+const c=INS[DEP[k]].c.find(q=>q[0]===k);const st=c[4];const t=st<1?(st<.1?v.toFixed(2):v.toFixed(1)):n0(v);return t+(c[5]?' '+c[5]:'')}
+
+function select(id,scroll,keepHash){sel=id;const I=INS[id];
+document.querySelectorAll('.ins').forEach(b=>b.classList.toggle('sel',b.dataset.id===id));
+$('iname').textContent=I.ja;$('ien').textContent=I.en;const sc=$('isys');sc.textContent=SYS[I.sys];sc.className='chip '+I.sys;
+$('ctrls').innerHTML=I.c.map(c=>c[0]==='btn'?`<p class="qb"><button class="tb" id="c-btn">${c[1]}</button></p>`:`<div class="ctl"><label for="c-${c[0]}"><span>${c[1]}</span><output id="o-${c[0]}">${fmt(c[0],S[c[0]])}</output></label><input type="range" id="c-${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${S[c[0]]}"></div>`).join('');
+$('ibody').innerHTML=I.b;draw(id);
+if(!keepHash)try{history.replaceState(null,'','#'+id)}catch(e){}
+if(scroll){const r=$('info').getBoundingClientRect();if(r.top>innerHeight*.75||r.top<0)$('info').scrollIntoView({behavior:'smooth',block:'start'})}}
+
+$('ctrls').addEventListener('input',e=>{const k=e.target.id.slice(2);if(!(k in DEP))return;S[k]=+e.target.value;$('o-'+k).textContent=fmt(k,S[k]);if(k==='vs')anim();else draw(DEP[k])});
+$('ctrls').addEventListener('click',e=>{if(e.target.id==='c-btn'){S.kset=S.qnh;select('alt')}});
+$('panel').addEventListener('click',e=>{const b=e.target.closest('.ins');if(b)select(b.dataset.id,true)});
+$('prev').onclick=()=>select(ORDER[(ORDER.indexOf(sel)+8)%9]);
+$('next').onclick=()=>select(ORDER[(ORDER.indexOf(sel)+1)%9]);
+
+/* 昇降計の遅れ */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0,last=0;
+function anim(){if(RM){S.vsShow=S.vs;draw('vsi');return}if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+function step(t){const dt=Math.min(.1,(t-last)/1000);last=t;S.vsShow+=(S.vs-S.vsShow)*(1-Math.exp(-dt/1.6));if(Math.abs(S.vs-S.vsShow)<3)S.vsShow=S.vs;draw('vsi');raf=S.vsShow===S.vs?0:requestAnimationFrame(step)}
+
+/* 系統 */
+document.querySelectorAll('.tb[data-sys]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.tb[data-sys]').forEach(x=>x.setAttribute('aria-pressed','false'));const p=$('panel');if(on){b.setAttribute('aria-pressed','true');p.dataset.sys=b.dataset.sys;$('sysnote').textContent=SYSNOTE[b.dataset.sys]}else{delete p.dataset.sys;$('sysnote').textContent='計器をタップすると右（スマホでは下）に解説が出る。'}});
+
+/* スキャン */
+let scanT=0;
+function scan(){clearTimeout(scanT);const seq=['ai','asi','ai','alt','ai','vsi','ai','hi','ai','tc','ai','tach','fuel','oil','ai'];let i=0;
+const nx=()=>{document.querySelectorAll('.ins.scan').forEach(b=>b.classList.remove('scan'));if(i>=seq.length)return;document.querySelector(`.ins[data-id="${seq[i]}"]`).classList.add('scan');i++;scanT=setTimeout(nx,RM?900:650)};nx()}
+$('scanbtn').onclick=scan;
+$('scanbtn2').onclick=()=>{$('panel-area').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(scan,RM?0:500)};
+
+$('reset').onclick=()=>{Object.assign(S,D0);ORDER.forEach(draw);select(sel)};
+
+/* V速度 */
+const VS=[['Vso',40,'失速速度（フラップ全開・着陸の形）','白帯の下端'],['Vs1',48,'失速速度（フラップを上げた形）','緑帯の下端'],['Vr',55,'離陸で前輪を浮かせ始める速度',''],['Vx',62,'最良上昇角速度：短い距離で高く上がる（海面上）',''],['Vg',68,'最良滑空速度：エンジンが止まったとき最も遠くまで滑空できる（最大重量）',''],['Vy',74,'最良上昇率速度：短い時間で高く上がる（海面上）',''],['Vfe',85,'フラップ10°〜30°で出してよい最大速度','白帯の上端'],['Va',105,'設計運動速度（最大重量2,550lb）：これ以下なら、1つの舵を一度いっぱいまで動かしても機体が壊れない。ただし舵を何度も大きく切り返したり、複数の舵を同時にいっぱいまで動かしたりすると、この速度以下でも壊れることがある',''],['Vfe',110,'フラップ10°までで出してよい最大速度',''],['Vno',129,'最大構造巡航速度','緑帯の上端'],['Vne',163,'超過禁止速度','赤線']];
+const MX=170,pc=v=>(v/MX*100).toFixed(2)+'%';
+$('track').innerHTML=`<i style="left:${pc(40)};width:${pc(45)};top:0;height:14px;background:#d9d6cb"></i><i style="left:${pc(48)};width:${pc(81)};top:20px;height:18px;background:#2fae4e"></i><i style="left:${pc(129)};width:${pc(34)};top:20px;height:18px;background:#f2c230"></i><i style="left:${pc(163)};width:4px;top:12px;height:34px;background:#e5322d"></i>`;
+$('axis').innerHTML=[0,40,80,120,160].map(v=>`<span style="left:${pc(v)}">${v}</span>`).join('');
+$('vrows').innerHTML=VS.map(([k,v,m,e])=>`<div class="vr"><div class="k">${k}<small>${e}</small></div><div class="vbar"><b style="width:${pc(v)}">${v} kt</b></div><p>${m}</p></div>`).join('');
+
+/* 系統の一覧 */
+const SR=[['ps','ピトー管','前から当たる空気の圧力（全圧）',['asi'],'速度計が正しい速度を示さなくなる'],['ps','静圧孔','まわりの空気の圧力（静圧）',['asi','alt','vsi'],'高度計が止まり、昇降計は0のまま動かず、速度計もおかしくなる'],['vac','バキュームポンプ','エンジンで回り、空気の流れでジャイロを回す',['ai','hi'],'2つの計器が、ゆっくりと間違った表示になっていく'],['ele','電気','バッテリーと発電機（オルタネーター）',['tc','fuel','oil'],'旋回計が止まり、電気で表示する燃料計・油温計・油圧計も止まる。真空系とは別なので、姿勢指示器と旋回計のどちらか片方は残る'],['eng','エンジンのセンサー','回転を伝えるケーブルと電気のセンサー',['tach','fuel','oil'],'その計器だけが動かなくなる。ほかの計器と見比べて判断する']];
+$('sys').innerHTML=SR.map(([s,n,d,l,f])=>`<div class="sr" style="--c:var(--${s})"><div class="src"><b>${n}</b><small>${d}</small></div><div class="ar" aria-hidden="true">→</div><div class="to">${l.map(i=>`<button data-go="${i}">${INS[i].ja}</button>`).join('')}</div><p class="fail">${f}</p></div>`).join('');
+$('sys').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;select(b.dataset.go);$('panel-area').scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+/* スキャンの図 */
+{const pos={asi:[50,50],ai:[150,50],alt:[250,50],tc:[50,160],hi:[150,160],vsi:[250,160]};let g='<g font-family="Noto Sans JP,sans-serif" font-size="13" text-anchor="middle">';
+for(const id of ['asi','alt','tc','hi','vsi']){const[x,y]=pos[id],dx=x-150,dy=y-50,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;g+=`<line x1="${fx(150+ux*40)}" y1="${fx(50+uy*40)}" x2="${fx(x-ux*40)}" y2="${fx(y-uy*40)}" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 6"/>`}
+for(const id in pos){const[x,y]=pos[id],c=id==='ai';g+=`<circle cx="${x}" cy="${y}" r="34" fill="${c?'var(--blue)':'none'}" stroke="var(--blue)" stroke-width="2.5"/><text x="${x}" y="${y+5}" fill="${c?'#fff':'var(--ink)'}" font-weight="700">${INS[id].ja.replace('指示器','')}</text>`}
+$('scanfig').innerHTML=g+'</g>'}
+
+/* 起動 */
+ORDER.forEach(id=>{pv(id).innerHTML=INS[id].d(S)});
+const h=location.hash.slice(1);if(INS[h])select(h);else select('asi',false,true);
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(INS[k]&&k!==sel)select(k,true)});
+}
+</script>
+</body>
+</html>
