@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>セスナ172 コックピット教室</title>
-<meta name="claude:search" content="セスナ172Sのアナログ計器（基本6計器とエンジン計器）を、スライダーで針を動かしながら読み方としくみを学べる中高生向けの学習アプリ。実機風の黒い計器盤をタップすると、日本語と英語の解説、色帯の数値、注意点が表示される。フライトシミュレーターの計器パネルや操縦教本に近い内容。">
+<meta name="claude:search" content="セスナ172Sのアナログ計器（基本6計器とエンジン計器）を、スライダーで針を動かしながら読み方としくみを学べる中高生向けの学習アプリ。実機風の黒い計器盤をタップすると、日本語と英語の解説、色帯の数値、注意点が表示される。飛行の場面モードでは、離陸・上昇、水平飛行・旋回、着陸を手順ごとにステップ送りや自動再生で見られ、横から見た機体、操縦装置の位置、英語の管制交信と日本語訳が出る。フライトシミュレーターの計器パネルや操縦教本に近い内容。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -30,6 +30,7 @@ button{font:inherit;cursor:pointer}
 <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c4045"/><stop offset="1" stop-color="#2a2d31"/></linearGradient>
 <radialGradient id="bez" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#5a5e63"/><stop offset="1" stop-color="#1a1c1e"/></radialGradient>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16529a"/><stop offset="1" stop-color="#4b9be2"/></linearGradient>
+<linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f97dc"/><stop offset="1" stop-color="#cde4f8"/></linearGradient>
 <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83512a"/><stop offset="1" stop-color="#4a2c13"/></linearGradient>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#f3f2ec"/><rect x="3" width="3" height="6" fill="#111"/></pattern>
 <clipPath id="aic"><circle cx="100" cy="100" r="70"/></clipPath>
@@ -48,20 +49,24 @@ button{font:inherit;cursor:pointer}
 <div class="in">
 <h1>セスナ172 コックピット教室</h1>
 <p>操縦席のアナログ計器を、針を動かしながら読み解こう。計器をタップすると、読み方・しくみ・注意点が出てくる。目盛りの数値はセスナ172S（アナログ計器版）の公開資料にもとづいている。</p>
-<nav class="links scroll" aria-label="ページ内リンク"><a href="#panel-area">計器パネル</a><a href="#vspeed">172Sの速度</a><a href="#links-sys">計器のつながり</a><a href="#scan-sec">計器の見回し方</a><a href="#next-up">これから追加</a></nav>
+<nav class="links scroll" aria-label="ページ内リンク"><a href="#panel-area">計器パネル</a><a href="#fly-takeoff">飛行の場面</a><a href="#vspeed">172Sの速度</a><a href="#links-sys">計器のつながり</a><a href="#scan-sec">計器の見回し方</a><a href="#next-up">これから追加</a></nav>
 </div>
 </header>
 
 <style>
 .deck{background:var(--pan);color:var(--dink)}
 .dgrid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:980px){.dgrid{grid-template-columns:minmax(0,600px) minmax(0,1fr)}.pcol{position:sticky;top:12px;align-self:start}}
+@media(min-width:980px){.dgrid{grid-template-columns:minmax(0,680px) minmax(0,1fr)}.pcol{position:sticky;top:12px;align-self:start}}
 .panel{background:linear-gradient(#3a3d42,#2e3135);border-radius:16px;padding:14px 14px 12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -3px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35)}
 .strip{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dmute);padding:2px 4px 8px}
 .strip.mid{border-top:1px solid #4a4e54;margin-top:6px;padding-top:10px}
 .lamp{font-family:B612,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;padding:4px 10px;border-radius:4px;background:#1a1b1d;color:#4b3434;border:1px solid #111}
 .lamp.on{background:#e5322d;color:#fff;box-shadow:0 0 14px rgba(229,50,45,.7)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+.pgrid{display:grid;gap:10px;align-items:start;grid-template-columns:minmax(0,.62fr) repeat(3,minmax(0,1fr)) minmax(0,.85fr);grid-template-areas:"fuel asi ai alt vor1" "oil tc hi vsi vor2" ". . yoke tach adf"}
+@media(max-width:640px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"asi ai alt" "tc hi vsi" "fuel oil tach"}.pgrid .ph{display:none}}
+.ph{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.45}
+.ph svg{width:100%;height:auto;display:block}
+.ph span{font-size:13px;color:var(--dmute);line-height:1.3;text-align:center}
 .ins{background:none;border:0;padding:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:18px;transition:opacity .25s}
 .ins svg{width:100%;height:auto;display:block;border-radius:16px;transition:box-shadow .2s}
 .ins span{font-size:13px;color:var(--dmute);line-height:1.3;text-align:center}
@@ -79,7 +84,7 @@ button{font:inherit;cursor:pointer}
 .tb.ps{--c:var(--ps)}.tb.vac{--c:var(--vac)}.tb.ele{--c:var(--ele)}.tb.eng{--c:var(--eng)}
 .note{font-size:14px;color:var(--dmute);margin:10px 2px 0;min-height:1.7em}
 .sample{font-size:13px;color:var(--dmute);margin:8px 2px 0}
-@media(max-width:420px){.grid3{gap:6px}.ins span{font-size:13px}.panel{padding:10px 8px}}
+@media(max-width:420px){.pgrid{gap:6px}.ins span{font-size:13px}.panel{padding:10px 8px}}
 </style>
 <style>
 .info h2{font-size:clamp(28px,3.4vw,38px)}
@@ -112,15 +117,55 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sel)}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
 </style>
 <main>
+<style>
+.modes{display:flex;gap:6px;margin-bottom:18px;background:#1c1f22;padding:5px;border-radius:12px;width:max-content;max-width:100%}
+.modes button{min-height:44px;padding:8px 16px;border:0;border-radius:9px;background:none;color:var(--dmute);font-size:15px}
+.modes button[aria-selected=true]{background:#3a3f46;color:#fff;font-weight:700}
+.ins.look svg{box-shadow:0 0 0 3px #ffd166,0 0 16px rgba(255,209,102,.5)}
+[data-mode=fly] .ins{cursor:default}
+.scs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sc{min-height:56px;padding:8px 10px;border-radius:12px;border:1px solid #4d5258;background:#30343a;color:var(--dink);text-align:left;display:flex;flex-direction:column;gap:2px}
+.sc b{font-size:15px}.sc span{font-size:13px;color:var(--dmute);line-height:1.3}
+.sc[aria-pressed=true]{background:var(--sel);color:#0b1520;border-color:transparent}.sc[aria-pressed=true] span{color:#13324f}
+.fly h2{font-size:clamp(24px,3vw,32px);margin-top:18px}
+.fsub{color:var(--dmute);margin:4px 0 12px;font-size:14px}
+#side{width:100%;height:auto;display:block;border-radius:12px}
+.srd{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--dmute);margin:6px 2px 0}.srd b{color:#fff;font-family:B612,Arial,sans-serif}
+.pb{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(37,40,44,.97);padding:10px 0;margin-top:10px;border-top:1px solid #3d4248}
+.pb .tb{min-width:44px}
+#playb{background:var(--sel);color:#0b1520;font-weight:700;border:0;min-width:96px}
+.pb select{min-height:44px;font-size:16px;border-radius:10px;background:#30343a;color:var(--dink);border:1px solid #4d5258;padding:0 8px}
+.pb .tm{font-size:13px;color:var(--dmute);margin-left:auto}
+.stp{margin-top:14px}.stp .sn{font-size:13px;color:var(--dmute);margin:0}.stp h3{font-size:20px;margin:4px 0 6px;color:#fff}.stp p{margin:0;color:#dfe4e9}
+.stp .lk{margin-top:8px;font-size:14px;color:var(--dmute)}.lk b{color:#ffd166}
+.radio{margin-top:16px;display:grid;gap:8px}
+.rl{border-left:3px solid #ffd166;padding:4px 10px;opacity:.55}.rl.me{border-color:var(--sel)}.rl.now{opacity:1}
+.rl .who{font-size:13px;color:var(--dmute)}.rl p{margin:0;font-size:14px;color:#dfe4e9}.rl p.en{font-size:15px;color:#fff}
+.none{font-size:14px;color:var(--dmute);margin:0}
+.fly h4{font-size:16px;margin:20px 0 6px;color:#fff}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ctls>div{background:#2e3237;border-radius:12px;padding:8px 10px}
+.ctls b{font-size:14px;display:block}.ctls svg{width:100%;height:auto;display:block}.ctls span{font-size:14px;color:#fff}
+.slist{margin:6px 0 0;padding-left:1.6em;color:var(--dmute)}
+.slist button{background:none;border:0;color:var(--dmute);font-size:14px;text-align:left;padding:4px 0;min-height:44px}
+.slist li.on button{color:#fff;font-weight:700}.slist li.done button{color:#8fa0b0}
+.rnote{font-size:13px;color:var(--dmute);margin:10px 0 0}
+@media(max-width:979px){[data-mode=fly] .dgrid{display:block}[data-mode=fly] .pcol{position:sticky;top:0;z-index:5;background:var(--pan);padding:6px 0}[data-mode=fly] .ins span,[data-mode=fly] .strip{display:none}[data-mode=fly] .fly{margin-top:14px}}
+@media(max-width:520px){.scs{grid-template-columns:minmax(0,1fr)}.sc{flex-direction:row;justify-content:space-between;align-items:center;min-height:48px}}
+</style>
 <section class="band deck" id="panel-area" aria-label="計器パネル">
-<div class="in dgrid">
+<div class="in">
+<div class="modes" role="tablist" aria-label="モード">
+<button role="tab" id="t-learn" aria-selected="true">計器を1つずつ学ぶ</button>
+<button role="tab" id="t-fly" aria-selected="false">飛行の場面</button>
+</div>
+<div class="dgrid">
 <div class="pcol">
 <div class="panel" id="panel">
-<div class="strip"><span>基本6計器（シックスパック）</span><span class="en">C172S ANALOG</span></div>
-<div class="grid3" id="g-flight"></div>
-<div class="strip mid"><span>エンジン計器</span><span class="lamp" id="lamp" title="油圧警告灯">OIL PRESS</span></div>
-<div class="grid3" id="g-eng"></div>
+<div class="strip"><span>計器盤（実機の写真を参考にした並び）</span><span class="lamp" id="lamp" title="油圧警告灯">OIL PRESS</span></div>
+<div class="pgrid" id="pgrid"></div>
 </div>
+<div id="ltools">
 <div class="tools" role="group" aria-label="系統で色分け">
 <b>系統で見る</b>
 <button class="tb ps" data-sys="ps" aria-pressed="false">ピトー静圧系</button>
@@ -133,7 +178,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sel)}
 <button class="tb" id="reset">最初の状態に戻す</button>
 </div>
 <p class="note" id="sysnote">計器をタップすると右（スマホでは下）に解説が出る。</p>
-<p class="sample">最初の表示は、高度4,500ftを巡航中の一例（学習用の値）。</p>
+<p class="sample">最初の表示は、高度4,500ftを巡航中の一例（学習用の値）。右の列のVORとADFは、位置や向きを知るための航法計器。置き場所だけを示していて、このアプリでは扱わない。</p>
+</div>
 </div>
 
 <article class="info" id="info">
@@ -145,6 +191,42 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sel)}
 <div class="ibody" id="ibody"></div>
 <nav class="pn" aria-label="計器の切り替え"><button class="tb" id="prev">← 前の計器</button><button class="tb" id="next">次の計器 →</button></nav>
 </article>
+
+<section class="fly" id="fly" hidden aria-label="飛行の場面">
+<div class="scs" role="group" aria-label="場面を選ぶ">
+<button class="sc" data-sc="takeoff" aria-pressed="true"><b>離陸・上昇</b><span>滑走路16L → 1,000ft</span></button>
+<button class="sc" data-sc="turn" aria-pressed="false"><b>水平飛行・旋回</b><span>標準率旋回で左へ90°</span></button>
+<button class="sc" data-sc="landing" aria-pressed="false"><b>着陸</b><span>最終進入 → 停止</span></button>
+</div>
+<h2 id="f-name">離陸・上昇</h2>
+<p class="fsub" id="f-sub"></p>
+<svg id="side" viewBox="0 0 600 220" role="img" aria-label="機体を横から見た図。高さと機首の角度がわかる"></svg>
+<div class="srd" id="srd"></div>
+<div class="pb" role="group" aria-label="再生の操作">
+<button class="tb" id="firstb" aria-label="最初の手順へ">⏮</button>
+<button class="tb" id="prevb" aria-label="前の手順へ">◀</button>
+<button class="tb" id="playb">▶ 再生</button>
+<button class="tb" id="nextb" aria-label="次の手順へ">▶|</button>
+<label for="spd" style="font-size:13px;color:var(--dmute)">速さ</label>
+<select id="spd"><option value="1">実際の速さ</option><option value="2">2倍</option><option value="4" selected>4倍</option><option value="8">8倍</option></select>
+<span class="tm" id="f-time"></span>
+</div>
+<div class="stp" aria-live="polite">
+<p class="sn" id="f-num"></p>
+<h3 id="f-t"></h3>
+<p id="f-d"></p>
+<p class="lk" id="f-look"></p>
+</div>
+<h4>管制との無線</h4>
+<div class="radio" id="f-radio"></div>
+<p class="rnote">JA172Sは架空の登録記号。無線では「ジュリエット アルファ ワン セブン ツー シエラ」、16Lは「ワン シックス レフト」と読む。</p>
+<h4>操縦装置の位置</h4>
+<div class="ctls" id="ctls"></div>
+<h4>この場面の手順</h4>
+<ol class="slist" id="slist"></ol>
+<p class="rnote">羽田空港の標高は21ft、C滑走路（16L/34R）は長さ3,360mで、16Lの向きは約157°。実際の羽田では、セスナ172のような小型機はほとんど飛ばない。この場面は「もし172Sで羽田を使ったら」という設定。手順と速度は172Sの飛行規程にもとづき、姿勢の角度や一部の回転数・速度は目安。</p>
+</section>
+</div>
 </div>
 </section>
 
@@ -232,8 +314,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sel)}
 <div class="in">
 <h2>これから追加する内容</h2>
 <div class="steps">
-<div class="now"><b>計器パネル（いまここ）</b><span>基本6計器とエンジン計器の読み方</span></div>
-<div><b>飛行の場面</b><span>離陸・上昇、水平飛行・旋回、降下・着陸で計器がどう動くか</span></div>
+<div class="now"><b>計器パネル（完成）</b><span>基本6計器とエンジン計器の読み方</span></div>
+<div class="now"><b>飛行の場面（完成）</b><span>離陸・上昇、水平飛行・旋回、着陸で計器がどう動くか</span></div>
 <div><b>操縦装置</b><span>操縦輪・ラダー・スロットル・ミクスチャー・フラップ・トリム</span></div>
 <div><b>航空の基礎知識と用語集</b><span>揚力、気象、空のルール、無線の言葉</span></div>
 <div><b>写真と資格への道のり</b><span>実機の写真、自家用操縦士までの流れ、参考リンク</span></div>
@@ -260,6 +342,11 @@ footer a{color:var(--blue)}
 <li><a href="https://simtuts.com/type-rating/c172/fuel-system">C172S Fuel System（燃料タンクの容量と切り替えレバー）</a></li>
 <li><a href="https://www.data.jma.go.jp/haneda-airport/weather_topics/file/rjtt_wt20151030.pdf">東京航空地方気象台「WEATHER TOPICS」（QNHの説明）</a></li>
 <li><a href="https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf">FAA Pilot's Handbook of Aeronautical Knowledge 第8章 Flight Instruments（計器のしくみ・英語）</a></li>
+<li><a href="https://manualslib.com/manual/1065017/Cessna-172s-Nav-Iii.html?page=131">Cessna 172S NAV III 飛行規程（離陸滑走中の回転数 約2,300〜2,400rpm）</a></li>
+<li><a href="https://www.manualslib.com/manual/1447153/Cessna-172r.html?page=94">Cessna 172R 飛行規程（通常の離陸の手順。172Sと同じ内容）</a></li>
+<li><a href="https://aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cessna-172">AOPA Cessna 172 fact sheet（離陸・着陸の距離、上昇率）</a></li>
+<li><a href="https://nagodede.github.io/aip/japan/documents/RJTT_full.pdf">AIP Japan RJTT（羽田空港の標高21ft）</a></li>
+<li><a href="https://skyvector.com/airport/RJTT/Tokyo-International-Airport">SkyVector RJTT（C滑走路の長さ3,360mと向き157°）</a></li>
 <li><a href="https://www.se.edu/aviation/wp-content/uploads/sites/4/2023/11/180hp-STC-POH-Supplement.pdf">180馬力エンジンの172の飛行規程追補（回転計の高度別の緑帯）</a></li>
 </ul>
 </div>
@@ -469,12 +556,18 @@ b:`<h3>何がわかる？</h3><p>エンジンオイルの温度（油温）と�
 const ORDER=['asi','ai','alt','tc','hi','vsi','tach','fuel','oil'];
 const DEP={asi:'asi',pitch:'ai',bank:'ai',alt:'alt',qnh:'alt',kset:'alt',rate:'tc',ball:'tc',hdg:'hi',vs:'vsi',rpm:'tach',fl:'fuel',fr:'fuel',ot:'oil',op:'oil'};
 const $=id=>document.getElementById(id);
-let sel='asi';
+let sel='asi',mode='learn',saved=null;
 
 /* パネル */
-const btnHTML=id=>`<button class="ins ${INS[id].sys}" data-id="${id}" aria-label="${INS[id].ja}"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><span>${INS[id].ja}</span></button>`;
-$('g-flight').innerHTML=ORDER.slice(0,6).map(btnHTML).join('');
-$('g-eng').innerHTML=ORDER.slice(6).map(btnHTML).join('');
+const btnHTML=id=>`<button class="ins ${INS[id].sys}" data-id="${id}" style="grid-area:${id}" aria-label="${INS[id].ja}"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><span>${INS[id].ja}</span></button>`;
+/* 航法計器（位置だけ示す）と操縦輪の取り付け部 */
+function dNAV(lb,adf){let c='';for(let d=0;d<360;d+=5)c+=tk(d%10?80:73,87,d,W,d%10?1.2:2);
+for(let d=0;d<360;d+=30){const[x,y]=pt(61,d);c+=tx(x,y,{0:'N',90:'E',180:'S',270:'W'}[d]??d/10,13,`transform="rotate(${d} ${fx(x)} ${fx(y)})"`)}
+const n=adf?ndl(40,70,6,ORG,14):`<line x1="100" y1="48" x2="100" y2="152" stroke="${W}" stroke-width="3"/>`+(lb==='NAV 1'?`<line x1="48" y1="100" x2="152" y2="100" stroke="${W}" stroke-width="3"/>`:'');
+return frame(c+tx(100,130,lb,9)+n+hub(),[30,170])}
+const dYOKE=()=>'<circle cx="100" cy="100" r="64" fill="#1d1f22" stroke="#141516" stroke-width="8"/><circle cx="100" cy="100" r="36" fill="#0b0c0d"/>';
+const PH=[['vor1','VOR 1（対象外）',dNAV('NAV 1',0)],['vor2','VOR 2（対象外）',dNAV('NAV 2',0)],['adf','ADF（対象外）',dNAV('ADF',1)],['yoke','操縦輪の取り付け部',dYOKE()]];
+$('pgrid').innerHTML=ORDER.map(btnHTML).join('')+PH.map(([a,l,s])=>`<div class="ph" style="grid-area:${a}"><svg viewBox="0 0 200 200" aria-hidden="true">${s}</svg><span>${l}</span></div>`).join('');
 const pv=id=>document.querySelector(`.ins[data-id="${id}"] svg`);
 function draw(id){const m=INS[id].d(S);pv(id).innerHTML=m;if(id===sel){$('big').innerHTML=m;readout()}if(id==='oil')$('lamp').classList.toggle('on',S.op<20)}
 function readout(){$('read').innerHTML=INS[sel].r(S).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
@@ -494,7 +587,7 @@ if(scroll){const r=$('info').getBoundingClientRect();if(r.top>innerHeight*.75||r
 
 $('ctrls').addEventListener('input',e=>{const k=e.target.id.slice(2);if(!(k in DEP))return;S[k]=+e.target.value;$('o-'+k).textContent=fmt(k,S[k]);if(k==='vs')anim();else draw(DEP[k])});
 $('ctrls').addEventListener('click',e=>{if(e.target.id==='c-btn'){S.kset=S.qnh;select('alt')}});
-$('panel').addEventListener('click',e=>{const b=e.target.closest('.ins');if(b)select(b.dataset.id,true)});
+$('panel').addEventListener('click',e=>{if(mode==='fly')return;const b=e.target.closest('.ins');if(b)select(b.dataset.id,true)});
 $('prev').onclick=()=>select(ORDER[(ORDER.indexOf(sel)+8)%9]);
 $('next').onclick=()=>select(ORDER[(ORDER.indexOf(sel)+1)%9]);
 
@@ -533,10 +626,156 @@ for(const id of ['asi','alt','tc','hi','vsi']){const[x,y]=pos[id],dx=x-150,dy=y-
 for(const id in pos){const[x,y]=pos[id],c=id==='ai';g+=`<circle cx="${x}" cy="${y}" r="34" fill="${c?'var(--blue)':'none'}" stroke="var(--blue)" stroke-width="2.5"/><text x="${x}" y="${y+5}" fill="${c?'#fff':'var(--ink)'}" font-weight="700">${INS[id].ja.replace('指示器','')}</text>`}
 $('scanfig').innerHTML=g+'</g>'}
 
+/* ===== 飛行の場面 ===== */
+const ELEV=21,FK=['asi','pitch','bank','alt','vs','rpm','hdg','rate','ball'],CK=['thr','flaps','pin','rin','brake'];
+const A='atc',M='me';
+const SC={
+takeoff:{name:'離陸・上昇',sub:'羽田空港 C滑走路16L ／ 無風・晴れ ／ 滑走路に入ってから高度1,000ftまで',ground:'rw',
+start:{asi:0,pitch:0,bank:0,alt:21,vs:0,rpm:1000,hdg:157,rate:0,ball:0},c0:{thr:.1,flaps:0,pin:0,rin:0,brake:1},
+steps:[
+{t:'滑走路に入って待つ',dur:0,look:['hi','alt'],radio:[[A,'JA172S, runway 16L, line up and wait.','JA172S、滑走路16Lに入って待機してください。'],[M,'Runway 16L, line up and wait, JA172S.','滑走路16Lに入って待機します。JA172S。']],
+d:'滑走路16Lの中心線に機首を合わせて止まる。方向指示器は滑走路の向きの約157°、高度計は羽田空港の標高とほぼ同じ21ftを指している。フラップは0°（172Sの通常の離陸は0〜10°）。'},
+{t:'離陸の許可が出る',dur:3,look:['oil','fuel'],radio:[[A,'JA172S, wind calm, runway 16L, cleared for takeoff.','JA172S、風は無風、滑走路16L、離陸を許可します。'],[M,'Cleared for takeoff, runway 16L, JA172S.','離陸します。滑走路16L。JA172S。']],
+d:'許可の内容を復唱して確かめる。走り出す前に、油温・油圧が緑の範囲にあり、燃料が両方のタンクに入っていることをもう一度見る。'},
+{t:'ブレーキを離してスロットル全開',dur:5,look:['tach'],to:{asi:15,rpm:2350},c:{thr:1,brake:0},
+d:'スロットルを奥まで押し込む。走り出してすぐに回転計を見て、約2,300〜2,400rpmまで上がっていればエンジンは正常（172Sの飛行規程の目安）。回転が上がらないときは、離陸をやめる。'},
+{t:'加速する',dur:14,look:['asi'],to:{asi:52,rpm:2380},
+d:'速度計の針が上がっていく。40ktで白帯に、48ktで緑帯に入る。ラダーペダルで滑走路の中心線を保つ。'},
+{t:'55ktで機首を上げる',dur:3,look:['asi','ai'],to:{asi:57,pitch:8,alt:22},c:{pin:.55},
+d:'55ktになったら操縦輪をゆっくり引いて、前輪を浮かせる（飛行規程）。姿勢指示器の小さな飛行機が水平線より上へ。飛行規程の性能一覧では、最大重量・海面・無風で地上を走る距離は約960ft（約290m）。3,360mあるC滑走路の1割足らずで浮き上がる。'},
+{t:'地面を離れて上昇へ',dur:16,look:['vsi','alt','asi'],to:{asi:74,alt:200,vs:700,rpm:2450},c:{pin:.25},
+d:'浮き上がると昇降計がUP側へ動き、高度計の長い針が回り始める。上昇の速度は70〜80kt（飛行規程）。ここでは最もよく上がる速度Vy＝74ktに合わせる。'},
+{t:'上昇を続ける',dur:60,look:['vsi','alt'],to:{alt:900},c:{pin:.2},
+d:'昇降計は毎分約700ftのUP。172Sの海面での最大上昇率は毎分約730ft。速度74ktを保つよう、姿勢指示器で機首の角度を一定にする。'},
+{t:'1,000ftで水平飛行へ',dur:14,look:['alt','vsi','tach'],to:{alt:1000,vs:0,pitch:2,asi:100,rpm:2400},c:{pin:0,thr:.82},
+d:'目標の少し手前から機首を下げて上昇をやめる。速度が増えてきたらスロットルを少し戻し、回転数を約2,400rpm（目安）にする。高度計1,000ft、昇降計0で水平飛行の完成。'}]},
+turn:{name:'水平飛行・旋回',sub:'羽田沖の東京湾上空 ／ 高度1,000ft ／ 標準率旋回で左へ90°',ground:'sea',
+start:{asi:105,pitch:2,bank:0,alt:1000,vs:0,rpm:2400,hdg:160,rate:0,ball:0},c0:{thr:.82,flaps:0,pin:0,rin:0,brake:0},
+steps:[
+{t:'まっすぐ水平に飛ぶ',dur:0,look:['ai','alt','vsi'],
+d:'高度1,000ft、速度約105kt（目安）、方位160°でまっすぐ飛んでいる。姿勢指示器は水平、昇降計は0、旋回計の翼も水平。'},
+{t:'管制から向きの指示',dur:4,look:['hi'],radio:[[A,'JA172S, turn left heading 070.','JA172S、左に旋回して方位070°へ向けてください。'],[M,'Left heading 070, JA172S.','左旋回、方位070°。JA172S。']],
+d:'方位160°から左へ90°回って070°へ向ける。1秒に3°向きを変える標準率旋回なら、30秒かかる。'},
+{t:'傾けて旋回に入る',dur:4,look:['ai','tc'],to:{bank:-16,rate:-3,pitch:3,hdg:155},c:{rin:-.45,pin:.15},
+d:'操縦輪を左へ回し、左のラダーペダルも少し踏んで機体を傾ける。標準率旋回のバンク角の目安は真対気速度の約15%で、105ktなら約16°。旋回計の小さな飛行機の翼が「L」の印に重なる。'},
+{t:'旋回を続ける',dur:26,look:['hi','tc','alt'],to:{hdg:78},c:{rin:-.05},
+d:'方向指示器が1秒に3°ずつ回っていく。傾けると翼の揚力が斜めになるので、高度が下がらないよう操縦輪を少しだけ引き続ける。ボールは真ん中のまま。'},
+{t:'目標の手前で傾きを戻す',dur:4,look:['hi','ai'],to:{bank:0,rate:0,pitch:2,hdg:70},c:{rin:.4,pin:0},
+d:'目標の070°より、バンク角の半分くらい（約8°）手前の078°で、操縦輪を右へ回して傾きを戻し始める。戻している間も少しずつ向きが変わるので、ちょうど070°で翼が水平になる。'},
+{t:'水平飛行に戻る',dur:3,look:['hi','alt','vsi'],c:{rin:0},
+d:'方位070°、高度1,000ft、昇降計0。旋回の前と後で高度が変わっていなければ、上手な旋回。'}]},
+landing:{name:'着陸',sub:'羽田空港 C滑走路16L ／ 無風・晴れ ／ 最終進入から止まるまで',ground:'rw',
+start:{asi:65,pitch:-2,bank:0,alt:975,vs:-350,rpm:1600,hdg:157,rate:0,ball:0},c0:{thr:.35,flaps:30,pin:.1,rin:0,brake:0},
+steps:[
+{t:'最終進入（滑走路の約3マイル手前）',dur:0,look:['asi','vsi','alt'],radio:[[M,'Tokyo Tower, JA172S, 3 miles final, runway 16L.','羽田の管制塔へ。JA172Sです。滑走路16Lの約3マイル手前、最終進入中です。']],
+d:'3マイルは約5.6km。フラップ30°、速度60〜70kt（飛行規程）で、ここでは65ktを保つ。滑走路に向かって約3°の角度で降りるので、高度は約1,000ft、昇降計は毎分約350ftのDOWN。'},
+{t:'着陸の許可が出る',dur:20,look:['asi'],to:{alt:860},radio:[[A,'JA172S, runway 16L, wind calm, cleared to land.','JA172S、滑走路16L、風は無風、着陸を許可します。'],[M,'Cleared to land, runway 16L, JA172S.','着陸します。滑走路16L。JA172S。']],
+d:'許可の内容を復唱して確かめる。そのあいだも速度と降りる角度は一定に保つ。'},
+{t:'降下を続ける',dur:127,look:['asi','vsi','alt'],to:{alt:120},
+d:'速度計は白帯の中の65kt、昇降計は毎分約350ftのDOWN。速度が増えたら機首を少し上げ、高すぎる・低すぎるときはスロットルで調整する。'},
+{t:'滑走路の端を越える',dur:8,look:['asi','alt'],to:{alt:71,asi:62,rpm:1100},c:{thr:.12},
+d:'高さ約50ftで滑走路の端を越える。スロットルを絞っていく。'},
+{t:'機首を上げる（フレア）',dur:8,look:['ai','asi'],to:{alt:23,vs:-80,pitch:5,asi:52,rpm:750},c:{thr:0,pin:.6},
+d:'地面の少し上で操縦輪をゆっくり引き、機首を上げて降りる勢いをゆるめる。エンジンはアイドル。'},
+{t:'主輪から接地',dur:2,look:['asi','alt'],to:{alt:21,vs:0,pitch:4,asi:48},c:{pin:.7},
+d:'後ろの車輪（主輪）から先に接地する（飛行規程）。高度計は羽田の標高とほぼ同じ21ftに戻る。'},
+{t:'前輪をそっとおろす',dur:5,look:['ai'],to:{pitch:0,asi:35},c:{pin:.1},
+d:'速度が落ちてきたら、前輪を静かにおろす（飛行規程）。'},
+{t:'ブレーキで止まる',dur:10,look:['asi'],to:{asi:0},c:{brake:1,pin:0},radio:[[A,'JA172S, contact Tokyo Ground.','JA172S、地上管制に切り替えてください。'],[M,'Contact Tokyo Ground, JA172S.','地上管制に切り替えます。JA172S。']],
+d:'ブレーキは必要な分だけ使う（飛行規程）。飛行規程の性能一覧では、最大重量・海面・無風で接地から止まるまで約575ft（約175m）。'}]}};
+for(const k in SC){const s=SC[k];let a={...s.start},c={...s.c0};s.S=[];s.C=[];s.T=[];let tt=0;s.steps.forEach(p=>{a={...a,...(p.to||{})};c={...c,...(p.c||{})};tt+=p.dur;s.S.push(a);s.C.push(c);s.T.push(tt)})}
+
+const F={sc:'takeoff',i:0,play:false,spd:4,raf:0,tm:0,cur:null,ctl:null,el:0,off:0,last:0,rate:1,mid:false};
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function dSide(c){const agl=Math.max(0,S.alt-ELEV),y=163-Math.min(agl,1150)*.115,sea=SC[F.sc].ground==='sea',o=fx(-(F.off%60));
+let g='<rect width="600" height="220" fill="url(#sk2)"/>';
+for(const a of [0,250,500,750,1000]){const yy=190-a*.115;g+=`<line x1="58" y1="${fx(yy)}" x2="600" y2="${fx(yy)}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 6"/>${a?`<text x="8" y="${fx(yy+4)}" font-size="12" fill="#1d3b5c" font-family="B612,Arial,sans-serif">${a.toLocaleString('en-US')} ft</text>`:''}`}
+g+=sea?`<rect y="190" width="600" height="30" fill="#2a679f"/><line x1="0" y1="200" x2="600" y2="200" stroke="#9cc7ee" stroke-width="2" stroke-dasharray="16 44" stroke-dashoffset="${o}"/><line x1="0" y1="212" x2="600" y2="212" stroke="#9cc7ee" stroke-width="2" stroke-dasharray="10 50" stroke-dashoffset="${fx(-(F.off*1.3%60))}"/>`
+:`<rect y="190" width="600" height="30" fill="#7da35e"/><rect y="193" width="600" height="20" fill="#4f5358"/><line x1="0" y1="203" x2="600" y2="203" stroke="#fff" stroke-width="2.5" stroke-dasharray="30 30" stroke-dashoffset="${o}"/>`;
+const pr=S.rpm>300?'<ellipse cx="65" cy="-1" rx="2.5" ry="15" fill="#333" fill-opacity=".35"/>':'<line x1="65" y1="-15" x2="65" y2="13" stroke="#333" stroke-width="2.5"/>';
+g+=`<g transform="translate(300 ${fx(y)}) rotate(${fx(-S.pitch)})">
+<line x1="8" y1="6" x2="4" y2="21" stroke="#3a3d42" stroke-width="3"/><circle cx="4" cy="22" r="5" fill="#222"/><line x1="52" y1="5" x2="53" y2="21" stroke="#3a3d42" stroke-width="3"/><circle cx="53" cy="23" r="4" fill="#222"/>
+<polygon points="-44,-6 -60,-27 -66,-27 -63,-3" fill="#f4f5f7" stroke="#2a2d31" stroke-width="1.2"/>
+<path d="M64,-1 L56,-7 L46,-8 L36,-17 L6,-17 L-6,-11 L-58,-5 L-63,-3 L-60,1 L-10,6 L40,7 L58,4 L64,1 Z" fill="#f4f5f7" stroke="#2a2d31" stroke-width="1.2"/>
+<path d="M-58,-1 L40,2" stroke="#1f4e8c" stroke-width="2.5"/>
+<line x1="-67" y1="-3" x2="-47" y2="-3" stroke="#2a2d31" stroke-width="3" stroke-linecap="round"/>
+<polygon points="44,-9 36,-16 25,-16 25,-9" fill="#7fb3e0"/><polygon points="22,-16 8,-16 3,-10 22,-9" fill="#7fb3e0"/>
+<line x1="30" y1="-18" x2="21" y2="5" stroke="#3a3d42" stroke-width="2"/>
+<path d="M20,-19 Q24,-23 34,-22 Q42,-21 44,-19 Q32,-18 20,-18 Z" fill="#f4f5f7" stroke="#2a2d31" stroke-width="1.2"/>
+<g transform="rotate(${fx(-c.flaps)} 20 -18.5)"><path d="M11,-19 L20,-20 L20,-17.5 Z" fill="#d9dde2" stroke="#2a2d31" stroke-width="1"/></g>
+${pr}</g>`;
+return g}
+function dCtls(c){const th=cl(c.thr,0,1),fl=c.flaps,p=c.pin,r=c.rin,br=c.brake>.5;
+const thr=`<svg viewBox="0 0 160 64" aria-hidden="true"><rect x="16" y="24" width="128" height="10" rx="5" fill="#3a3f46"/><rect x="16" y="24" width="${fx(th*128)}" height="10" rx="5" fill="#62b4ff"/><circle cx="${fx(16+th*128)}" cy="29" r="11" fill="#111" stroke="#9aa3ad" stroke-width="3"/><text x="16" y="58" font-size="12" fill="#adb7c1">アイドル</text><text x="144" y="58" font-size="12" fill="#adb7c1" text-anchor="end">全開</text></svg>`;
+let det='';[0,10,20,30].forEach((v,j)=>{const x=20+j*40;det+=`<line x1="${x}" y1="18" x2="${x}" y2="34" stroke="#6b737c" stroke-width="2"/><text x="${x}" y="58" font-size="12" fill="#adb7c1" text-anchor="middle">${v}°</text>`});
+const fla=`<svg viewBox="0 0 160 64" aria-hidden="true"><rect x="20" y="22" width="120" height="8" rx="4" fill="#3a3f46"/>${det}<rect x="${fx(12+fl/30*120)}" y="14" width="16" height="24" rx="4" fill="#e9edf1" stroke="#111" stroke-width="2"/></svg>`;
+const yk=`<svg viewBox="0 0 160 64" aria-hidden="true"><g transform="translate(0 ${fx(-p*8)}) rotate(${fx(r*30)} 70 34)"><path d="M40,22 V36 H100 V22" fill="none" stroke="#e9edf1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="36" r="8" fill="#e9edf1"/></g><line x1="138" y1="34" x2="138" y2="${fx(34-p*22)}" stroke="#ffd166" stroke-width="4"/>${Math.abs(p)>.05?`<polygon points="${p>0?'130,'+fx(34-p*22)+' 146,'+fx(34-p*22)+' 138,'+fx(26-p*22):'130,'+fx(34-p*22)+' 146,'+fx(34-p*22)+' 138,'+fx(42-p*22)}" fill="#ffd166"/>`:''}<circle cx="138" cy="34" r="3" fill="#ffd166"/></svg>`;
+const bk=`<svg viewBox="0 0 160 64" aria-hidden="true"><rect x="36" y="${br?18:12}" width="34" height="40" rx="6" fill="${br?'#e5322d':'#3a3f46'}"/><rect x="90" y="${br?18:12}" width="34" height="40" rx="6" fill="${br?'#e5322d':'#3a3f46'}"/></svg>`;
+const tl=th<.03?'アイドル':th>.97?'全開':'開き 約'+Math.round(th*100)+'%';
+const pl=p>.4?'引く':p>.08?'少し引く':p<-.08?'押す':'中立',rl=r<-.1?'・左へ回す':r>.1?'・右へ回す':'';
+return `<div><b>スロットル</b>${thr}<span>${tl}</span></div><div><b>フラップ</b>${fla}<span>${Math.round(fl)}°</span></div><div><b>操縦輪</b>${yk}<span>${pl}${rl}</span></div><div><b>ブレーキ</b>${bk}<span>${br?'踏む':'離す'}</span></div>`}
+function fApply(st,ct,t){t=t||performance.now();const dt=F.last?Math.min(.1,(t-F.last)/1000):0;F.last=t;F.off+=st.asi*dt*F.rate*.6;
+Object.assign(S,st);S.vsShow=st.vs;F.cur={...st};F.ctl={...ct};
+['asi','ai','alt','tc','hi','vsi','tach'].forEach(id=>{pv(id).innerHTML=INS[id].d(S)});
+$('side').innerHTML=dSide(ct);$('ctls').innerHTML=dCtls(ct);
+const agl=Math.max(0,Math.round(S.alt-ELEV));
+$('srd').innerHTML=`<span>高度 <b>${n0(S.alt)} ft</b>（地面から ${n0(agl)} ft）</span><span>速度 <b>${Math.round(S.asi)} kt</b></span><span>機首 <b>${S.pitch>0.5?'+':''}${Math.round(S.pitch)}°</b></span>`;
+$('f-time').textContent='経過 '+mmss(F.el)+'（実際の時間）'}
+function fRender(){const s=SC[F.sc],p=s.steps[F.i],n=s.steps.length;
+$('f-num').textContent='手順 '+(F.i+1)+' / '+n;$('f-t').textContent=p.t;$('f-d').textContent=p.d;
+$('f-look').innerHTML='注目する計器：'+p.look.map(id=>'<b>'+INS[id].ja+'</b>').join('・');
+document.querySelectorAll('.ins').forEach(b=>b.classList.toggle('look',p.look.includes(b.dataset.id)));
+let r='';s.steps.slice(0,F.i+1).forEach((q,j)=>(q.radio||[]).forEach(([w,en,ja])=>{r+=`<div class="rl ${w}${j===F.i?' now':''}"><span class="who">${w===A?'管制':'自機（JA172S）'}</span><p class="en">${en}</p><p>${ja}</p></div>`}));
+$('f-radio').innerHTML=r||'<p class="none">この手順では、まだ無線のやりとりはない。</p>';
+$('slist').querySelectorAll('li').forEach((li,j)=>{li.classList.toggle('on',j===F.i);li.classList.toggle('done',j<F.i)});
+$('prevb').disabled=F.i===0;$('firstb').disabled=F.i===0;$('nextb').disabled=F.i===n-1}
+function fTo(i,ms,done){cancelAnimationFrame(F.raf);const s=SC[F.sc],a={...F.cur},b=s.S[i],ca={...F.ctl},cb=s.C[i],e0=F.el,e1=s.T[i];
+if(RM||ms<=0){F.el=e1;F.rate=0;fApply(b,cb);F.raf=0;done&&done();return}
+F.rate=(e1-e0)*1000/ms;const t0=performance.now();F.last=t0;
+const fr=t=>{const k=Math.min(1,(t-t0)/ms),st={},ct={};
+for(const q of FK){if(q==='hdg'){const d=((b.hdg-a.hdg+540)%360)-180;st.hdg=(a.hdg+d*k+360)%360}else st[q]=a[q]+(b[q]-a[q])*k}
+for(const q of CK)ct[q]=ca[q]+(cb[q]-ca[q])*k;
+F.el=e0+(e1-e0)*k;fApply(st,ct,t);
+if(k<1)F.raf=requestAnimationFrame(fr);else{F.raf=0;done&&done()}};
+F.raf=requestAnimationFrame(fr)}
+function fPause(){F.mid=!!F.raf;F.play=false;clearTimeout(F.tm);cancelAnimationFrame(F.raf);F.raf=0;$('playb').textContent='▶ 再生'}
+function fAdv(){if(!F.play)return;const s=SC[F.sc];if(F.i>=s.steps.length-1){fPause();F.mid=false;return}
+F.i++;fRender();fTo(F.i,s.steps[F.i].dur*1000/F.spd,()=>{if(F.play)F.tm=setTimeout(fAdv,RM?1500:900)})}
+function fPlay(){const s=SC[F.sc];if(F.i>=s.steps.length-1&&!F.mid)fJump(0);F.play=true;$('playb').textContent='⏸ 一時停止';
+if(F.mid){F.mid=false;fTo(F.i,Math.max(0,(s.T[F.i]-F.el))*1000/F.spd,()=>{if(F.play)F.tm=setTimeout(fAdv,RM?1500:900)})}else fAdv()}
+function fJump(i){fPause();F.mid=false;F.i=i;fTo(i,0);fRender()}
+function fNext(){const s=SC[F.sc];if(F.i>=s.steps.length-1)return;fPause();F.mid=false;F.i++;fRender();fTo(F.i,Math.min(1600,s.steps[F.i].dur*1000))}
+function fLoad(k){fPause();F.mid=false;F.sc=k;F.i=0;F.el=0;F.off=0;F.rate=0;const s=SC[k];F.cur={...s.S[0]};F.ctl={...s.C[0]};
+$('f-name').textContent=s.name;$('f-sub').textContent=s.sub;
+$('slist').innerHTML=s.steps.map((p,j)=>`<li><button data-j="${j}">${p.t}</button></li>`).join('');
+document.querySelectorAll('.sc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===k));
+F.last=0;fApply(F.cur,F.ctl);fRender();try{history.replaceState(null,'','#fly-'+k)}catch(e){}}
+function setMode(m,k){
+if(m==='fly'){if(mode!=='fly'){saved={...S};mode='fly';document.body.dataset.mode='fly';$('info').hidden=true;$('fly').hidden=false;$('ltools').hidden=true;
+document.querySelectorAll('.ins').forEach(b=>b.classList.remove('sel'));delete $('panel').dataset.sys;document.querySelectorAll('.tb[data-sys]').forEach(x=>x.setAttribute('aria-pressed','false'));
+Object.assign(S,{fl:D0.fl,fr:D0.fr,ot:D0.ot,op:D0.op,qnh:29.92,kset:29.92});pv('fuel').innerHTML=dFUEL(S);pv('oil').innerHTML=dOIL(S);$('lamp').classList.remove('on')}
+fLoad(k||F.sc)}
+else{if(mode==='learn')return;fPause();mode='learn';document.body.dataset.mode='learn';$('info').hidden=false;$('fly').hidden=true;$('ltools').hidden=false;
+document.querySelectorAll('.ins').forEach(b=>b.classList.remove('look'));Object.assign(S,saved||D0);ORDER.forEach(draw);select(sel)}
+$('t-learn').setAttribute('aria-selected',mode==='learn');$('t-fly').setAttribute('aria-selected',mode==='fly')}
+$('t-learn').onclick=()=>setMode('learn');
+$('t-fly').onclick=()=>setMode('fly');
+document.querySelector('.scs').addEventListener('click',e=>{const b=e.target.closest('.sc');if(b)fLoad(b.dataset.sc)});
+$('slist').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)fJump(+b.dataset.j)});
+$('playb').onclick=()=>F.play?fPause():fPlay();
+$('nextb').onclick=fNext;
+$('prevb').onclick=()=>{if(F.i>0)fJump(F.i-1)};
+$('firstb').onclick=()=>fJump(0);
+$('spd').onchange=e=>{F.spd=+e.target.value;if(F.play){fPause();fPlay()}};
+
 /* 起動 */
+document.body.dataset.mode='learn';
 ORDER.forEach(id=>{pv(id).innerHTML=INS[id].d(S)});
-const h=location.hash.slice(1);if(INS[h])select(h);else select('asi',false,true);
-addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(INS[k]&&k!==sel)select(k,true)});
+function route(sc){const k=location.hash.slice(1);
+if(k.startsWith('fly-')&&SC[k.slice(4)]){setMode('fly',k.slice(4));if(sc)$('panel-area').scrollIntoView({behavior:RM?'auto':'smooth'})}
+else if(INS[k]){setMode('learn');if(k!==sel)select(k,true)}}
+const h=location.hash.slice(1);if(INS[h])select(h);else{select('asi',false,true);route(false)}
+addEventListener('hashchange',()=>route(true));
 }
 </script>
 </body>
