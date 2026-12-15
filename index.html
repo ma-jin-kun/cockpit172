@@ -49,7 +49,7 @@ button{font:inherit;cursor:pointer}
 <div class="in">
 <h1>セスナ172 コックピット教室</h1>
 <p>操縦席のアナログ計器を、針を動かしながら読み解こう。計器をタップすると、読み方・しくみ・注意点が出てくる。目盛りの数値はセスナ172S（アナログ計器版）の公開資料にもとづいている。</p>
-<nav class="links scroll" aria-label="ページ内リンク"><a href="#panel-area">計器パネル</a><a href="#fly-takeoff">飛行の場面</a><a href="#vspeed">172Sの速度</a><a href="#links-sys">計器のつながり</a><a href="#scan-sec">計器の見回し方</a><a href="#next-up">これから追加</a></nav>
+<nav class="links scroll" aria-label="ページ内リンク"><a href="#panel-area">計器パネル</a><a href="#fly-takeoff">飛行の場面</a><a href="#gloss">用語集</a><a href="#vspeed">172Sの速度</a><a href="#links-sys">計器のつながり</a><a href="#scan-sec">計器の見回し方</a><a href="#next-up">これから追加</a></nav>
 </div>
 </header>
 
@@ -193,12 +193,47 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0;grid-template-columns:repe
 .keys{font-size:13px;color:var(--dmute);margin:8px 0 0}
 [data-fm=view] .keys{display:none}
 @media(max-width:600px){.keys{display:none}}
+/* 用語集 */
+body[data-gl] .pcol,body[data-gl] #info,body[data-gl] #fly{display:none!important}
+body[data-gl] .dgrid{display:block}
+.gloss h2{font-size:clamp(24px,3vw,32px);margin:4px 0 0;color:#fff}
+.glead{color:#dfe4e9;margin:8px 0 14px;max-width:48em}.saynote{color:var(--dmute)}.nosay .saynote{display:none}
+.gql{display:block;font-size:14px;color:var(--dmute);margin-bottom:4px}
+#gq{width:100%;max-width:560px;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #4d5258;background:#1d2125;color:var(--dink)}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.gcats a{min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;border:1px solid #4d5258;color:var(--dink);text-decoration:none;font-size:14px}
+.gcats small{color:var(--dmute)}
+.gcat h3{font-size:20px;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid #3a3f46;color:#fff;scroll-margin-top:12px}
+.gls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.ge{background:#2d3136;border-radius:12px;padding:12px 14px;scroll-margin-top:12px;transition:box-shadow .3s}
+.ge.hit{box-shadow:0 0 0 3px #ffd166}
+.ge h4,.gph{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;color:#fff}
+.ab{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:#454b52;color:#fff;font-family:B612,Arial,sans-serif}
+.kana{font-size:13px;color:var(--dmute);margin:2px 0 0!important}
+.gja{font-weight:700;color:#ffd166!important;margin:6px 0 2px!important}
+.ge p,.gpop p{margin:4px 0;font-size:14px;line-height:1.65;color:#dfe4e9}
+.gl a{color:#8cc8ff;margin-right:6px}
+.gnone{color:#ffd166}.gfoot{font-size:13px;color:var(--dmute);margin-top:18px;max-width:48em}
+.say{min-width:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid #4d5258;background:#30343a;color:var(--dink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;vertical-align:middle;margin-left:6px}
+.say svg{width:18px;height:18px}.say:hover{background:#3a3f46}.nosay .say{display:none}
+.srcs{margin-top:10px}.srch{font-size:13px;color:var(--dmute);margin:16px 0 0}
+.src{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 0!important;font-size:13px!important;color:var(--dmute)!important}
+.srcb{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #4d5258;background:#30343a;color:var(--dink);text-decoration:none;font-size:13px;white-space:nowrap}
+.srcb::after{content:'↗';margin-left:4px}.srcb:hover{background:#3a3f46}
+button.gt{font:inherit;color:inherit;background:none;border:0;border-radius:2px;padding:0;margin:0;line-height:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#ffd166}
+button.gt:hover,button.gt[aria-expanded=true]{background:rgba(255,209,102,.18)}
+button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
+.gpop{position:fixed;z-index:60;width:min(340px,calc(100vw - 16px));background:#23272c;color:#e9edf1;border:1px solid #545a61;border-radius:12px;padding:10px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.gph b{font-size:16px}.gpx{margin-left:auto;min-width:36px;min-height:36px;border-radius:8px;border:1px solid #4d5258;background:#30343a;color:var(--dink);font-size:18px;cursor:pointer}
+.gpgo a{color:#8cc8ff}
+.rl .en .say{min-width:32px;min-height:32px}
 </style>
 <section class="band deck" id="panel-area" aria-label="計器パネル">
 <div class="in">
 <div class="modes" role="tablist" aria-label="モード">
 <button role="tab" id="t-learn" aria-selected="true">計器を1つずつ学ぶ</button>
 <button role="tab" id="t-fly" aria-selected="false">飛行の場面</button>
+<button role="tab" id="t-gloss" aria-selected="false">用語集</button>
 </div>
 <div class="dgrid">
 <div class="pcol">
@@ -230,6 +265,7 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0;grid-template-columns:repe
 <div><div id="ctrls"></div><dl id="read"></dl></div>
 </div>
 <div class="ibody" id="ibody"></div>
+<div class="srcs" id="isrc"></div>
 <nav class="pn" aria-label="計器の切り替え"><button class="tb" id="prev">← 前の計器</button><button class="tb" id="next">次の計器 →</button></nav>
 </article>
 
@@ -262,6 +298,7 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0;grid-template-columns:repe
 <h3 id="f-t"></h3>
 <p id="f-d"></p>
 <p class="lk" id="f-look"></p>
+<div class="srcs" id="f-src"></div>
 </div>
 <div class="task" id="task" hidden>
 <div class="th"><p class="tt">やってみよう</p><div class="lv" role="group" aria-label="難しさ"><button type="button" id="lv-e" aria-pressed="true">やさしい</button><button type="button" id="lv-n" aria-pressed="false">ふつう</button></div></div>
@@ -280,6 +317,16 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0;grid-template-columns:repe
 <h4>この場面の手順</h4>
 <ol class="slist" id="slist"></ol>
 <p class="rnote">羽田空港の標高は21ft、C滑走路（16L/34R）は長さ3,360mで、16Lの向きは約157°。実際の羽田では、セスナ172のような小型機はほとんど飛ばない。この場面は「もし172Sで羽田を使ったら」という設定。手順と速度は172Sの飛行規程にもとづき、姿勢の角度や一部の回転数・速度は目安。「自分でやってみる」の機体の動きは、学習用に単純にした計算。</p>
+</section>
+<section class="gloss" id="gloss" hidden aria-labelledby="gtitle">
+<h2 id="gtitle">航空用語集</h2>
+<p class="glead">このアプリに出てくる航空用語<span id="gnum"></span>語。英語・読み方・意味をまとめた。本文の点線の付いた言葉をタップしても、ここの説明が出る。<span class="saynote">スピーカーのボタンで英語の発音を聞ける（端末の読み上げ機能を使うので、声は端末によって違う）。</span></p>
+<label for="gq" class="gql">用語をさがす</label>
+<input type="search" id="gq" placeholder="日本語・英語・読み方（例：フラップ、stall、すとーる）" autocomplete="off">
+<nav class="gcats" id="gcats" aria-label="分類"></nav>
+<p class="gnone" id="gnone" hidden>見つからなかった。別の言葉でさがしてみよう。</p>
+<div id="glist"></div>
+<p class="gfoot">説明はこのアプリのために書いたもの。「原典を見る」は、FAA（アメリカ連邦航空局）が無料で公開している英語のハンドブック（PDF）を開く。iPadなどでは指定のページが開かないことがあるので、そのときは案内のページ番号を目安にしよう。</p>
 </section>
 </div>
 </div>
@@ -372,12 +419,14 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0;grid-template-columns:repe
 <div class="now"><b>計器パネル（完成）</b><span>基本6計器とエンジン計器の読み方</span></div>
 <div class="now"><b>飛行の場面（完成）</b><span>離陸・上昇、水平飛行・旋回、着陸で計器がどう動くか</span></div>
 <div class="now"><b>操縦装置・自分でやってみる（完成）</b><span>3つの場面すべてで、操縦輪・ラダー・スロットル・ミクスチャーなどを自分で動かせる。難しさは「やさしい」「ふつう」から選べる</span></div>
-<div><b>航空の基礎知識と用語集</b><span>揚力、気象、空のルール、無線の言葉</span></div>
+<div class="now"><b>航空用語集（完成）</b><span>英語・読み方・意味。本文の言葉をタップして説明、英語の読み上げ、FAAのハンドブックの該当ページへ</span></div>
+<div><b>航空の基礎知識</b><span>揚力、気象、空のルール</span></div>
 <div><b>写真と資格への道のり</b><span>実機の写真、自家用操縦士までの流れ、参考リンク</span></div>
 </div>
 </div>
 </section>
 </main>
+<div class="gpop" id="gpop" role="dialog" aria-labelledby="gp-en" hidden></div>
 
 <style>
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -396,7 +445,8 @@ footer a{color:var(--blue)}
 <li><a href="https://aircraftspruce.com/catalog/inpages/sliTach3.php">Aircraft Spruce 回転計一覧（172Sの3段の緑帯）</a></li>
 <li><a href="https://simtuts.com/type-rating/c172/fuel-system">C172S Fuel System（燃料タンクの容量と切り替えレバー）</a></li>
 <li><a href="https://www.data.jma.go.jp/haneda-airport/weather_topics/file/rjtt_wt20151030.pdf">東京航空地方気象台「WEATHER TOPICS」（QNHの説明）</a></li>
-<li><a href="https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf">FAA Pilot's Handbook of Aeronautical Knowledge 第8章 Flight Instruments（計器のしくみ・英語）</a></li>
+<li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">FAA Pilot's Handbook of Aeronautical Knowledge（FAA-H-8083-25C、各章のPDF・英語）</a>：用語集と「原典を見る」で第5〜8章・第14章を使用</li>
+<li><a href="https://faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook">FAA Airplane Flying Handbook（FAA-H-8083-3C、各章のPDF・英語）</a>：用語集と「原典を見る」で第3章・第6章・第9章を使用</li>
 <li><a href="https://manualslib.com/manual/1065017/Cessna-172s-Nav-Iii.html?page=131">Cessna 172S NAV III 飛行規程（離陸滑走中の回転数 約2,300〜2,400rpm）</a></li>
 <li><a href="https://www.manualslib.com/manual/1447153/Cessna-172r.html?page=94">Cessna 172R 飛行規程（通常の離陸の手順。172Sと同じ内容）</a></li>
 <li><a href="https://www.manualslib.com/manual/1447153/Cessna-172r.html?page=180">Cessna 172R 情報マニュアル（EGT計は計器盤の左下、燃料流量計と一体）</a></li>
@@ -639,7 +689,7 @@ function select(id,scroll,keepHash){sel=id;const I=INS[id];
 document.querySelectorAll('.ins').forEach(b=>b.classList.toggle('sel',b.dataset.id===id));
 $('iname').textContent=I.ja;$('ien').textContent=I.en;const sc=$('isys');sc.textContent=SYS[I.sys];sc.className='chip '+I.sys;
 $('ctrls').innerHTML=I.c.map(c=>c[0]==='btn'?`<p class="qb"><button class="tb" id="c-btn">${c[1]}</button></p>`:`<div class="ctl"><label for="c-${c[0]}"><span>${c[1]}</span><output id="o-${c[0]}">${fmt(c[0],S[c[0]])}</output></label><input type="range" id="c-${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${S[c[0]]}"></div>`).join('');
-$('ibody').innerHTML=I.b;draw(id);
+$('ibody').innerHTML=I.b;gClose();gMark($('ibody'),ISK[id]||[id]);$('isrc').innerHTML=ISRC[id]?'<p class="srch">原典（FAAのハンドブック・英語）</p>'+srcH(ISRC[id]):'';draw(id);
 if(!keepHash)try{history.replaceState(null,'','#'+id)}catch(e){}
 if(scroll){const r=$('info').getBoundingClientRect();if(r.top>innerHeight*.75||r.top<0)$('info').scrollIntoView({behavior:'smooth',block:'start'})}}
 
@@ -911,11 +961,11 @@ const agl=Math.max(0,Math.round(S.alt-ELEV));
 $('srd').innerHTML=`<span>高度 <b>${n0(S.alt)} ft</b>（地面から ${n0(agl)} ft）</span><span>速度 <b>${Math.round(S.asi)} kt</b></span><span>機首 <b>${S.pitch>0.5?'+':''}${Math.round(S.pitch)}°</b></span>`;
 $('f-time').textContent='経過 '+mmss(F.el)+'（実際の時間）'}
 function fRender(){const s=SC[F.sc],p=s.steps[F.i],n=s.steps.length;
-$('f-num').textContent='手順 '+(F.i+1)+' / '+n;$('f-t').textContent=p.t;$('f-d').textContent=p.d;
+$('f-num').textContent='手順 '+(F.i+1)+' / '+n;$('f-t').textContent=p.t;gClose();$('f-d').textContent=p.d;gMark($('f-d'));$('f-src').innerHTML=srcH((FSRC[F.sc]||[])[F.i]);
 $('f-look').innerHTML='注目する計器：'+p.look.map(id=>'<b>'+INS[id].ja+'</b>').join('・');
 document.querySelectorAll('.ins').forEach(b=>b.classList.toggle('look',p.look.includes(b.dataset.id)));
-let r='';s.steps.slice(0,F.i+1).forEach((q,j)=>(q.radio||[]).forEach(([w,en,ja])=>{r+=`<div class="rl ${w}${j===F.i?' now':''}"><span class="who">${w===A?'管制':'自機（JA172S）'}</span><p class="en">${en}</p><p>${ja}</p></div>`}));
-$('f-radio').innerHTML=r||'<p class="none">この手順では、まだ無線のやりとりはない。</p>';
+let r='';s.steps.slice(0,F.i+1).forEach((q,j)=>(q.radio||[]).forEach(([w,en,ja])=>{r+=`<div class="rl ${w}${j===F.i?' now':''}"><span class="who">${w===A?'管制':'自機（JA172S）'}</span><p class="en" lang="en">${en}${sayB(en,'この英文を聞く')}</p><p>${ja}</p></div>`}));
+$('f-radio').innerHTML=r||'<p class="none">この手順では、まだ無線のやりとりはない。</p>';$('f-radio').querySelectorAll('.en').forEach(e=>gMark(e));
 $('slist').querySelectorAll('li').forEach((li,j)=>{li.classList.toggle('on',j===F.i);li.classList.toggle('done',j<F.i)});
 $('prevb').disabled=F.i===0;$('firstb').disabled=F.i===0;$('nextb').disabled=F.i===n-1||(F.fm==='try'&&!T.done);$('t-next').hidden=!(F.fm==='try'&&T.done&&F.i<n-1)}
 function fTo(i,ms,done,keep){cancelAnimationFrame(F.raf);const s=SC[F.sc],a={...F.cur},b=s.S[i],ca={...F.ctl},cb=keep?ca:s.C[i],e0=F.el,e1=s.T[i];
@@ -1024,13 +1074,14 @@ document.querySelectorAll('.sc').forEach(b=>b.setAttribute('aria-pressed',b.data
 $('fm-try').disabled=!s.tries;$('fm-try').textContent=s.tries?'自分でやってみる':'自分でやってみる（準備中）';
 F.last=0;setFm(F.fm==='try'&&s.tries?'try':'view');try{history.replaceState(null,'','#fly-'+k)}catch(e){}}
 function setMode(m,k){
+if(gl){setGloss(false);$('panel-area').scrollIntoView({block:'start'});if(m==='learn'&&mode==='learn'){try{history.replaceState(null,'','#'+sel)}catch(e){}}}
 if(m==='fly'){if(mode!=='fly'){saved={...S};mode='fly';document.body.dataset.mode='fly';$('info').hidden=true;$('fly').hidden=false;$('ltools').hidden=true;
 document.querySelectorAll('.ins').forEach(b=>b.classList.remove('sel'));delete $('panel').dataset.sys;document.querySelectorAll('.tb[data-sys]').forEach(x=>x.setAttribute('aria-pressed','false'));
 Object.assign(S,{fl:D0.fl,fr:D0.fr,ot:D0.ot,op:D0.op,qnh:29.92,kset:29.92});pv('fuel').innerHTML=dFUEL(S);pv('oil').innerHTML=dOIL(S);$('lamp').classList.remove('on')}
 fLoad(k||F.sc)}
 else{if(mode==='learn')return;fPause();tStop();mode='learn';document.body.dataset.mode='learn';$('info').hidden=false;$('fly').hidden=true;$('ltools').hidden=false;
 document.querySelectorAll('.ins').forEach(b=>b.classList.remove('look'));Object.assign(S,saved||D0);ORDER.forEach(draw);select(sel)}
-$('t-learn').setAttribute('aria-selected',mode==='learn');$('t-fly').setAttribute('aria-selected',mode==='fly')}
+tabsSel()}
 $('t-learn').onclick=()=>setMode('learn');
 $('t-fly').onclick=()=>setMode('fly');
 $('fm-view').onclick=()=>setFm('view');
@@ -1044,13 +1095,223 @@ $('prevb').onclick=()=>{if(F.i<=0)return;if(F.fm==='try')tGo(F.i-1);else fJump(F
 $('firstb').onclick=()=>{if(F.fm==='try')tGo(0);else fJump(0)};
 $('spd').onchange=e=>{F.spd=+e.target.value;if(F.play){fPause();fPlay()}};
 
+/* ===== 用語集・原典 ===== */
+const BK={
+P5:['https://www.faa.gov/sites/faa.gov/files/07_phak_ch5.pdf','パイロットの航空知識ハンドブック','第5章 飛行の空気力学'],
+P6:['https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf','パイロットの航空知識ハンドブック','第6章 操縦装置'],
+P7:['https://www.faa.gov/sites/faa.gov/files/09_phak_ch7.pdf','パイロットの航空知識ハンドブック','第7章 機体のシステム'],
+P8:['https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf','パイロットの航空知識ハンドブック','第8章 飛行計器'],
+P14:['https://www.faa.gov/sites/faa.gov/files/16_phak_ch14.pdf','パイロットの航空知識ハンドブック','第14章 空港の運用'],
+A3:['https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/04_afh_ch3.pdf','飛行機の操縦ハンドブック','第3章 基本の飛行操作'],
+A6:['https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf','飛行機の操縦ハンドブック','第6章 離陸と出発上昇'],
+A9:['https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf','飛行機の操縦ハンドブック','第9章 進入と着陸']};
+const GC=[['ins','計器'],['ctl','操縦装置'],['spd','速度と単位'],['pro','飛び方と手順'],['rad','無線']];
+/* id, 分類, 英語, 略語, カタカナ, 日本語, 説明, 本文で探す語, アプリ内の場所, 原典, 読み上げ用 */
+const G=[
+['asi','ins','airspeed indicator','ASI','エアスピード・インディケーター','速度計','まわりの空気に対する速さ（対気速度）を示す計器。単位はノット。',['速度計'],['L:asi'],[['P8','8-8','速度計']]],
+['ai','ins','attitude indicator','AI','アティテュード・インディケーター','姿勢指示器','機首の上げ下げと翼の傾きを、空と地面の絵で示す計器。中のジャイロが向きを保つ。',['姿勢指示器'],['L:ai'],[['P8','8-18','姿勢指示器']]],
+['alt','ins','altimeter','','アルティミター','高度計','まわりの気圧から高さを示す計器。その日の気圧（QNH）に合わせて使う。',['高度計'],['L:alt'],[['P8','8-3','高度計']]],
+['tc','ins','turn coordinator','','ターン・コーディネーター','旋回計','向きを変える速さと、ボールで横滑りを示す計器。172Sでは電気で動く。',['旋回計'],['L:tc'],[['P8','8-17','旋回計']]],
+['hi','ins','heading indicator','HI','ヘディング・インディケーター','方向指示器','機首の向き（方位）を示す計器。ジャイロで動き、ときどき磁気コンパスに合わせ直す。',['方向指示器'],['L:hi'],[['P8','8-19','方向指示器']]],
+['vsi','ins','vertical speed indicator','VSI','バーティカル・スピード・インディケーター','昇降計','1分間に何フィート上昇・降下しているかを示す計器。少し遅れて動く。',['昇降計'],['L:vsi'],[['P8','8-7','昇降計']]],
+['tach','ins','tachometer','','タコメーター','回転計','エンジン（プロペラ）の1分間の回転数を示す計器。172Sではエンジンの力の目安になる。',['回転計'],['L:tach'],[['P7','7-5','固定ピッチプロペラと回転計']]],
+['fuelg','ins','fuel quantity indicator','','フューエル・クワンティティ・インディケーター','燃料計','左右の翼のタンクに残っている燃料の量を示す計器。',['燃料計'],['L:fuel'],[['P7','7-26','燃料計']]],
+['oilt','ins','oil temperature gauge','','オイル・テンパラチャー・ゲージ','油温計','エンジンオイルの温度を示す計器。単位は°F（華氏）。',['油温計'],['L:oil'],[['P7','7-17','油温計']]],
+['oilp','ins','oil pressure gauge','','オイル・プレッシャー・ゲージ','油圧計','エンジンオイルを送る圧力を示す計器。単位はpsi。',['油圧計'],['L:oil'],[['P7','7-16','油圧計']]],
+['lamp','ins','annunciator','','アナンシエーター','警告灯','計器盤の上にある「OIL PRESS」などのランプ。異常があると点灯して知らせる。172Sの油圧の警告灯は20psiより下がると点灯する。',['警告灯'],['L:oil'],[['P7','7-16','オイル系統と油圧計']]],
+['ball','ins','inclinometer','','インクリノメーター','ボール（傾斜計）','旋回計の下にある、液体の入った曲がった管の中のボール。真ん中なら、横に滑らずに釣り合って飛んでいる。',['ボール'],['L:tc'],[['P8','8-18','ボール（傾斜計）']]],
+['pitot','ins','pitot tube','','ピトー・チューブ','ピトー管','主翼の下に突き出た管。前から当たる空気の圧力を速度計に送る。',['ピトー管'],['L:asi'],[['P8','8-1','ピトー静圧系の計器']]],
+['static','ins','static port','','スタティック・ポート','静圧孔','胴体の横にある小さな穴。まわりの空気の圧力（静圧）を取り込み、速度計・高度計・昇降計に送る。',['静圧孔'],['L:alt'],[['P8','8-1','ピトー静圧系の計器']]],
+['ps','ins','pitot-static system','','ピトー・スタティック・システム','ピトー静圧系','ピトー管と静圧孔から空気の圧力を計器に送るしくみ。速度計・高度計・昇降計がこの仲間。',['ピトー静圧系'],['L:asi'],[['P8','8-1','ピトー静圧系の計器']]],
+['vac','ins','vacuum system','','バキューム・システム','真空系','エンジンで回るポンプで空気を吸い出し、その流れで姿勢指示器と方向指示器のジャイロを回すしくみ。',['真空系'],['L:ai'],[['P8','8-16','真空系']]],
+['gyro','ins','gyroscope','','ジャイロスコープ','ジャイロ','高速で回るこま。向きを変えにくい性質を使って、姿勢や方位を示す。',['ジャイロ'],['L:ai'],[['P8','8-15','ジャイロ計器']]],
+['elec','ins','electrical system','','エレクトリカル・システム','電気系統','発電機とバッテリーから電気を送るしくみ。172Sでは旋回計や燃料計などが電気で動く。',[],['L:tc'],[['P7','7-30','電気系統']]],
+['compass','ins','magnetic compass','','マグネティック・コンパス','磁気コンパス','地球の磁気で北を指す方位計。方向指示器のずれを直すときの基準になる。',['磁気コンパス','コンパス'],['L:hi'],[['P8','8-23','磁気コンパス']]],
+['egt','ins','exhaust gas temperature','EGT','エグゾースト・ガス・テンパラチャー','排気温度','エンジンから出る排気ガスの温度。ミクスチャーを薄くするときの目安に使う。',['排気温度'],['F:turn.1'],[['P7','7-9','ミクスチャーの調節']]],
+['vor','ins','VHF omnidirectional range','VOR','ブイエイチエフ・オムニディレクショナル・レンジ','VOR（超短波全方向式無線標識）','地上の無線局の電波を使い、その局から見てどの方向にいるかを知る装置と計器。このアプリでは扱わない。',['VOR'],[],[]],
+['adf','ins','automatic direction finder','ADF','オートマチック・ディレクション・ファインダー','ADF（自動方向探知機）','地上の無線局（NDB）がどちらにあるかを針で示す装置と計器。このアプリでは扱わない。',['ADF'],[],[]],
+['scan','ins','instrument scan','','インストルメント・スキャン','計器の見回し（スキャン）','計器を決まった順に次々と見ること。姿勢指示器を中心にして、ほかの計器へ目を動かす。',['見回し','スキャン'],['S:scan-sec'],[]],
+
+['yoke','ctl','control wheel','','コントロール・ホイール','操縦輪','引く・押すで機首を上げ下げし（昇降舵）、左右に回すと機体が傾く（補助翼）。「ヨーク」とも呼ぶ。',['操縦輪'],['F:takeoff.4'],[['P6','6-2','主操縦装置']]],
+['pedal','ctl','rudder pedals','','ラダー・ペダル','ラダーペダル','足で踏むペダル。方向舵を動かして機首を左右に向ける。地上では前輪の向きも変わり、上の部分を踏むとブレーキになる。',['ラダーペダル'],['F:takeoff.3'],[['P6','6-8','方向舵']]],
+['rudder','ctl','rudder','','ラダー','方向舵（ラダー）','垂直尾翼の後ろの舵。機首を左右に向ける。旋回ではボールを真ん中に保つのに使う。',['方向舵','ラダー'],['F:turn.3'],[['P6','6-8','方向舵']]],
+['elev','ctl','elevator','','エレベーター','昇降舵','水平尾翼の後ろの舵。操縦輪を引くと上がり、機首が上を向く。',['昇降舵'],['F:takeoff.4'],[['P6','6-5','昇降舵']]],
+['ail','ctl','aileron','','エルロン','補助翼（エルロン）','主翼の外側の後ろにある舵。左右が反対向きに動き、機体を傾ける。',['補助翼','エルロン'],['F:turn.3'],[['P6','6-2','主操縦装置']]],
+['flaps','ctl','wing flaps','','ウィング・フラップ','フラップ','主翼の内側の後ろにある板。下げると揚力と抗力が増え、遅い速度で飛べて、急な角度で降りられる。172Sは0〜30°。',['フラップ'],['F:landing.0'],[['P6','6-8','フラップ']]],
+['trim','ctl','trim','','トリム','トリム','操縦輪を押したり引いたりし続けなくてよいように、舵の力を釣り合わせるしかけ。172Sでは座席の間にある車輪を回す。',['トリム'],['F:takeoff.6'],[['P6','6-10','トリムタブ'],['A3','3-10','トリムの使い方']]],
+['thr','ctl','throttle','','スロットル','スロットル','エンジンの力（出力）を調節するレバー。押すと力が増え、回転数が上がる。',['スロットル'],['F:takeoff.2'],[['P7','7-5','固定ピッチプロペラと回転計']]],
+['mix','ctl','mixture','','ミクスチャー','ミクスチャー','エンジンに送る燃料と空気の割合を調節するレバー。いっぱいに押した状態がRICH（濃い）。',['ミクスチャー'],['F:turn.1'],[['P7','7-9','ミクスチャーの調節']]],
+['rich','ctl','rich','','リッチ','濃い（RICH）','燃料の割合が多い状態。離陸や着陸ではミクスチャーをRICHにする。',['RICH','リッチ'],['F:turn.1'],[['P7','7-9','ミクスチャーの調節']]],
+['lean','ctl','lean','','リーン','薄くする（リーン）','ミクスチャーを引いて燃料の割合を減らすこと。燃料の節約になり、空気の薄い高い所では力も保てる。',['リーン','薄くする'],['F:turn.1'],[['P7','7-9','ミクスチャーの調節']]],
+['brake','ctl','brakes','','ブレーキ','ブレーキ','ラダーペダルの上の部分を踏むと、主輪のブレーキがかかる。',['ブレーキ'],['F:landing.7'],[['A9','9-9','着陸滑走']]],
+['prop','ctl','propeller','','プロペラ','プロペラ','エンジンで回り、空気を後ろへ押して前に進む力（推力）を生む。172Sは羽根の角度が変わらない固定ピッチ。',['プロペラ'],['L:tach'],[['P7','7-4','プロペラ']]],
+['main','ctl','main wheels','','メイン・ホイール','主輪','翼の下あたりにある左右2つの車輪。着陸ではここから接地する。',['主輪'],['F:landing.5'],[['A9','9-9','接地']]],
+['nose','ctl','nose wheel','','ノーズ・ホイール','前輪','機首の下の車輪。地上ではラダーペダルで向きが変わる。',['前輪'],['F:landing.6'],[['A9','9-9','接地']]],
+
+['ias','spd','indicated airspeed','IAS','インディケーテッド・エアスピード','指示対気速度','速度計の針が示す速さ。翼で支えられるかどうかは、この速さで判断する。',['指示対気速度','IAS'],['L:asi'],[['P8','8-8','速度計']]],
+['tas','spd','true airspeed','TAS','トゥルー・エアスピード','真対気速度','まわりの空気に対する本当の速さ。高い所では空気が薄いので、指示対気速度より大きくなる。',['真対気速度','TAS'],['L:asi'],[['P8','8-9','速度の種類']]],
+['airspd','spd','airspeed','','エアスピード','対気速度','まわりの空気に対する速さ。翼が飛行機を支える力は、この速さで決まる。',['対気速度'],['L:asi'],[['P8','8-8','速度計']]],
+['gs','spd','groundspeed','GS','グラウンドスピード','対地速度','地面に対する速さ。向かい風なら対気速度より小さく、追い風なら大きい。',['対地速度'],['L:asi'],[]],
+['head','spd','headwind','','ヘッドウィンド','向かい風','機首の前から吹いてくる風。離陸や着陸は、なるべく向かい風に向かって行う。',['向かい風'],['L:asi'],[]],
+['kt','spd','knot','kt','ノット','ノット','速さの単位。1ktは1時間に1海里（1,852m）進む速さで、約1.85km/h。',['ノット'],['L:asi'],[['P8','8-8','速度計']]],
+['nm','spd','nautical mile','NM','ノーティカル・マイル','海里','距離の単位。1海里は1,852m。無線の「3 miles」は約5.6km。',['海里','miles'],['F:landing.0'],[]],
+['ft','spd','foot','ft','フット','フィート','高さの単位（複数形はfeet）。1ftは約0.3m、1,000ftは約305m。',['フィート'],['L:alt'],[]],
+['fpm','spd','feet per minute','fpm','フィート・パー・ミニット','毎分〜フィート','昇降計の単位。1分間に何フィート上昇・降下するか。',['毎分'],['L:vsi'],[['P8','8-7','昇降計']]],
+['rpm','spd','revolutions per minute','rpm','レボリューションズ・パー・ミニット','回転数（rpm）','1分間に何回まわるか。回転計の単位。',['回転数'],['L:tach'],[['P7','7-5','固定ピッチプロペラと回転計']]],
+['inhg','spd','inches of mercury','inHg','インチズ・オブ・マーキュリー','インチ水銀柱（inHg）','気圧の単位。アメリカ式の高度計で使い、標準は29.92。',['inHg'],['L:alt'],[['P8','8-5','高度計の気圧の合わせ方']]],
+['hpa','spd','hectopascal','hPa','ヘクトパスカル','ヘクトパスカル（hPa）','気圧の単位。天気予報と同じ単位で、標準は1013.25。',['hPa','ヘクトパスカル'],['L:alt'],[]],
+['psi','spd','pounds per square inch','psi','パウンズ・パー・スクエア・インチ','psi','圧力の単位。油圧計で使う。',['psi'],['L:oil'],[['P7','7-16','油圧計']]],
+['degf','spd','degrees Fahrenheit','°F','ディグリーズ・ファーレンハイト','華氏（°F）','温度の単位。油温計で使う。水が凍るのが32°F、沸くのが212°F。',['華氏'],['L:oil'],[]],
+['gal','spd','gallon','gal','ギャロン','ガロン','燃料の量の単位。1米ガロンは約3.8L。172Sのタンクは左右それぞれ28ガロン。',['ガロン'],['L:fuel'],[['P7','7-26','燃料計']]],
+['vso','spd','stall speed, landing configuration','Vso','ストール・スピード（ランディング・コンフィギュレーション）','Vso（着陸の形の失速速度）','フラップを全部下げた着陸の形での失速速度。172Sは40kt、速度計の白帯の下端。',['Vso'],['S:vspeed'],[['P8','8-9','速度計の色帯']]],
+['vs1','spd','stall speed, flaps up','Vs1','ストール・スピード（フラップス・アップ）','Vs1（フラップ上げの失速速度）','フラップを上げた形での失速速度。172Sは48kt、緑帯の下端。',['Vs1'],['S:vspeed'],[['P8','8-9','速度計の色帯']]],
+['vr','spd','rotation speed','Vr','ローテーション・スピード','Vr（機首上げ速度）','離陸で前輪を浮かせはじめる速度。172Sの飛行規程では55kt。',['Vr'],['F:takeoff.4'],[['A6','6-1','離陸の用語']]],
+['vx','spd','best angle of climb speed','Vx','ベスト・アングル・オブ・クライム・スピード','Vx（最良上昇角速度）','短い距離でいちばん高く上がれる速度。172Sは62kt（海面上）。',['Vx'],['S:vspeed'],[['A6','6-1','離陸の用語']]],
+['vy','spd','best rate of climb speed','Vy','ベスト・レイト・オブ・クライム・スピード','Vy（最良上昇率速度）','同じ時間でいちばん高く上がれる速度。172Sは74kt（海面上）。',['Vy'],['F:takeoff.6'],[['A6','6-1','離陸の用語']]],
+['vg','spd','best glide speed','Vg','ベスト・グライド・スピード','Vg（最良滑空速度）','エンジンが止まったとき、いちばん遠くまで滑空できる速度。172Sは68kt（最大重量）。',['Vg'],['S:vspeed'],[['A3','3-21','滑空']]],
+['vfe','spd','maximum flap extended speed','Vfe','マキシマム・フラップ・エクステンディッド・スピード','Vfe（フラップを下げてよい最大速度）','フラップを下げたまま出してよい最大の速度。172Sは10°なら110kt、10°より多いと85kt。',['Vfe'],['S:vspeed'],[['P8','8-9','速度計の色帯']]],
+['va','spd','maneuvering speed','Va','マニューバリング・スピード','Va（設計運動速度）','この速度以下なら、舵をいっぱいに一度動かしても機体が壊れないとされる速度。172Sは重さで変わり105〜90kt。',['Va'],['S:vspeed'],[['P8','8-9','そのほかの速度の制限']]],
+['vno','spd','maximum structural cruising speed','Vno','マキシマム・ストラクチュラル・クルージング・スピード','Vno（最大構造巡航速度）','穏やかな空気の中でなければ超えてはいけない速度。172Sは129kt、緑帯の上端。',['Vno'],['S:vspeed'],[['P8','8-9','速度計の色帯']]],
+['vne','spd','never-exceed speed','Vne','ネバー・エクシード・スピード','Vne（超過禁止速度）','どんなときも超えてはいけない速度。172Sは163kt、速度計の赤線。',['Vne'],['S:vspeed'],[['P8','8-9','速度計の色帯']]],
+['white','spd','white arc','','ホワイト・アーク','白帯','速度計の白い帯。フラップを下げて使える速度の範囲。',['白帯'],['L:asi'],[['P8','8-9','速度計の色帯']]],
+['green','spd','green arc','','グリーン・アーク','緑帯','計器の緑の帯。ふだん使う範囲を示す。速度計では通常の速度の範囲。',['緑帯'],['L:asi'],[['P8','8-9','速度計の色帯']]],
+['yellow','spd','yellow arc','','イエロー・アーク','黄帯','速度計の黄色の帯。乱気流のない穏やかな空気の中でだけ使う注意範囲。',[],['L:asi'],[['P8','8-9','速度計の色帯']]],
+['red','spd','red line','','レッド・ライン','赤線','計器の赤い線。超えてはいけない限界。速度計ではVne（163kt）、回転計では2,700rpm。',['赤線'],['L:asi'],[['P8','8-9','速度計の色帯']]],
+['stall','spd','stall','','ストール','失速','翼の迎え角が大きくなりすぎて空気が翼から離れ、急に揚力が足りなくなること。どんな速度でも起こりうるが、遅いときに起きやすい。',['失速'],['S:vspeed'],[['P5','5-25','失速']]],
+
+['rwy','pro','runway','RWY','ランウェイ','滑走路','離陸と着陸に使う細長い舗装路。',['滑走路','runway'],['F:takeoff.0'],[['P14','14-5','滑走路の標識']]],
+['rwyno','pro','runway designation','16L','ランウェイ・デジグネーション','滑走路番号','滑走路の向き（磁方位）を10で割り、四捨五入した数字。並んだ滑走路はL（左）・C（中央）・R（右）で区別する。16Lは約157°向きの左側。',['16L'],['F:takeoff.0'],[['P14','14-8','滑走路番号の標識']]],
+['cl','pro','centerline','','センターライン','中心線','滑走路の真ん中に引かれた白い線。離陸や着陸ではこの上を走る。',['中心線'],['F:takeoff.3'],[['P14','14-5','滑走路の標識']]],
+['thrsh','pro','threshold','','スレッショルド','滑走路の端（進入端）','着陸に使える部分の始まり。多くの滑走路では白い縞模様で示される。',['滑走路の端'],['F:landing.3'],[['P14','14-5','滑走路の標識']]],
+['to','pro','takeoff','','テイクオフ','離陸','滑走路を走って速度をつけ、地面を離れること。',['離陸','takeoff'],['F:takeoff.2'],[['A6','6-3','通常の離陸']]],
+['rot','pro','rotation','','ローテーション','機首上げ（ローテーション）','離陸滑走でVrに達したら、操縦輪を引いて前輪を浮かせること。',['ローテーション'],['F:takeoff.4'],[['A6','6-4','浮揚（リフトオフ）']]],
+['lo','pro','lift-off','','リフトオフ','浮揚（リフトオフ）','車輪が地面を離れること。',['浮き上が','浮揚'],['F:takeoff.5'],[['A6','6-4','浮揚（リフトオフ）']]],
+['climb','pro','climb','','クライム','上昇','高度を上げていくこと。',[],['F:takeoff.6'],[['A3','3-17','上昇と上昇旋回']]],
+['roc','pro','rate of climb','','レイト・オブ・クライム','上昇率','1分間に上がる高さ。172Sの海面での最大は毎分約730ft。',['上昇率'],['F:takeoff.6'],[['A6','6-1','離陸の用語']]],
+['levoff','pro','level off','','レベル・オフ','水平飛行に移る（レベルオフ）','上昇や降下をやめて、決めた高度で水平に飛びはじめること。目標の少し手前から始める。',['レベルオフ'],['F:takeoff.7'],[['A3','3-17','上昇と上昇旋回']]],
+['sl','pro','straight-and-level flight','','ストレート・アンド・レベル・フライト','直線水平飛行','向きも高さも変えずに、まっすぐ飛ぶこと。',['水平飛行'],['F:turn.0'],[['A3','3-6','直線水平飛行']]],
+['turn','pro','turn','','ターン','旋回','翼を傾けて揚力を横に向け、向きを変えること。高度を保つには、操縦輪を少し引き続ける。',['旋回','turn'],['F:turn.3'],[['A3','3-11','水平旋回']]],
+['bank','pro','bank angle','','バンク・アングル','傾き（バンク角）','左右への翼の傾きの角度。姿勢指示器の上の目盛りで読む。',['バンク角','傾き'],['F:turn.3'],[['A3','3-11','水平旋回']]],
+['std','pro','standard rate turn','','スタンダード・レート・ターン','標準率旋回','1秒に3°ずつ向きを変える旋回。2分で360°回る。',['標準率旋回','標準率'],['F:turn.3'],[['P8','8-17','旋回計']]],
+['rollout','pro','roll out','','ロール・アウト','旋回から戻す（ロールアウト）','傾きを戻して旋回をやめること。目標の方位より、傾きの半分くらい手前から始める。',['傾きを戻'],['F:turn.5'],[['A3','3-11','水平旋回']]],
+['coord','pro','coordinated flight','','コーディネーテッド・フライト','釣り合った飛行','補助翼とラダーを合わせて使い、横に滑らずに飛ぶこと。ボールが真ん中にある。',['釣り合'],['L:tc'],[['A3','3-15','旋回の始め方']]],
+['slip','pro','slip','','スリップ','横滑り（スリップ）','傾きに対して向きの変わり方が足りず、旋回の内側へ滑ること。ボールは内側へずれる。',['横滑り','スリップ'],['L:tc'],[['P8','8-18','ボール（傾斜計）']]],
+['skid','pro','skid','','スキッド','外滑り（スキッド）','傾きに対して向きの変わり方が強すぎ、旋回の外側へ滑ること。ボールは外側へずれる。',['外滑り','スキッド'],['L:tc'],[['P8','8-18','ボール（傾斜計）']]],
+['pitch','pro','pitch attitude','','ピッチ・アティテュード','機首の角度（ピッチ）','水平に対して機首がどれだけ上や下を向いているか。姿勢指示器で読む。',['機首の角度'],['L:ai'],[['A3','3-4','姿勢で飛ぶ']]],
+['pf','pro','P-factor','','ピー・ファクター','Pファクター','機首が上を向いているとき、プロペラの右側の羽根がより強く空気を押して、機首を左へ向けようとする力。離陸や上昇では右のラダーで打ち消す。',['Pファクター','プロペラの影響'],['F:takeoff.5'],[['P5','5-32','Pファクター']]],
+['desc','pro','descent','','ディセント','降下','高度を下げていくこと。',['降下'],['F:landing.2'],[['A3','3-20','降下と降下旋回']]],
+['final','pro','final approach','','ファイナル・アプローチ','最終進入','滑走路の延長線上をまっすぐ降りていく、着陸前の最後の部分。',['最終進入','final'],['F:landing.0'],[['A9','9-3','最終進入']]],
+['flare','pro','flare','','フレア','フレア（引き起こし）','接地の直前に機首を少しずつ上げ、降りる速さと速度を落とすこと。「ラウンドアウト」とも呼ぶ。',['フレア'],['F:landing.4'],[['A9','9-8','フレア（ラウンドアウト）']]],
+['td','pro','touchdown','','タッチダウン','接地','車輪が滑走路に着くこと。172Sでは主輪から接地する。',['接地'],['F:landing.5'],[['A9','9-9','接地']]],
+['roll','pro','after-landing roll','','アフター・ランディング・ロール','着陸滑走','接地してから止まるまで滑走路を走ること。ブレーキは必要なだけ使う。',['着陸滑走'],['F:landing.7'],[['A9','9-9','着陸滑走']]],
+['ldg','pro','landing','','ランディング','着陸','滑走路に降りて止まること。',['着陸'],['F:landing.5'],[['A9','9-2','通常の進入と着陸']]],
+['poh','pro','Pilot\'s Operating Handbook','POH','パイロッツ・オペレーティング・ハンドブック','飛行規程','その機種の速度・手順・性能などをまとめた本。実際の操縦はこれに従う。',['飛行規程'],[],[]],
+
+['atc','rad','air traffic control','ATC','エア・トラフィック・コントロール','管制（航空交通管制）','飛行機どうしがぶつからないよう、無線で指示や許可を出す仕事。',['管制'],['F:takeoff.1'],[['P14','14-24','航空交通管制']]],
+['twr','rad','tower','','タワー','管制塔（タワー）','滑走路とそのまわりの飛行機に、離陸や着陸の許可を出す管制。羽田は「Tokyo Tower」。',['管制塔','Tower'],['F:landing.0'],[['P14','14-22','無線通信']]],
+['gnd','rad','ground','','グラウンド','地上管制（グラウンド）','誘導路を走る飛行機に指示を出す管制。着陸して滑走路を出たら、こちらに切り替える。',['地上管制','Ground'],['F:landing.7'],[['P14','14-22','無線通信']]],
+['cs','rad','call sign','','コール・サイン','呼出符号（コールサイン）','無線で使う飛行機の名前。小型機では登録記号（JA172Sなど）を使う。',['呼出符号','JA172S'],['F:takeoff.0'],[['P14','14-22','無線通信']]],
+['phon','rad','phonetic alphabet','','フォネティック・アルファベット','フォネティックコード','聞き間違えないよう、アルファベットを決まった単語で読む方法。J＝Juliett、A＝Alpha、S＝Sierraなど。',['ジュリエット'],['F:takeoff.0'],[['P14','14-22','無線通信']]],
+['rb','rad','readback','','リードバック','復唱','管制の指示をパイロットが繰り返して、正しく伝わったか確かめること。最後に自分の呼出符号を付ける。',['復唱'],['F:takeoff.0'],[['P14','14-33','管制の指示']]],
+['luaw','rad','line up and wait','LUAW','ライン・アップ・アンド・ウェイト','滑走路に入って待機','滑走路に入り、離陸の向きにそろえて待つ指示。離陸の許可ではない。',['line up and wait'],['F:takeoff.0'],[['P14','14-34','line up and wait の指示']]],
+['cft','rad','cleared for takeoff','','クリアード・フォー・テイクオフ','離陸許可','管制塔からの「離陸してよい」という許可。',['cleared for takeoff','離陸の許可','離陸を許可'],['F:takeoff.1'],[['P14','14-34','line up and wait の指示']]],
+['ctl','rad','cleared to land','','クリアード・トゥ・ランド','着陸許可','管制塔からの「着陸してよい」という許可。',['cleared to land','着陸の許可','着陸を許可'],['F:landing.1'],[['P14','14-22','無線通信']]],
+['calm','rad','wind calm','','ウィンド・カーム','無風','風がほとんど吹いていないこと。管制は離着陸の許可といっしょに風を知らせる。',['wind calm','無風'],['F:takeoff.1'],[]],
+['hdg','rad','heading','HDG','ヘディング','方位','機首の向いている方向。北を0°（360°）として時計回りに測る。',['方位','heading'],['F:turn.2'],[['P8','8-19','方向指示器']]],
+['contact','rad','contact','','コンタクト','（周波数を）切り替えて呼ぶ','「contact ～」は、無線の周波数を～に切り替えて呼び出しなさい、という指示。',['contact'],['F:landing.7'],[['P14','14-22','無線通信']]],
+['qnh','ins','QNH','','キュー・エヌ・エイチ','QNH','その地点の気圧を海面の高さに直した値。高度計に合わせると、海面からの高さが表示される。',['QNH'],['L:alt'],[['P8','8-5','高度計の気圧の合わせ方']],'Q N H']
+];
+/* 計器ごとの原典 */
+const ISRC={asi:[['P8','8-8','速度計'],['P8','8-9','速度計の色帯と速度の制限']],ai:[['P8','8-18','姿勢指示器']],alt:[['P8','8-3','高度計'],['P8','8-5','高度計の気圧の合わせ方']],
+tc:[['P8','8-17','旋回計'],['P8','8-18','ボール（傾斜計）']],hi:[['P8','8-19','方向指示器']],vsi:[['P8','8-7','昇降計']],tach:[['P7','7-5','固定ピッチプロペラと回転計']],
+fuel:[['P7','7-26','燃料計']],oil:[['P7','7-16','油圧計'],['P7','7-17','油温計']]};
+/* 手順ごとの原典 */
+const FSRC={
+takeoff:[[['P14','14-34','line up and wait の指示'],['A6','6-1','離陸の前に']],[['P14','14-22','無線通信']],[['A6','6-3','通常の離陸']],[['A6','6-3','離陸滑走']],[['A6','6-4','浮揚（リフトオフ）']],[['A6','6-5','初期上昇'],['P5','5-32','Pファクター']],[['A3','3-17','上昇と上昇旋回'],['A3','3-10','トリムの使い方']],[['A3','3-17','上昇と上昇旋回'],['A3','3-6','直線水平飛行']]],
+turn:[[['A3','3-6','直線水平飛行']],[['P7','7-9','ミクスチャーの調節']],[['P14','14-22','無線通信']],[['A3','3-15','旋回の始め方'],['P8','8-17','旋回計']],[['A3','3-11','水平旋回'],['P8','8-18','ボール（傾斜計）']],[['A3','3-11','水平旋回']],[['A3','3-6','直線水平飛行'],['A3','3-10','トリムの使い方']]],
+landing:[[['A9','9-3','最終進入'],['A9','9-1','フラップの使い方']],[['P14','14-22','無線通信']],[['A9','9-4','安定した進入']],[['A9','9-7','高さと動きの見積もり'],['P14','14-5','滑走路の標識']],[['A9','9-8','フレア（ラウンドアウト）']],[['A9','9-9','接地']],[['A9','9-9','接地と着陸滑走']],[['A9','9-9','着陸滑走']]]};
+
+/* 用語集の画面・タップ説明・読み上げ・原典 */
+const GI={};G.forEach(g=>GI[g[0]]=g);
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const SAYOK='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+if(!SAYOK)document.body.classList.add('nosay');
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const sayB=(t,lab)=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="${lab||'英語の発音を聞く'}">${SPK}</button>`;
+const DIG=['zero','one','two','three','four','five','six','seven','eight','niner'];
+/* 無線の読み方に近づける（登録記号・滑走路・方位を1文字ずつ） */
+const spk=t=>t.replace(/JA172S/g,'Juliett Alpha One Seven Two Sierra').replace(/\b(\d)(\d)L\b/g,(m,a,b)=>DIG[a]+' '+DIG[b]+' left').replace(/heading (\d)(\d)(\d)/gi,(m,a,b,c)=>'heading '+DIG[a]+' '+DIG[b]+' '+DIG[c]);
+function voice(){const v=speechSynthesis.getVoices();return v.find(x=>/^en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Zira/.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))}
+function say(t){if(!SAYOK)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spk(t));u.lang='en-US';u.rate=.9;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+/* 原典ボタン */
+function srcH(list){return(list||[]).map(([k,pg,t])=>{const b=BK[k];return `<p class="src"><a class="srcb" href="${b[0]}#page=${+pg.split('-')[1]}" target="_blank" rel="noopener">原典を見る</a><span>FAA「${b[1]}」${b[2]}／${t}（英語PDF・${pg}ページ）</span></p>`}).join('')}
+/* アプリ内の場所 */
+const SECN={vspeed:'172Sの速度の表','scan-sec':'計器の見回し方'};
+function appL(a){const k=a.slice(2);
+if(a[0]==='L')return `<a href="#${k}">計器：${INS[k].ja}</a>`;
+if(a[0]==='F'){const[sc,i]=k.split('.');return `<a href="#fly-${sc}.${i}">${SC[sc].name}・手順${+i+1}「${SC[sc].steps[+i].t}」</a>`}
+return `<a href="#${k}">${SECN[k]}</a>`}
+/* 用語集の一覧 */
+const gnorm=t=>t.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[・\s\-ー（）()]/g,'');
+function gEntry(g){const[id,c,en,ab,kana,ja,d,m,a,s,sp]=g;
+return `<article class="ge" id="g-${id}" data-q="${esc(gnorm(en+ab+kana+ja+d))}"><h4><span class="gen" lang="en">${en}</span>${ab?`<span class="ab" lang="en">${ab}</span>`:''}${sayB(sp||en)}</h4>
+<p class="kana">${kana}</p><p class="gja">${ja}</p><p>${d}</p>${a.length?`<p class="gl">アプリで見る：${a.map(appL).join(' ')}</p>`:''}${srcH(s)}</article>`}
+function gBuild(){$('glist').innerHTML=GC.map(([c,n])=>`<section class="gcat" id="gc-${c}" aria-labelledby="gch-${c}"><h3 id="gch-${c}">${n}</h3><div class="gls">${G.filter(g=>g[1]===c).map(gEntry).join('')}</div></section>`).join('');
+$('gcats').innerHTML=GC.map(([c,n])=>`<a href="#gc-${c}">${n}<small>${G.filter(g=>g[1]===c).length}</small></a>`).join('');$('gnum').textContent=G.length}
+$('gq').addEventListener('input',()=>{const q=gnorm($('gq').value);let n=0;
+document.querySelectorAll('.ge').forEach(e=>{const ok=!q||e.dataset.q.includes(q);e.hidden=!ok;if(ok)n++});
+document.querySelectorAll('.gcat').forEach(s=>s.hidden=!s.querySelector('.ge:not([hidden])'));$('gnone').hidden=n>0});
+/* 本文の用語に印を付ける（段落ごとに最初の1回だけ） */
+const GMAP={},GPAT=[];G.forEach(g=>g[7].forEach(p=>{GMAP[/^[\x00-\x7f]+$/.test(p)?p.toLowerCase():p]=g[0];GPAT.push(p)}));
+GPAT.sort((a,b)=>b.length-a.length);
+const GRX=new RegExp(GPAT.map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gi');
+const GSKIP=/^(A|BUTTON|H1|H2|H3|H4|LABEL|OUTPUT|svg|SVG)$/;
+const ISK={fuel:['fuelg'],oil:['oilt','oilp']};
+function gMark(root,skip){if(!root)return;const used=new Map();
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{for(let p=n.parentNode;p&&p!==root;p=p.parentNode)if(GSKIP.test(p.nodeName))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+for(const n of nodes){const blk=n.parentNode.closest('p,li,dd,td')||root;let set=used.get(blk);if(!set)used.set(blk,set=new Set());
+const t=n.nodeValue,frag=document.createDocumentFragment();let m,last=0,any=false;GRX.lastIndex=0;
+while((m=GRX.exec(t))){const s=m[0],i=m.index,asc=/^[\x00-\x7f]+$/.test(s);
+if(asc&&((i>0&&/[A-Za-z0-9]/.test(t[i-1]))||/[A-Za-z0-9]/.test(t[i+s.length]||''))){GRX.lastIndex=i+1;continue}
+const id=GMAP[asc?s.toLowerCase():s];if(!id||set.has(id)||(skip&&skip.includes(id)))continue;
+set.add(id);any=true;frag.append(t.slice(last,i));const b=document.createElement('button');b.type='button';b.className='gt';b.dataset.g=id;
+b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.textContent=s;frag.append(b);last=i+s.length}
+if(any){frag.append(t.slice(last));n.parentNode.replaceChild(frag,n)}}}
+/* 小窓 */
+let gPop=null;
+function gPos(){const p=$('gpop'),r=gPop.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+const x=Math.min(Math.max(8,r.left),innerWidth-w-8);let y=r.bottom+6;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-6);p.style.left=x+'px';p.style.top=y+'px'}
+function gOpen(b){const g=GI[b.dataset.g];if(!g)return;const p=$('gpop');
+p.innerHTML=`<div class="gph"><b id="gp-en" lang="en">${g[2]}</b>${g[3]?`<span class="ab" lang="en">${g[3]}</span>`:''}${sayB(g[10]||g[2])}<button type="button" class="gpx" aria-label="閉じる">×</button></div><p class="kana">${g[4]}</p><p class="gja">${g[5]}</p><p>${g[6]}</p><p class="gpgo"><a href="#g-${g[0]}">用語集で見る →</a></p>`;
+p.hidden=false;gPop=b;b.setAttribute('aria-expanded','true');gPos()}
+function gClose(){if(!gPop)return;$('gpop').hidden=true;gPop.setAttribute('aria-expanded','false');gPop=null}
+document.addEventListener('click',e=>{const t=e.target.closest('.gt');
+if(t){e.preventDefault();if(gPop===t)gClose();else{gClose();gOpen(t)}return}
+const s=e.target.closest('.say');if(s){say(s.dataset.say);return}
+if(e.target.closest('.gpx')){const b=gPop;gClose();if(b)b.focus();return}
+if(gPop&&!e.target.closest('#gpop'))gClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gPop){const b=gPop;gClose();b.focus()}});
+const gKeep=()=>{if(!gPop)return;if(!gPop.isConnected){gClose();return}const r=gPop.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)gClose();else gPos()};
+addEventListener('scroll',gKeep,{passive:true});addEventListener('resize',gKeep);
+/* 用語集タブの表示 */
+let gl=false;
+function tabsSel(){$('t-learn').setAttribute('aria-selected',!gl&&mode==='learn');$('t-fly').setAttribute('aria-selected',!gl&&mode==='fly');$('t-gloss').setAttribute('aria-selected',gl)}
+function setGloss(on){if(on===gl)return;gl=on;document.body.toggleAttribute('data-gl',on);$('gloss').hidden=!on;gClose();
+if(on){fPause();tStop();try{history.replaceState(null,'','#gloss')}catch(e){}}tabsSel()}
+$('t-gloss').onclick=()=>setGloss(true);
+gBuild();
+document.querySelectorAll('#fly .rnote').forEach(e=>gMark(e));
+
 /* 起動 */
 document.body.dataset.mode='learn';
 ORDER.forEach(id=>{pv(id).innerHTML=INS[id].d(S)});
 function route(sc){const k=location.hash.slice(1);
-if(k.startsWith('fly-')&&SC[k.slice(4)]){setMode('fly',k.slice(4));if(sc)$('panel-area').scrollIntoView({behavior:RM?'auto':'smooth'})}
+if(k==='gloss'||/^gc?-/.test(k)){setGloss(true);const el=k==='gloss'?$('gloss'):document.getElementById(k);if(el){el.scrollIntoView({block:'start'});if(k.startsWith('g-')){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2500)}}return}
+const fm=k.match(/^fly-(\w+)(?:\.(\d+))?$/);
+if(fm&&SC[fm[1]]){setMode('fly',fm[1]);if(fm[2]!=null){const j=Math.min(+fm[2],SC[fm[1]].steps.length-1);if(F.fm==='try')tGo(j);else fJump(j)}if(sc)$('panel-area').scrollIntoView({behavior:RM?'auto':'smooth'})}
 else if(INS[k]){setMode('learn');if(k!==sel)select(k,true)}}
-const h=location.hash.slice(1);if(INS[h])select(h);else{select('asi',false,true);route(false)}
+const h=location.hash.slice(1);if(INS[h])select(h);else{select('asi',false,true);route(/^gc?-/.test(h))}
 addEventListener('hashchange',()=>route(true));
 }
 </script>
