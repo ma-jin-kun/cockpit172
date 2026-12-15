@@ -166,7 +166,12 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sel)}
 .tc li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;background:#2a3036;color:#dfe4e9}
 .tc li.ok{background:#1e4d2b}
 .tc li b{font-family:B612,Arial,sans-serif;white-space:nowrap}
-.tok{margin:8px 0 0;font-weight:700;color:#7fe0a0;min-height:1.6em}
+.tok{margin:8px 0 0;font-weight:700;color:#7fe0a0;min-height:1.6em}.tok.ng{color:#ff8a80}
+.th{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lv{display:flex;gap:4px}.lv button{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #4d5258;background:#30343a;color:var(--dink);font-size:13px}
+.lv button[aria-pressed=true]{background:#ffd166;color:#111;font-weight:700;border-color:transparent}
+.hint{margin:8px 0 0;color:#ffd166;font-size:14px;min-height:1.5em}
+#t-retry{margin-top:8px}#t-retry.hl{background:#ffd166;color:#111;font-weight:700;border-color:transparent}
 [data-fm=try] #playb,[data-fm=try] label[for=spd],[data-fm=try] #spd,[data-fm=try] #f-time{display:none}
 fieldset.ctls{border:0;padding:0;margin:0;min-width:0}
 .cw{background:#2e3237;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:0}
@@ -257,10 +262,12 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0}
 <p class="lk" id="f-look"></p>
 </div>
 <div class="task" id="task" hidden>
-<p class="tt">やってみよう</p>
+<div class="th"><p class="tt">やってみよう</p><div class="lv" role="group" aria-label="難しさ"><button type="button" id="lv-e" aria-pressed="true">やさしい</button><button type="button" id="lv-n" aria-pressed="false">ふつう</button></div></div>
 <p id="t-say"></p>
 <ul class="tc" id="t-cond"></ul>
+<p class="hint" id="t-hint" aria-live="polite"></p>
 <p class="tok" id="t-ok" aria-live="polite"></p>
+<button type="button" class="tb" id="t-retry">この手順をやり直す</button>
 </div>
 <h4>操縦装置</h4>
 <fieldset class="ctls" id="ctls" disabled></fieldset>
@@ -362,6 +369,7 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0}
 <div class="steps">
 <div class="now"><b>計器パネル（完成）</b><span>基本6計器とエンジン計器の読み方</span></div>
 <div class="now"><b>飛行の場面（完成）</b><span>離陸・上昇、水平飛行・旋回、着陸で計器がどう動くか</span></div>
+<div class="now"><b>操縦装置・自分でやってみる（完成）</b><span>3つの場面すべてで、操縦輪・ラダー・スロットル・ミクスチャーなどを自分で動かせる。難しさは「やさしい」「ふつう」から選べる</span></div>
 <div><b>操縦装置</b><span>操縦輪・ラダー・スロットル・ミクスチャー・フラップ・トリム</span></div>
 <div><b>航空の基礎知識と用語集</b><span>揚力、気象、空のルール、無線の言葉</span></div>
 <div><b>写真と資格への道のり</b><span>実機の写真、自家用操縦士までの流れ、参考リンク</span></div>
@@ -390,6 +398,8 @@ footer a{color:var(--blue)}
 <li><a href="https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf">FAA Pilot's Handbook of Aeronautical Knowledge 第8章 Flight Instruments（計器のしくみ・英語）</a></li>
 <li><a href="https://manualslib.com/manual/1065017/Cessna-172s-Nav-Iii.html?page=131">Cessna 172S NAV III 飛行規程（離陸滑走中の回転数 約2,300〜2,400rpm）</a></li>
 <li><a href="https://www.manualslib.com/manual/1447153/Cessna-172r.html?page=94">Cessna 172R 飛行規程（通常の離陸の手順。172Sと同じ内容）</a></li>
+<li><a href="https://www.manualslib.com/manual/1447153/Cessna-172r.html?page=106">Cessna 172R 飛行規程 EGT表（推奨リーン＝ピークより50°F濃い側、経済リーン＝ピーク）</a></li>
+<li><a href="https://www.faasafety.gov/gslac/alc/libview_normal.aspx?id=6849">FAA Safety Team「Engine Operation for Pilots」（回転計を使ってミクスチャーを薄くする方法）</a></li>
 <li><a href="https://aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cessna-172">AOPA Cessna 172 fact sheet（離陸・着陸の距離、上昇率）</a></li>
 <li><a href="https://nagodede.github.io/aip/japan/documents/RJTT_full.pdf">AIP Japan RJTT（羽田空港の標高21ft）</a></li>
 <li><a href="https://skyvector.com/airport/RJTT/Tokyo-International-Airport">SkyVector RJTT（C滑走路の長さ3,360mと向き157°）</a></li>
@@ -686,65 +696,90 @@ d:'許可の内容を復唱して確かめる。走り出す前に、油温・�
 {t:'ブレーキを離してスロットル全開',dur:5,look:['tach'],to:{asi:15,rpm:2350},c:{thr:1,brake:0,rud:.2},
 d:'スロットルを奥まで押し込む。走り出してすぐに回転計を見て、約2,300〜2,400rpmまで上がっていればエンジンは正常（172Sの飛行規程の目安）。回転が上がらないときは、離陸をやめる。',
 task:{say:'ブレーキのボタンを押してブレーキを離し、スロットルを全開まで押し込もう。ミクスチャーは最も濃いRICHのまま。回転計の針がどこまで上がるか見ておこう。',hold:.8,
-cond:[{k:'brake',min:0,max:.5,l:'ブレーキ',t:'離す'},{k:'thr',min:.95,max:1,l:'スロットル',t:'全開'},{k:'mix',min:.95,max:1,l:'ミクスチャー',t:'RICH'}]}},
+cond:[{k:'brake',min:0,max:.5,l:'ブレーキ',t:'離す',hi:'ブレーキを離そう（ブレーキのボタンかBキー）'},{k:'thr',min:.95,max:1,l:'スロットル',t:'全開',lo:'スロットルを全開まで押し込もう（W）'},{k:'mix',min:.95,max:1,l:'ミクスチャー',t:'RICH',lo:'ミクスチャーはRICHに（M）'}]}},
 {t:'加速する',dur:14,look:['asi','hi'],to:{asi:52,rpm:2380},c:{rud:.38},
 d:'速度計の針が上がっていく。40ktで白帯に、48ktで緑帯に入る。プロペラの影響で機首が左へ向こうとするので、右のラダーペダルを踏んで滑走路の中心線を保つ。',
-task:{say:'走り出すと、プロペラの影響で機首が左へ向こうとする。右のラダーを少し踏んで、方向指示器を157°付近に3秒間保とう（Xキーか、ペダルの絵を右へドラッグ）。',air:false,hold:3,creep:{asi:52},rate:3,
-cond:[{s:'hdg',min:154,max:160,l:'方位',t:'154〜160°'}]}},
+task:{say:'走り出すと、プロペラの影響で機首が左へ向こうとする。右のラダーを少し踏んで、方向指示器を157°付近に3秒間保とう（Xキーか、ペダルの絵を右へドラッグ）。',hold:3,creep:{asi:52},rate:3,
+cond:[{s:'hdg',min:154,max:160,e:[151,163],l:'方位',lo:'機首が左へ向いている。右のラダーを踏もう（X）',hi:'右へ向きすぎ。右のラダーを少しゆるめよう（Z）'}]}},
 {t:'55ktで機首を上げる',dur:3,look:['asi','ai'],to:{asi:57,pitch:8,alt:22},c:{pin:.55,rud:.38},
 d:'55ktになったら操縦輪をゆっくり引いて、前輪を浮かせる（飛行規程）。姿勢指示器の小さな飛行機が水平線より上へ。飛行規程の性能一覧では、最大重量・海面・無風で地上を走る距離は約960ft（約290m）。3,360mあるC滑走路の1割足らずで浮き上がる。',
-task:{say:'速度計が55ktになったら、操縦輪をゆっくり引いて、機首を約8°に上げよう（↓キーか、操縦輪の絵を下へドラッグ）。55ktより前に引いても、前輪はまだ浮かない。',air:false,hold:1,creep:{asi:56},rate:1.5,
-cond:[{s:'asi',min:55,max:80,l:'速度',t:'55kt以上'},{s:'pitch',min:7,max:9,l:'機首の角度',t:'+7〜+9°'}]}},
+task:{say:'速度計が55ktになったら、操縦輪をゆっくり引いて、機首を約8°に上げよう（↓キーか、操縦輪の絵を下へドラッグ）。55ktより前に引いても、前輪はまだ浮かない。',hold:1,creep:{asi:56},rate:1.5,
+cond:[{s:'asi',min:55,max:80,l:'速度',t:'55kt以上',lo:'まだ55ktになっていない。速度計を見て待とう'},{s:'pitch',min:7,max:9,e:[6,10],l:'機首の角度',lo:'操縦輪をもう少し引こう（↓）',hi:'引きすぎ。操縦輪を少しゆるめよう（↑）'}]}},
 {t:'地面を離れて上昇へ',dur:16,look:['vsi','alt','asi'],to:{asi:74,alt:200,vs:700,rpm:2450},c:{pin:.25,rud:.5},
 d:'浮き上がると昇降計がUP側へ動き、高度計の長い針が回り始める。上昇の速度は70〜80kt（飛行規程）。ここでは最もよく上がる速度Vy＝74ktに合わせる。',
 task:{say:'浮き上がると、エンジンの力で機首が左へ振られ、旋回計のボールが右へずれる。右のラダーをさらに踏んでボールを真ん中に戻そう。機首は約8°のまま。',air:true,hold:1.5,
-cond:[{s:'ball',min:-.15,max:.15,l:'ボール',t:'真ん中'},{s:'pitch',min:7,max:9,l:'機首の角度',t:'+7〜+9°'}]}},
+cond:[{s:'ball',min:-.15,max:.15,e:[-.3,.3],l:'ボール',lo:'ボールが左にずれている。右のラダーを少しゆるめよう（Z）',hi:'ボールが右にずれている。右のラダーを踏もう（X）'},{s:'pitch',min:7,max:9,e:[6,10],l:'機首の角度',lo:'機首が下がった。操縦輪を少し引こう（↓）',hi:'機首が上がりすぎ。少しゆるめよう（↑）'}]}},
 {t:'上昇を続ける',dur:60,look:['vsi','alt'],to:{alt:900},c:{pin:.1,trim:.45,rud:.5},
 d:'昇降計は毎分約700ftのUP。172Sの海面での最大上昇率は毎分約730ft。速度74ktを保つよう、姿勢指示器で機首の角度を一定にする。トリムを合わせると、操縦輪を引き続けなくても機首の角度が保たれる。',
 task:{say:'上昇中ずっと操縦輪を引いているのは疲れる。トリムを「機首上げ」側に回して、手の力をゆるめよう（Tキーか、トリムの絵を右へドラッグ）。',air:true,hold:.8,
-cond:[{k:'trim',min:.3,max:.6,l:'トリム',t:'機首上げ側 30〜60%'}]}},
+cond:[{k:'trim',min:.3,max:.6,e:[.2,.7],l:'トリム',t:'機首上げ側',lo:'トリムをもう少し機首上げ側へ（T）',hi:'回しすぎ。少し戻そう（G）'}]}},
 {t:'1,000ftで水平飛行へ',dur:14,look:['alt','vsi','tach'],to:{alt:1000,vs:0,pitch:2,asi:100,rpm:2400},c:{pin:0,thr:.82,rud:.3,trim:.15},
 d:'目標の少し手前から機首を下げて上昇をやめる。速度が増えてきたらスロットルを少し戻し、回転数を約2,400rpm（目安）にする。高度計1,000ft、昇降計0で水平飛行の完成。',
-task:{say:'1,000ftの少し手前。操縦輪を押して機首を約2°に下げよう。速度が増えると回転数も上がるので、赤線（2,700rpm）を超えないよう、スロットルを少し戻して約2,400rpmに合わせよう。',air:true,hold:1.5,creep:{asi:100},rate:5,lowPitch:4,
-cond:[{s:'pitch',min:1,max:3,l:'機首の角度',t:'+1〜+3°'},{s:'asi',min:95,max:110,l:'速度',t:'約100kt'},{s:'rpm',min:2350,max:2450,l:'回転数',t:'2,350〜2,450rpm'}]}}]},
-turn:{name:'水平飛行・旋回',sub:'羽田沖の東京湾上空 ／ 高度1,000ft ／ 標準率旋回で左へ90°',ground:'sea',
-start:{asi:105,pitch:2,bank:0,alt:1000,vs:0,rpm:2400,hdg:160,rate:0,ball:0},c0:{thr:.82,flaps:0,pin:0,rin:0,brake:0,rud:.28,trim:.1},
+task:{say:'1,000ftの少し手前。操縦輪を押して機首を約2°に下げよう。速度が増えると回転数も上がるので、赤線（2,700rpm）を超えないよう、スロットルを少し戻して約2,400rpmに合わせよう。',air:true,hold:1.5,
+cond:[{s:'pitch',min:1,max:3,e:[0,4],l:'機首の角度',lo:'機首が下がりすぎ。少し引こう（↓）',hi:'まだ機首が高い。操縦輪を押そう（↑）'},{s:'asi',min:95,max:110,e:[92,112],l:'速度',t:'約100kt',lo:'速度が増えるまで待とう。機首は低めに',hi:'速すぎる。スロットルを戻そう（S）'},{s:'rpm',min:2350,max:2450,e:[2300,2500],l:'回転数',lo:'回転数が低い。スロットルを少し開けよう（W）',hi:'回転数が高い。スロットルを戻そう（S）'}]}}]},
+turn:{name:'水平飛行・旋回',sub:'羽田沖の東京湾上空 ／ 高度1,000ft ／ ミクスチャーの調整と、標準率旋回で左へ90°',ground:'sea',
+start:{asi:105,pitch:2,bank:0,alt:1000,vs:0,rpm:2400,hdg:160,rate:0,ball:0},c0:{thr:.82,flaps:0,pin:0,rin:0,brake:0,rud:.25,trim:.1},
 steps:[
 {t:'まっすぐ水平に飛ぶ',dur:0,look:['ai','alt','vsi'],
 d:'高度1,000ft、速度約105kt（目安）、方位160°でまっすぐ飛んでいる。姿勢指示器は水平、昇降計は0、旋回計の翼も水平。'},
+{t:'ミクスチャーで燃料を薄くする',dur:20,look:['tach'],to:{rpm:2450},c:{mix:.6},
+d:'空気に対して燃料が多すぎると、燃え残りが出てむだになる。172Sの飛行規程では、排気温度計（EGT）で最も高い温度（ピーク）を探し、そこから50°F濃い側に合わせるのが基本。この計器盤にはEGTがないので、FAAの教材にある回転計を使う方法で体験する：少しずつ薄くしていき、回転数がいちばん高くなったところで止める。薄くしすぎるとエンジンが不調になって回転数が下がる。降下や着陸の前にはRICHに戻す。',
+task:{say:'ミクスチャーを少しずつ薄くしていこう（Nキーか、赤いつまみを左へ）。回転計の針が少し上がり、いちばん高くなったところで止める。薄くしすぎると回転数が下がり、エンジンが不調になる。',air:true,hold:1.5,
+cond:[{k:'mix',min:.52,max:.68,e:[.45,.75],l:'ミクスチャー',t:'回転数がいちばん高いところ',lo:'薄くしすぎ。回転数が下がってきた。少し濃く（M）',hi:'まだ濃い。もう少し薄く（N）。回転数がまだ上がる'}],
+fail:s=>F.ctl.mix<.08?'エンジンが止まりそうになった。この手順をやり直そう。':null}},
 {t:'管制から向きの指示',dur:4,look:['hi'],radio:[[A,'JA172S, turn left heading 070.','JA172S、左に旋回して方位070°へ向けてください。'],[M,'Left heading 070, JA172S.','左旋回、方位070°。JA172S。']],
 d:'方位160°から左へ90°回って070°へ向ける。1秒に3°向きを変える標準率旋回なら、30秒かかる。'},
-{t:'傾けて旋回に入る',dur:4,look:['ai','tc'],to:{bank:-16,rate:-3,pitch:3,hdg:155},c:{rin:-.45,pin:.15,rud:0},
-d:'操縦輪を左へ回し、左のラダーペダルも少し踏んで機体を傾ける。標準率旋回のバンク角の目安は真対気速度の約15%で、105ktなら約16°。旋回計の小さな飛行機の翼が「L」の印に重なる。'},
-{t:'旋回を続ける',dur:26,look:['hi','tc','alt'],to:{hdg:78},c:{rin:-.05,rud:.25},
-d:'方向指示器が1秒に3°ずつ回っていく。傾けると翼の揚力が斜めになるので、高度が下がらないよう操縦輪を少しだけ引き続ける。ボールは真ん中のまま。'},
-{t:'目標の手前で傾きを戻す',dur:4,look:['hi','ai'],to:{bank:0,rate:0,pitch:2,hdg:70},c:{rin:.4,pin:0,rud:.5},
-d:'目標の070°より、バンク角の半分くらい（約8°）手前の078°で、操縦輪を右へ回して傾きを戻し始める。戻している間も少しずつ向きが変わるので、ちょうど070°で翼が水平になる。'},
-{t:'水平飛行に戻る',dur:3,look:['hi','alt','vsi'],c:{rin:0,rud:.28},
+{t:'傾けて旋回に入る',dur:4,look:['ai','tc'],to:{bank:-16,rate:-3,pitch:3,hdg:155},c:{rin:-.45,pin:.07,rud:.05},
+d:'操縦輪を左へ回し、左のラダーペダルも少し使って機体を傾ける。標準率旋回のバンク角の目安は真対気速度の約15%で、105ktなら約16°。旋回計の小さな飛行機の翼が「L」の印に重なる。',
+task:{say:'操縦輪を左へ回して機体を傾け（←キーか、操縦輪の絵を左へ）、姿勢指示器で約16°になったら操縦輪を中立に戻そう。ボールが左にずれたら左のラダー（Z）で真ん中に。',air:true,hold:1.5,ref:{pitch:2},
+cond:[{s:'bank',min:-18,max:-14,e:[-21,-11],l:'傾き',lo:'傾きすぎ。操縦輪を少し右へ戻そう（→）',hi:'まだ傾きが足りない。操縦輪を左へ（←）。約16°で中立に'},{s:'ball',min:-.15,max:.15,e:[-.3,.3],l:'ボール',lo:'ボールが左にずれている。左のラダーを踏もう（Z）',hi:'ボールが右にずれている。右のラダーを踏もう（X）'}],
+fail:s=>Math.abs(s.bank)>35?'傾けすぎた（35°以上）。この手順をやり直そう。':null}},
+{t:'旋回を続ける',dur:26,look:['hi','tc','alt'],to:{hdg:78},c:{rin:-.05,rud:.22},
+d:'方向指示器が1秒に3°ずつ回っていく。傾けると翼の揚力が斜めになるので、高度が下がらないよう操縦輪を少しだけ引き続ける。ボールは真ん中のまま。',
+task:{say:'傾けたままだと、翼の力が斜めになって高度が少しずつ下がる。操縦輪を少しだけ引いて高度1,000ftを保ち、方位078°まで旋回を続けよう（実際の時間で約25秒）。',air:true,hold:.5,ref:{pitch:2},
+cond:[{s:'alt',min:950,max:1050,e:[920,1080],l:'高度',lo:'高度が下がっている。操縦輪を少し引こう（↓）',hi:'高度が上がっている。操縦輪を少しゆるめよう（↑）'},{s:'ball',min:-.15,max:.15,e:[-.3,.3],l:'ボール',lo:'ボールが左にずれている。左のラダーを踏もう（Z）',hi:'ボールが右にずれている。右のラダーを踏もう（X）'},{s:'hdg',min:74,max:82,e:[72,84],l:'方位',lo:'',hi:'方位078°に近づくまで旋回を続けよう'}],
+fail:s=>{const d=((s.hdg-78+540)%360)-180;if(d<-12)return'078°を通り過ぎてしまった。この手順をやり直そう。';if(Math.abs(s.alt-1000)>200)return'高度が200ft以上変わってしまった。この手順をやり直そう。';if(Math.abs(s.bank)>35)return'傾けすぎた（35°以上）。この手順をやり直そう。';return null}}},
+{t:'目標の手前で傾きを戻す',dur:4,look:['hi','ai'],to:{bank:0,rate:0,pitch:2,hdg:70},c:{rin:.4,pin:0,rud:.4},
+d:'目標の070°より、バンク角の半分くらい（約8°）手前の078°で、操縦輪を右へ回して傾きを戻し始める。戻している間も少しずつ向きが変わるので、ちょうど070°で翼が水平になる。',
+task:{say:'いま方位078°。操縦輪を右へ回して（→）傾きを戻し、翼が水平になったら操縦輪を中立に。ちょうど070°で水平になれば大成功。',air:true,hold:1,
+cond:[{s:'bank',min:-3,max:3,e:[-5,5],l:'傾き',lo:'まだ左に傾いている。操縦輪を右へ（→）',hi:'右に傾いている。操縦輪を左へ（←）'},{s:'hdg',min:66,max:74,e:[62,78],l:'方位',lo:'070°より左へ回りすぎた。少し右に傾けて戻そう',hi:'まだ070°に届いていない。少し左に傾けて合わせよう'}],
+fail:s=>{const d=((s.hdg-70+540)%360)-180;return d<-15?'070°を大きく通り過ぎた。この手順をやり直そう。':null}}},
+{t:'水平飛行に戻る',dur:3,look:['hi','alt','vsi'],c:{rin:0,rud:.25},
 d:'方位070°、高度1,000ft、昇降計0。旋回の前と後で高度が変わっていなければ、上手な旋回。'}]},
 landing:{name:'着陸',sub:'羽田空港 C滑走路16L ／ 無風・晴れ ／ 最終進入から止まるまで',ground:'rw',
 start:{asi:65,pitch:-2,bank:0,alt:975,vs:-350,rpm:1600,hdg:157,rate:0,ball:0},c0:{thr:.35,flaps:30,pin:.1,rin:0,brake:0,trim:.3},
 steps:[
 {t:'最終進入（滑走路の約3マイル手前）',dur:0,look:['asi','vsi','alt'],radio:[[M,'Tokyo Tower, JA172S, 3 miles final, runway 16L.','羽田の管制塔へ。JA172Sです。滑走路16Lの約3マイル手前、最終進入中です。']],
-d:'3マイルは約5.6km。フラップ30°、速度60〜70kt（飛行規程）で、ここでは65ktを保つ。滑走路に向かって約3°の角度で降りるので、高度は約1,000ft、昇降計は毎分約350ftのDOWN。'},
+d:'3マイルは約5.6km。フラップ30°、速度60〜70kt（飛行規程）で、ここでは65ktを保つ。滑走路に向かって約3°の角度で降りるので、高度は約1,000ft、昇降計は毎分約350ftのDOWN。ミクスチャーはRICH。'},
 {t:'着陸の許可が出る',dur:20,look:['asi'],to:{alt:860},radio:[[A,'JA172S, runway 16L, wind calm, cleared to land.','JA172S、滑走路16L、風は無風、着陸を許可します。'],[M,'Cleared to land, runway 16L, JA172S.','着陸します。滑走路16L。JA172S。']],
-d:'許可の内容を復唱して確かめる。そのあいだも速度と降りる角度は一定に保つ。'},
+d:'許可の内容を復唱して確かめる。そのあいだも速度と降りる角度は一定に保つ。',
+task:{say:'無線に答えているうちに、機首が少し下がって速度が増えてきた。操縦輪を少し引いて機首を上げ、速度計を65ktに戻そう（↓キー）。',air:true,hold:2,init:{pitch:-3.5},
+cond:[{s:'asi',min:63,max:67,e:[60,70],l:'速度',lo:'遅すぎる。操縦輪を少し押して機首を下げよう（↑）',hi:'速すぎる。操縦輪を少し引いて機首を上げよう（↓）'}],
+fail:s=>s.alt<=ELEV+1?'地面に着いてしまった。この手順をやり直そう。':null}},
 {t:'降下を続ける',dur:127,look:['asi','vsi','alt'],to:{alt:120},
-d:'速度計は白帯の中の65kt、昇降計は毎分約350ftのDOWN。速度が増えたら機首を少し上げ、高すぎる・低すぎるときはスロットルで調整する。'},
+d:'速度計は白帯の中の65kt、昇降計は毎分約350ftのDOWN。速度が増えたら機首を少し上げ、高すぎる・低すぎるときはスロットルで調整する。',
+task:{say:'スロットルが絞られて、降り方が急になってきた（このままだと滑走路の手前に降りてしまう）。スロットルを少し開けて（Wキー）、昇降計を毎分約350ftのDOWNに戻そう。速度は65ktのまま。',air:true,hold:2,initC:{thr:.2},
+cond:[{s:'vs',min:-400,max:-300,e:[-450,-250],l:'昇降計',lo:'降り方が急すぎる。スロットルを少し開けよう（W）',hi:'降り方がゆるすぎる。スロットルを少し絞ろう（S）'},{s:'asi',min:62,max:68,e:[60,70],l:'速度',lo:'遅すぎる。操縦輪を少し押そう（↑）',hi:'速すぎる。操縦輪を少し引こう（↓）'}],
+fail:s=>s.alt<=ELEV+1?'地面に着いてしまった。この手順をやり直そう。':null}},
 {t:'滑走路の端を越える',dur:8,look:['asi','alt'],to:{alt:71,asi:62,rpm:1100},c:{thr:.12},
 d:'高さ約50ftで滑走路の端を越える。スロットルを絞っていく。'},
 {t:'機首を上げる（フレア）',dur:8,look:['ai','asi'],to:{alt:23,vs:-80,pitch:5,asi:52,rpm:750},c:{thr:0,pin:.6},
-d:'地面の少し上で操縦輪をゆっくり引き、機首を上げて降りる勢いをゆるめる。エンジンはアイドル。'},
+d:'地面の少し上で操縦輪をゆっくり引き、機首を上げて降りる勢いをゆるめる。エンジンはアイドル。',
+task:{say:'滑走路の上、高さ約50ft。スロットルを絞りきって（Sキー）、操縦輪をゆっくり引き、機首を約5°に上げて降りる勢いをゆるめよう（↓キー）。地面に着く前に！',air:true,hold:1,kv:60,kt:400,
+cond:[{k:'thr',min:0,max:.05,l:'スロットル',t:'アイドル',hi:'スロットルを絞りきろう（S）'},{s:'pitch',min:4,max:6,e:[3,7],l:'機首の角度',lo:'操縦輪をゆっくり引いて機首を上げよう（↓）',hi:'上げすぎ。少しゆるめよう（↑）'}],
+fail:s=>s.alt<=ELEV+.5?'準備ができる前に、強く接地してしまった。この手順をやり直そう。':null}},
 {t:'主輪から接地',dur:2,look:['asi','alt'],to:{alt:21,vs:0,pitch:4,asi:48},c:{pin:.7},
 d:'後ろの車輪（主輪）から先に接地する（飛行規程）。高度計は羽田の標高とほぼ同じ21ftに戻る。'},
 {t:'前輪をそっとおろす',dur:5,look:['ai'],to:{pitch:0,asi:35},c:{pin:.1},
 d:'速度が落ちてきたら、前輪を静かにおろす（飛行規程）。'},
 {t:'ブレーキで止まる',dur:10,look:['asi'],to:{asi:0},c:{brake:1,pin:0},radio:[[A,'JA172S, contact Tokyo Ground.','JA172S、地上管制に切り替えてください。'],[M,'Contact Tokyo Ground, JA172S.','地上管制に切り替えます。JA172S。']],
-d:'ブレーキは必要な分だけ使う（飛行規程）。飛行規程の性能一覧では、最大重量・海面・無風で接地から止まるまで約575ft（約175m）。'}]}};
+d:'ブレーキは必要な分だけ使う（飛行規程）。飛行規程の性能一覧では、最大重量・海面・無風で接地から止まるまで約575ft（約175m）。',
+task:{say:'前輪がおりた。スロットルはアイドルのまま、ブレーキを踏んで止まろう（ブレーキのボタンかBキー）。',hold:.5,decel:true,
+cond:[{k:'thr',min:0,max:.05,l:'スロットル',t:'アイドル',hi:'スロットルはアイドルに（S）'},{k:'brake',min:.5,max:1,l:'ブレーキ',t:'踏む',lo:'ブレーキを踏もう（ブレーキのボタンかBキー）'},{s:'asi',min:0,max:2,l:'速度',t:'止まる',hi:'止まるまでブレーキを踏み続けよう'}]}}]}};
 for(const k in SC){const s=SC[k];let a={...s.start},c={rud:0,trim:0,mix:1,...s.c0};s.S=[];s.C=[];s.T=[];let tt=0;s.steps.forEach(p=>{a={...a,...(p.to||{})};c={...c,...(p.c||{})};tt+=p.dur;s.S.push(a);s.C.push(c);s.T.push(tt)});s.tries=s.steps.some(p=>p.task)}
 
-const F={sc:'takeoff',fm:'view',i:0,play:false,spd:4,raf:0,tm:0,cur:null,ctl:null,el:0,off:0,last:0,rate:1,mid:false};
-const T={act:false,done:false,bp:0,bpitch:0,held:0,last:0,raf:0,zones:{}};
+const F={sc:'takeoff',fm:'view',easy:true,i:0,play:false,spd:4,raf:0,tm:0,cur:null,ctl:null,el:0,off:0,last:0,rate:1,mid:false};
+const T={act:false,done:false,bp:0,bpitch:0,held:0,last:0,raf:0,zones:{},ref:null,c0:null};
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const UP='#4aa3ff',DN='#ff8a4c',WH='#f4f5f7',LN='#2a2d31';
 const dcol=v=>Math.abs(v)<.04?WH:(v>0?DN:UP);
@@ -896,41 +931,79 @@ function fNext(){const s=SC[F.sc];if(F.i>=s.steps.length-1)return;fPause();F.mid
 
 /* 自分でやってみる */
 function tStop(){T.act=false;cancelAnimationFrame(T.raf);T.raf=0}
-const fmtC=(cn,v)=>{switch(cn.k||cn.s){case'brake':return v>.5?'踏んでいる':'離した';case'thr':return v>.97?'全開':'約'+Math.round(v*100)+'%';case'mix':return v>.95?'RICH':'薄め';
-case'trim':return(v>.04?'機首上げ ':v<-.04?'機首下げ ':'中立 ')+Math.round(Math.abs(v)*100)+'%';case'hdg':return String(Math.round(v)%360).padStart(3,'0')+'°';case'asi':return Math.round(v)+' kt';
-case'pitch':return(v>=.5?'+':'')+Math.round(v)+'°';case'ball':return Math.abs(v)<.15?'真ん中':(v>0?'右へずれ':'左へずれ');case'rpm':return n0(v)+' rpm'}return v};
-function tZones(tk,s,c){const z={...(tk.zone||{})},pf=(tk.air?.6:0)*c.thr;
-for(const cn of tk.cond){if(cn.k&&cn.k!=='brake')z[cn.k]=[cn.min,cn.max];
-if(cn.s==='pitch')z.pin=[T.bp+(cn.min-T.bpitch)/15,T.bp+(cn.max-T.bpitch)/15];
-if(cn.s==='ball')z.rud=[(c.rin*.5+pf-cn.max)/.9,(c.rin*.5+pf-cn.min)/.9];
-if(cn.s==='hdg')z.rud=[.375*c.thr-.12,.375*c.thr+.12];
-if(cn.s==='rpm'){const R=rFull(s.asi),mf=mixF(c.mix);z.thr=[(cn.min/mf-700)/(R-700),(cn.max/mf-700)/(R-700)]}}
+const crng=cn=>F.easy&&cn.e?cn.e:[cn.min,cn.max];
+const sg=v=>(v>0?'+':'')+v;
+const p3=v=>String(((Math.round(v)%360)+360)%360).padStart(3,'0');
+const ctxt=cn=>{if(cn.t)return cn.t;const[a,b]=crng(cn);switch(cn.s){case'pitch':return sg(a)+'〜'+sg(b)+'°';
+case'bank':return b<0?'左'+(-b)+'〜'+(-a)+'°':a>0?'右'+a+'〜'+b+'°':'ほぼ水平（'+Math.max(-a,b)+'°以内）';
+case'ball':return'真ん中';case'asi':return a+'〜'+b+'kt';case'alt':return n0(a)+'〜'+n0(b)+'ft';case'vs':return'毎分'+(-b)+'〜'+(-a)+'ftのDOWN';
+case'hdg':return p3(a)+'〜'+p3(b)+'°';case'rpm':return n0(a)+'〜'+n0(b)+'rpm'}return''};
+const fmtC=(cn,v)=>{switch(cn.k||cn.s){case'brake':return v>.5?'踏んでいる':'離した';case'thr':return v>.97?'全開':v<.03?'アイドル':'約'+Math.round(v*100)+'%';
+case'mix':return v>.95?'RICH':'濃さ '+Math.round(v*100)+'%';case'trim':return(v>.04?'機首上げ ':v<-.04?'機首下げ ':'中立 ')+Math.round(Math.abs(v)*100)+'%';
+case'hdg':return p3(v)+'°';case'asi':return Math.round(v)+' kt';case'pitch':return(v>=.5?'+':'')+Math.round(v)+'°';
+case'bank':return Math.abs(v)<.5?'0°':(v<0?'左 ':'右 ')+Math.round(Math.abs(v))+'°';case'ball':return Math.abs(v)<.15?'真ん中':(v>0?'右へずれ':'左へずれ');
+case'rpm':return n0(v)+' rpm';case'alt':return n0(v)+' ft';case'vs':return(v>=0?'UP ':'DOWN ')+n0(Math.abs(v))+' ft/分'}return v};
+const bLoss=s=>(1/Math.cos(s.bank*R)-1)*4000;
+const pfac=(c,s)=>.6*c.thr*(s.asi<80?1:.45);
+function tZones(tk,s,c){const z={...(tk.zone||{})},r=T.ref,kv=tk.kv||150,kt=tk.kt||700;
+const pz=(p1,p2)=>{z.pin=[T.bp+(p1-T.bpitch)/15,T.bp+(p2-T.bpitch)/15]};
+for(const cn of tk.cond){const[a,b]=crng(cn);
+if(cn.k&&cn.k!=='brake')z[cn.k]=[a,b];
+if(cn.s==='pitch')pz(a,b);
+if(cn.s==='ball')z.rud=[(c.rin*.5+pfac(c,s)-b)/.9,(c.rin*.5+pfac(c,s)-a)/.9];
+if(cn.s==='hdg'&&!tk.air)z.rud=[.375*c.thr-.12,.375*c.thr+.12];
+if(cn.s==='rpm'){const Rf=rFull(s.asi),mf=mixF(c.mix);z.thr=[(a/mf-700)/(Rf-700),(b/mf-700)/(Rf-700)]}
+if(r&&tk.air&&cn.s==='asi'){const p=v=>r.pitch+(r.asi+(c.thr-r.thr)*35-v)/4;pz(p(b),p(a))}
+if(r&&cn.s==='vs'){const t=v=>r.thr+(v-r.vs-(s.pitch-r.pitch)*kv+bLoss(s))/kt;z.thr=[t(a),t(b)]}
+if(r&&cn.s==='alt'){const p0=r.pitch+(bLoss(s)-(c.thr-r.thr)*kt)/kv;pz(p0-.4,p0+.4)}}
 return z}
-function tPhys(s,dt){const tk=SC[F.sc].steps[F.i].task,c=F.ctl,air=!!tk.air;
-if(tk.creep)for(const q in tk.creep){if(!tk.lowPitch||s.pitch<tk.lowPitch)s[q]=near(s[q],tk.creep[q],(tk.rate||2)*dt)}
+/* 学習用の単純な計算：姿勢・向きに加えて、速度・昇降率・高度も操作に反応する */
+function tPhys(s,dt){const tk=SC[F.sc].steps[F.i].task,c=F.ctl,air=!!tk.air,r=T.ref;
+if(tk.creep)for(const q in tk.creep)s[q]=near(s[q],tk.creep[q],(tk.rate||2)*dt);
+if(tk.decel)s.asi=Math.max(0,s.asi-(c.brake>.5?4.5:1)*dt);
 const tp=(!air&&s.asi<55)?0:T.bpitch+(c.pin-T.bp)*15;s.pitch=near(s.pitch,cl(tp,-15,20),6*dt);
-if(air)s.bank=cl(s.bank+c.rin*25*dt,-45,45);else s.bank=near(s.bank,0,30*dt);
-s.rate=air?1091*Math.tan(s.bank*R)/Math.max(s.asi,40):(s.asi>5?(c.rud-.375*c.thr)*4:0);
+if(air){s.bank=cl(s.bank+c.rin*25*dt,-45,45);s.rate=1091*Math.tan(s.bank*R)/Math.max(s.asi,40);
+if(r){const kv=tk.kv||150,kt=tk.kt||700,at=r.asi-(s.pitch-r.pitch)*4+(c.thr-r.thr)*35,vt=r.vs+(s.pitch-r.pitch)*kv+(c.thr-r.thr)*kt-bLoss(s);
+s.asi+=(at-s.asi)*Math.min(1,dt/3.5);s.vs+=(vt-s.vs)*Math.min(1,dt/1.5);s.alt=Math.max(ELEV,s.alt+s.vs*dt/60)}}
+else{s.bank=near(s.bank,0,30*dt);s.rate=s.asi>5?(c.rud-.375*c.thr)*4:0;s.vs=0}
 s.hdg=(s.hdg+s.rate*dt+360)%360;
-s.ball=air?cl(c.rin*.5-c.rud*.9+.6*c.thr,-1,1):0;
-s.rpm=near(s.rpm,rpmOf(c,s.asi),1500*dt)}
-function tCond(cn,s,c){const v=cn.k?c[cn.k]:s[cn.s];if(cn.s==='hdg'){const d=((v-(cn.min+cn.max)/2+540)%360)-180;return{v,ok:Math.abs(d)<=(cn.max-cn.min)/2}}return{v,ok:v>=cn.min&&v<=cn.max}}
+s.ball=air?cl(c.rin*.5-c.rud*.9+pfac(c,s),-1,1):0;
+let rp=rpmOf(c,s.asi);if(c.mix<.45&&c.mix>=.08)rp-=Math.random()*80;s.rpm=near(s.rpm,rp,1500*dt)}
+function tCond(cn,s,c){const[a,b]=crng(cn),v=cn.k?c[cn.k]:s[cn.s];
+if(cn.s==='hdg'){const m=(a+b)/2,h=(b-a)/2,d=((v-m+540)%360)-180;return{v,ok:Math.abs(d)<=h,d:d<-h?-1:d>h?1:0}}
+return{v,ok:v>=a&&v<=b,d:v<a?-1:v>b?1:0}}
+function tLabels(){const tk=SC[F.sc].steps[F.i].task;if(!tk)return;$('t-cond').innerHTML=tk.cond.map(cn=>`<li><span>${cn.l}（目標：${ctxt(cn)}）</span><b></b></li>`).join('')}
 function tTick(t){if(!T.act)return;const dt=T.last?Math.min(.1,(t-T.last)/1000):0;T.last=t;
 const tk=SC[F.sc].steps[F.i].task,s={...F.cur};tPhys(s,dt);T.zones=tZones(tk,s,F.ctl);F.rate=1;fApply(s,F.ctl,t);
-let all=true;tk.cond.forEach((cn,j)=>{const r=tCond(cn,s,F.ctl);if(!r.ok)all=false;const li=$('t-cond').children[j];li.className=r.ok?'ok':'';li.lastChild.textContent=fmtC(cn,r.v)+(r.ok?' ✓':'')});
+let all=true,hint='';tk.cond.forEach((cn,j)=>{const r=tCond(cn,s,F.ctl);if(!r.ok){all=false;if(!hint)hint=(r.d<0?cn.lo:cn.hi)||''}
+const li=$('t-cond').children[j];if(!li)return;li.className=r.ok?'ok':'';li.lastChild.textContent=fmtC(cn,r.v)+(r.ok?' ✓':'')});
+const hs=hint?'ヒント：'+hint:'';if($('t-hint').textContent!==hs)$('t-hint').textContent=hs;
+const fm=tk.fail&&tk.fail(s);if(fm){tFail(fm);return}
 T.held=all?T.held+dt:0;
-if(T.held>=(tk.hold||1)){tOK();return}
+if(T.held>=(tk.hold||1)*(F.easy?.7:1)){tOK();return}
 T.raf=requestAnimationFrame(tTick)}
-function tOK(){const s=SC[F.sc],p=s.steps[F.i];tStop();T.zones={};$('t-ok').textContent='OK！ 結果を見てみよう';
+function tFail(m){tStop();T.zones={};wUpdate(F.ctl);$('t-hint').textContent='';$('t-ok').textContent=m;$('t-ok').classList.add('ng');$('t-retry').classList.add('hl')}
+function tOK(){const s=SC[F.sc],p=s.steps[F.i];tStop();T.zones={};$('t-hint').textContent='';$('t-ok').classList.remove('ng');$('t-ok').textContent='OK！ 結果を見てみよう';
 fTo(F.i,Math.min(Math.max(p.dur,2),6)*1000,()=>{T.done=true;$('t-ok').textContent=F.i===s.steps.length-1?'この場面はこれで完成！':'できました。「次へ」で進もう。';fRender()},true)}
 function tStart(i){tStop();const s=SC[F.sc],p=s.steps[i],tk=p.task,base=i?s.S[i-1]:s.S[0];
-F.el=i?s.T[i-1]:0;F.rate=0;F.last=0;T.bpitch=base.pitch;T.bp=F.ctl.pin;T.held=0;T.done=false;T.zones=tk?tZones(tk,base,F.ctl):{};
-fApply({...base},F.ctl);
-$('t-ok').textContent='';
-if(tk){$('t-say').textContent=tk.say;$('t-cond').innerHTML=tk.cond.map(cn=>`<li><span>${cn.l}（目標：${cn.t}）</span><b></b></li>`).join('');T.act=true;T.last=0;T.raf=requestAnimationFrame(tTick)}
+F.el=i?s.T[i-1]:0;F.rate=0;F.last=0;
+if(tk&&tk.initC)F.ctl={...F.ctl,...tk.initC};
+T.c0={...F.ctl};
+const st={...base,...(tk&&tk.init||{})};
+T.bpitch=st.pitch;T.bp=F.ctl.pin;T.held=0;T.done=false;
+T.ref=tk&&tk.air?{asi:s.S[i].asi,pitch:s.S[i].pitch,vs:s.S[i].vs,thr:s.C[i].thr,...(tk.ref||{})}:null;
+T.zones=tk?tZones(tk,st,F.ctl):{};
+fApply(st,F.ctl);
+$('t-ok').textContent='';$('t-ok').classList.remove('ng');$('t-hint').textContent='';$('t-retry').classList.remove('hl');$('t-retry').hidden=!tk;
+if(tk){$('t-say').textContent=tk.say;tLabels();T.act=true;T.last=0;T.raf=requestAnimationFrame(tTick)}
 else{$('t-say').textContent=i?'この手順は、無線を聞いたり計器の変化を見たりするだけ。':'まずは計器と操縦装置の位置を確かめよう。準備ができたら「次へ」で進む。';$('t-cond').innerHTML='';
 if(i)fTo(i,Math.min(Math.max(p.dur,1),4)*1000,()=>{T.done=true;$('t-ok').textContent='「次へ」で進もう。';fRender()},true);else T.done=true}
 fRender()}
+function tGo(j){F.i=j;F.ctl={...SC[F.sc].C[j?j-1:0],rin:0};tStart(j)}
+function setEasy(e){F.easy=e;$('lv-e').setAttribute('aria-pressed',e);$('lv-n').setAttribute('aria-pressed',!e);tLabels()}
+$('lv-e').onclick=()=>setEasy(true);
+$('lv-n').onclick=()=>setEasy(false);
+$('t-retry').onclick=()=>{F.ctl={...T.c0};tStart(F.i)};
 function setFm(m){if(m==='try'&&!SC[F.sc].tries)m='view';fPause();tStop();F.fm=m;$('fly').dataset.fm=m;
 $('fm-view').setAttribute('aria-pressed',m==='view');$('fm-try').setAttribute('aria-pressed',m==='try');
 $('ctls').disabled=m!=='try';$('task').hidden=m!=='try';$('nextb').textContent=m==='try'?'次へ ▶':'▶|';
@@ -955,11 +1028,11 @@ $('t-fly').onclick=()=>setMode('fly');
 $('fm-view').onclick=()=>setFm('view');
 $('fm-try').onclick=()=>setFm('try');
 document.querySelector('.scs').addEventListener('click',e=>{const b=e.target.closest('.sc');if(b)fLoad(b.dataset.sc)});
-$('slist').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=+b.dataset.j;if(F.fm==='try'){F.i=j;F.ctl={...SC[F.sc].C[j?j-1:0]};tStart(j)}else fJump(j)});
+$('slist').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=+b.dataset.j;if(F.fm==='try')tGo(j);else fJump(j)});
 $('playb').onclick=()=>F.play?fPause():fPlay();
 $('nextb').onclick=()=>{if(F.fm==='try'){if(!T.done||F.i>=SC[F.sc].steps.length-1)return;F.i++;tStart(F.i)}else fNext()};
-$('prevb').onclick=()=>{if(F.i<=0)return;if(F.fm==='try'){F.i--;F.ctl={...SC[F.sc].C[F.i?F.i-1:0]};tStart(F.i)}else fJump(F.i-1)};
-$('firstb').onclick=()=>{if(F.fm==='try'){F.i=0;F.ctl={...SC[F.sc].C[0]};tStart(0)}else fJump(0)};
+$('prevb').onclick=()=>{if(F.i<=0)return;if(F.fm==='try')tGo(F.i-1);else fJump(F.i-1)};
+$('firstb').onclick=()=>{if(F.fm==='try')tGo(0);else fJump(0)};
 $('spd').onchange=e=>{F.spd=+e.target.value;if(F.play){fPause();fPlay()}};
 
 /* 起動 */
