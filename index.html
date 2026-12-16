@@ -306,6 +306,8 @@ button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 </article>
 
 <section class="fly" id="fly" hidden aria-label="飛行の場面" data-fm="view">
+<div class="fbar" id="fbar">
+<button type="button" class="tb ckmb" id="ckmb" aria-expanded="false" aria-controls="ckm" aria-label="メニュー">☰</button>
 <div class="scs" role="group" aria-label="場面を選ぶ">
 <button class="sc" data-sc="takeoff" aria-pressed="true"><b>離陸・上昇</b><span>滑走路16L → 1,000ft</span></button>
 <button class="sc" data-sc="turn" aria-pressed="false"><b>水平飛行・旋回</b><span>標準率旋回で左へ90°</span></button>
@@ -315,11 +317,19 @@ button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 <button id="fm-view" aria-pressed="true">見る（再生）</button>
 <button id="fm-try" aria-pressed="false">自分でやってみる</button>
 </div>
-<h2 id="f-name">離陸・上昇</h2>
-<p class="fsub" id="f-sub"></p>
-<svg id="side" viewBox="0 0 600 230" role="img" aria-label="機体を上・横・後ろから見た3面図。舵の動きと、機首の角度・傾きがわかる"></svg>
-<p class="lg"><i class="up"></i>舵面が上がる <i class="dn"></i>舵面が下がる</p>
-<div class="srd" id="srd"></div>
+<button type="button" class="tb ckfs" id="ckfs" hidden>全画面</button>
+<nav class="ckm" id="ckm" hidden aria-label="メニュー">
+<button type="button" data-go="learn">計器を1つずつ学ぶ</button>
+<button type="button" data-go="basic">基礎知識</button>
+<button type="button" data-go="gloss">用語集</button>
+<button type="button" data-go="#vspeed">172Sの速度</button>
+<button type="button" data-go="#links-sys">計器のつながり</button>
+<button type="button" data-go="#scan-sec">計器の見回し方</button>
+<button type="button" data-go="#next-up">これから追加</button>
+<button type="button" data-go="#top">ページの最初へ</button>
+</nav>
+</div>
+<div class="finfo" id="finfo">
 <div class="pb" role="group" aria-label="手順の操作">
 <button class="tb" id="firstb" aria-label="最初の手順へ">⏮</button>
 <button class="tb" id="prevb" aria-label="前の手順へ">◀</button>
@@ -329,12 +339,14 @@ button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 <select id="spd"><option value="1">実際の速さ</option><option value="2">2倍</option><option value="4" selected>4倍</option><option value="8">8倍</option></select>
 <span class="tm" id="f-time"></span>
 </div>
+<div class="srd" id="srd"></div>
+<div class="ftabs" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-ft="step" aria-selected="true" aria-controls="ft-step">指示</button><button type="button" role="tab" data-ft="side" aria-selected="false" aria-controls="ft-side">3面図</button><button type="button" role="tab" data-ft="list" aria-selected="false" aria-controls="ft-list">手順一覧</button></div>
+<div class="ftp" id="ft-step" role="tabpanel" aria-label="指示">
 <div class="stp" aria-live="polite">
 <p class="sn" id="f-num"></p>
 <h3 id="f-t"></h3>
 <p id="f-d"></p>
 <p class="lk" id="f-look"></p>
-<div class="srcs" id="f-src"></div>
 </div>
 <div class="task" id="task" hidden>
 <div class="th"><p class="tt">やってみよう</p><div class="lv" role="group" aria-label="難しさ"><button type="button" id="lv-e" aria-pressed="true">やさしい</button><button type="button" id="lv-n" aria-pressed="false">ふつう</button></div></div>
@@ -344,15 +356,27 @@ button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 <p class="tok" id="t-ok" aria-live="polite"></p>
 <div class="tbtns"><button type="button" class="tb" id="t-retry">この手順をやり直す</button><button type="button" class="tb" id="t-next" hidden>次へ ▶</button></div>
 </div>
+<h4>管制との無線</h4>
+<div class="radio" id="f-radio"></div>
+<div class="srcs" id="f-src"></div>
+<p class="rnote">JA172Sはこの場面で使う例の登録記号。無線では「ジュリエット アルファ ワン セブン ツー シエラ」、16Lは「ワン シックス レフト」と読む。</p>
+</div>
+<div class="ftp" id="ft-side" role="tabpanel" aria-label="3面図" hidden>
+<svg id="side" viewBox="0 0 600 230" role="img" aria-label="機体を上・横・後ろから見た3面図。舵の動きと、機首の角度・傾きがわかる"></svg>
+<p class="lg"><i class="up"></i>舵面が上がる <i class="dn"></i>舵面が下がる</p>
+</div>
+<div class="ftp" id="ft-list" role="tabpanel" aria-label="手順一覧" hidden>
+<h2 id="f-name">離陸・上昇</h2>
+<p class="fsub" id="f-sub"></p>
+<ol class="slist" id="slist"></ol>
+<p class="rnote">羽田空港の標高は21ft、C滑走路（16L/34R）は長さ3,360mで、16Lの向きは約157°。実際の羽田では、セスナ172のような小型機はほとんど飛ばない。この場面は「もし172Sで羽田を使ったら」という設定。手順と速度は172Sの飛行規程にもとづき、姿勢の角度や一部の回転数・速度は目安。「自分でやってみる」の機体の動きは、学習用に単純にした計算。</p>
+</div>
+</div>
+<div class="fctl" id="fctl">
 <h4>操縦装置</h4>
 <fieldset class="ctls" id="ctls" disabled></fieldset>
 <p class="keys">キーボード：↓↑ 操縦輪を引く・押す ／ ←→ 操縦輪を左右に回す ／ Z X 左・右のラダー ／ W S スロットル ／ M N ミクスチャーを濃く・薄く ／ T G トリム（機首上げ・下げ） ／ F R フラップを下げる・上げる ／ B ブレーキ</p>
-<h4>管制との無線</h4>
-<div class="radio" id="f-radio"></div>
-<p class="rnote">JA172Sはこの場面で使う例の登録記号。無線では「ジュリエット アルファ ワン セブン ツー シエラ」、16Lは「ワン シックス レフト」と読む。</p>
-<h4>この場面の手順</h4>
-<ol class="slist" id="slist"></ol>
-<p class="rnote">羽田空港の標高は21ft、C滑走路（16L/34R）は長さ3,360mで、16Lの向きは約157°。実際の羽田では、セスナ172のような小型機はほとんど飛ばない。この場面は「もし172Sで羽田を使ったら」という設定。手順と速度は172Sの飛行規程にもとづき、姿勢の角度や一部の回転数・速度は目安。「自分でやってみる」の機体の動きは、学習用に単純にした計算。</p>
+</div>
 </section>
 <section class="gloss" id="gloss" hidden aria-labelledby="gtitle">
 <h2 id="gtitle">航空用語集</h2>
@@ -658,6 +682,74 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer h2{font-size:18px;color:var(--ink);margin-bottom:6px}
 footer ul{margin:6px 0 0;padding-left:1.2em}footer li{margin:3px 0}
 footer a{color:var(--blue)}
+
+/* 飛行の場面：バー・指示欄のタブ・操縦輪のパッド */
+.fbar{display:grid;gap:10px}.ckmb,.ckfs{display:none}
+.ftabs{display:flex;gap:2px;margin:12px 0 0;border-bottom:1px solid #3d4248}
+.ftabs button{min-height:42px;padding:6px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--dmute);font-size:14px;cursor:pointer}
+.ftabs button[aria-selected=true]{color:#fff;font-weight:700;border-bottom-color:#ffd166}
+#ft-list h2{font-size:20px;margin:12px 0 4px}
+.cw.yk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:start}
+.ykh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.ykh .v{font-size:13px}
+.cw #w-yoke{max-width:240px;margin:2px auto 0;cursor:grab}
+.ykl{font-size:12px;color:var(--dmute);margin:4px 0}
+.ykm{display:flex;gap:4px;flex-wrap:wrap}.ykm button{flex:1 1 auto;min-height:38px;padding:4px 8px;border-radius:8px;border:1px solid #4d5258;background:#30343a;color:var(--dink);font-size:13px;cursor:pointer}
+.ykm button[aria-pressed=true]{background:#e9edf1;color:#111;font-weight:700;border-color:transparent}
+.cw .ykc{margin-top:6px;min-height:38px;padding:4px 10px;font-size:13px;width:100%}
+.ctls:disabled .ykm button,.ctls:disabled .ykc{opacity:.5}
+.ykd{margin-top:6px;font-size:13px;color:var(--dmute)}.ykd summary{cursor:pointer;color:#8cc8ff;min-height:30px;line-height:30px}.ykd p{margin:4px 0 0;line-height:1.6}
+@media(max-width:520px){.cw.yk{grid-template-columns:minmax(0,1fr)}}
+.ftp[hidden]{display:none!important}#ft-step{display:flex;flex-direction:column}#ft-step>*{min-width:0}[data-fm=try] #ft-step>.task{order:-1;margin-top:10px}
+/* 操縦席型（横長・タブレット）：計器・指示・操縦装置を一画面に */
+@media(min-width:700px) and (min-height:560px){
+body.ck{overflow:hidden}
+body.ck .band.top,body.ck main>*:not(#panel-area),body.ck footer{display:none!important}
+body.ck #panel-area{position:fixed;inset:0;z-index:40;padding:0;overflow:hidden}
+body.ck #panel-area>.in{max-width:none;height:100%;margin:0}
+body.ck .modes{display:none}
+body.ck .dgrid{display:grid;height:100%;gap:8px;padding:8px 10px 10px;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "panel info" "ctl ctl"}
+body.ck #fly{display:contents}
+body.ck .fbar{grid-area:bar;display:flex;align-items:center;gap:8px;position:relative}
+body.ck .ckmb{display:inline-flex;align-items:center;justify-content:center;font-size:20px;min-width:46px;min-height:42px;padding:0}
+body.ck .ckfs{display:inline-block;margin-left:auto;min-height:42px;padding:4px 12px;font-size:13px}
+body.ck .ckfs[hidden]{display:none}
+body.ck .scs{display:flex;gap:6px}
+body.ck .sc{min-height:42px;padding:4px 14px;justify-content:center}body.ck .sc span{display:none}body.ck .sc b{font-size:14px}
+body.ck .fm{margin:0;gap:4px}body.ck .fm button{flex:none;min-height:42px;padding:4px 14px;font-size:14px}
+body.ck .ckm{position:absolute;top:50px;left:0;z-index:50;background:#23272c;border:1px solid #545a61;border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:230px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+body.ck .ckm[hidden]{display:none}
+body.ck .ckm button{min-height:44px;text-align:left;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--dink);font-size:15px;cursor:pointer}body.ck .ckm button:hover{background:#3a3f46}
+body.ck .pcol{grid-area:panel;position:static;align-self:stretch;min-height:0;display:flex;justify-content:center;align-items:flex-start;padding:0;background:none;overflow:hidden}
+body.ck .pcol>*{max-width:none;margin:0}body.ck #ltools{display:none}
+body.ck .panel{padding:8px 10px;flex:none}
+body.ck .strip{display:flex;padding:0 2px 4px}body.ck .strip span:first-child{visibility:hidden}
+body.ck .pgrid{gap:6px;grid-template-columns:minmax(0,.62fr) repeat(4,minmax(0,1fr));grid-template-areas:"fuel asi ai alt ." "oil tc hi vsi tach"}
+body.ck .pgrid .ph{display:none}
+body.ck .lamp{font-size:10px;padding:2px 6px;white-space:nowrap}
+body.ck .ins span{display:block;font-size:11px}
+body.ck .finfo{grid-area:info;min-height:0;overflow:auto;background:#2a2e33;border-radius:12px;padding:0 12px 12px}
+body.ck .pb{position:sticky;top:0;bottom:auto;margin:0;padding:8px 0;border-top:0;border-bottom:1px solid #3d4248;background:#2a2e33;z-index:3}
+body.ck .pb .tb,body.ck .pb select{min-height:40px}
+body.ck .finfo .srd{margin:4px 0 0;font-size:12px}
+body.ck .pb{padding:6px 0;gap:6px}body.ck .pb .tb{min-height:38px;padding:4px 10px;font-size:13px}body.ck .pb select{min-height:38px;font-size:14px}
+body.ck .ftabs{margin-top:6px}body.ck .ftabs button{min-height:38px;padding:4px 12px}
+body.ck .stp{margin-top:8px}body.ck .stp h3{font-size:18px}body.ck .stp p{font-size:14px;line-height:1.6}
+body.ck .task{padding:8px 10px;border-radius:12px}body.ck .task p{font-size:14px;line-height:1.55}body.ck .tc li{padding:5px 8px;font-size:13px}body.ck .lv button{min-height:34px}
+body.ck .fly h4,body.ck #ft-step h4{font-size:14px;margin:12px 0 4px}
+body.ck .fctl{grid-area:ctl;min-height:0}body.ck .fctl>h4,body.ck .keys{display:none}
+body.ck fieldset.ctls{grid-template-columns:minmax(330px,1.5fr) repeat(3,minmax(0,1fr));grid-template-areas:"yk rud thr flp" "yk brk mix trm";gap:6px}
+body.ck .cw{padding:6px 8px}
+body.ck .cw.yk{grid-area:yk;grid-column:auto}body.ck .cw-rud{grid-area:rud}body.ck .cw-thr{grid-area:thr}body.ck .cw-mix{grid-area:mix}body.ck .cw-flp{grid-area:flp}body.ck .cw-trm{grid-area:trm}body.ck .cw-brk{grid-area:brk}
+body.ck .cw>label,body.ck .cw>input[type=range]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+body.ck .cw:not(.yk) svg{max-height:52px}
+body.ck .cw #w-yoke{max-width:190px;max-height:190px}
+body.ck .cw .bk{margin-top:4px;min-height:40px}
+}
+@media(min-width:700px) and (min-height:560px) and (max-aspect-ratio:1/1){
+body.ck .dgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,36vh) minmax(0,1fr) auto;grid-template-areas:"bar" "panel" "info" "ctl"}
+body.ck fieldset.ctls{grid-template-columns:minmax(290px,1.4fr) repeat(3,minmax(0,1fr))}
+body.ck .cw #w-yoke{max-width:170px;max-height:170px}
+}
 </style>
 <footer class="band">
 <div class="in">
@@ -1060,7 +1152,7 @@ task:{say:'前輪がおりた。スロットルはアイドルのまま、ブレ
 cond:[{k:'thr',min:0,max:.05,l:'スロットル',t:'アイドル',hi:'スロットルはアイドルに（S）'},{k:'brake',min:.5,max:1,l:'ブレーキ',t:'踏む',lo:'ブレーキを踏もう（ブレーキのボタンかBキー）'},{s:'asi',min:0,max:2,l:'速度',t:'止まる',hi:'止まるまでブレーキを踏み続けよう'}]}}]}};
 for(const k in SC){const s=SC[k];let a={...s.start},c={rud:0,trim:0,mix:1,...s.c0};s.S=[];s.C=[];s.T=[];let tt=0;s.steps.forEach(p=>{a={...a,...(p.to||{})};c={...c,...(p.c||{})};tt+=p.dur;s.S.push(a);s.C.push(c);s.T.push(tt)});s.tries=s.steps.some(p=>p.task)}
 
-const F={sc:'takeoff',fm:'view',easy:true,i:0,play:false,spd:4,raf:0,tm:0,cur:null,ctl:null,el:0,off:0,last:0,rate:1,mid:false};
+const F={sc:'takeoff',fm:'view',easy:true,ykm:(()=>{try{return localStorage.getItem('c172-ykm')==='ret'?'ret':'keep'}catch(e){return 'keep'}})(),i:0,play:false,spd:4,raf:0,tm:0,cur:null,ctl:null,el:0,off:0,last:0,rate:1,mid:false};
 const T={act:false,done:false,bp:0,bpitch:0,held:0,last:0,raf:0,zones:{},ref:null,c0:null};
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const UP='#4aa3ff',DN='#ff8a4c',WH='#f4f5f7',LN='#2a2d31';
@@ -1128,23 +1220,41 @@ const RG={pin:[-1,1],rin:[-1,1],rud:[-1,1],thr:[0,1],mix:[0,1],flaps:[0,30],trim
 const trk=(p,l,r,kc)=>`<svg id="w-${p}" viewBox="0 0 160 56" aria-hidden="true"><rect id="${p}-z" x="16" y="16" width="0" height="20" rx="4" fill="#ffd166" fill-opacity=".5"/><rect x="16" y="21" width="128" height="10" rx="5" fill="#3a3f46"/><rect id="${p}-f" x="16" y="21" width="0" height="10" rx="5" fill="#62b4ff" fill-opacity=".7"/><circle id="${p}-k" cx="16" cy="26" r="11" fill="${kc}" stroke="#9aa3ad" stroke-width="3"/><text x="16" y="52" font-size="11" fill="#adb7c1">${l}</text><text x="144" y="52" font-size="11" fill="#adb7c1" text-anchor="end">${r}</text></svg>`;
 const rng=(k,l,st)=>`<label for="r-${k}">${l}</label><input type="range" id="r-${k}" data-k="${k}" min="${RG[k][0]}" max="${RG[k][1]}" step="${st}">`;
 $('ctls').innerHTML=`
-<div class="cw yk"><b>操縦輪</b><svg id="w-yoke" viewBox="0 0 200 124" aria-hidden="true"><rect x="40" y="14" width="120" height="96" rx="10" fill="#24282d" stroke="#4d5258"/><rect id="yk-zp" x="40" y="14" width="120" height="0" fill="#ffd166" fill-opacity=".35"/><rect id="yk-zr" x="40" y="14" width="0" height="96" fill="#ffd166" fill-opacity=".35"/><line x1="100" y1="14" x2="100" y2="110" stroke="#4d5258"/><line x1="40" y1="62" x2="160" y2="62" stroke="#4d5258"/><text x="100" y="10" font-size="11" fill="#adb7c1" text-anchor="middle">押す（機首下げ）</text><text x="100" y="122" font-size="11" fill="#adb7c1" text-anchor="middle">引く（機首上げ）</text><text x="20" y="66" font-size="11" fill="#adb7c1" text-anchor="middle">左</text><text x="180" y="66" font-size="11" fill="#adb7c1" text-anchor="middle">右</text><g id="yk-k"><path d="M-22,-6 V6 H22 V-6" fill="none" stroke="#e9edf1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle r="6" fill="#e9edf1"/></g></svg>
-${rng('pin','前後（左＝押す・右＝引く）',.01)}${rng('rin','左右に回す',.01)}<span class="v" id="v-yoke"></span></div>
-<div class="cw"><b>ラダーペダル</b><svg id="w-rud" viewBox="0 0 160 72" aria-hidden="true"><rect id="rd-l" x="30" y="6" width="34" height="34" rx="6" fill="#3a3f46"/><rect id="rd-r" x="96" y="6" width="34" height="34" rx="6" fill="#3a3f46"/><text x="47" y="28" font-size="12" fill="#e9edf1" text-anchor="middle">左</text><text x="113" y="28" font-size="12" fill="#e9edf1" text-anchor="middle">右</text><rect id="rd-z" x="16" y="50" width="0" height="16" rx="4" fill="#ffd166" fill-opacity=".5"/><rect x="16" y="55" width="128" height="6" rx="3" fill="#3a3f46"/><circle id="rd-k" cx="80" cy="58" r="8" fill="#e9edf1" stroke="#111" stroke-width="2"/></svg>${rng('rud','左右のペダル',.01)}<span class="v" id="v-rud"></span></div>
-<div class="cw"><b>スロットル</b>${trk('thr','アイドル','全開','#111')}${rng('thr','開き',.01)}<span class="v" id="v-thr"></span></div>
-<div class="cw"><b>ミクスチャー</b>${trk('mix','薄い（停止）','濃い RICH','#c8102e')}${rng('mix','燃料の濃さ',.01)}<span class="v" id="v-mix"></span></div>
-<div class="cw"><b>フラップ</b>${trk('flaps','0°','30°','#e9edf1')}${rng('flaps','角度（10°ごと）',10)}<span class="v" id="v-flaps"></span></div>
-<div class="cw"><b>トリム</b>${trk('trim','機首下げ','機首上げ','#6b4a2b')}${rng('trim','トリム',.01)}<span class="v" id="v-trim"></span></div>
-<div class="cw"><b>ブレーキ</b><button type="button" class="bk" id="b-brake" aria-pressed="false">ブレーキを踏む</button><span class="v" id="v-brake"></span></div>`;
+<div class="cw yk"><div class="ykp"><div class="ykh"><b>操縦輪</b><span class="v" id="v-yoke"></span></div>
+<svg id="w-yoke" viewBox="0 0 220 220" aria-hidden="true"><rect x="20" y="20" width="180" height="180" rx="14" fill="#1f2327" stroke="#5a6068" stroke-width="1.5"/>
+<rect id="yk-zp" x="20" y="20" width="180" height="0" fill="#ffd166" fill-opacity=".22"/><rect id="yk-zr" x="20" y="20" width="0" height="180" fill="#ffd166" fill-opacity=".22"/><rect id="yk-zx" x="20" y="20" width="0" height="0" rx="3" fill="#ffd166" fill-opacity=".55"/>
+<g stroke="#3d4349" stroke-dasharray="3 5"><line x1="62.5" y1="20" x2="62.5" y2="200"/><line x1="157.5" y1="20" x2="157.5" y2="200"/><line x1="20" y1="62.5" x2="200" y2="62.5"/><line x1="20" y1="157.5" x2="200" y2="157.5"/></g>
+<line x1="110" y1="20" x2="110" y2="200" stroke="#5a6068"/><line x1="20" y1="110" x2="200" y2="110" stroke="#5a6068"/>
+<g id="yk-tr" style="display:none"><line x1="24" y1="0" x2="196" y2="0" stroke="#8cc8ff" stroke-width="2" stroke-dasharray="6 4"/><text x="196" y="-4" font-size="10" fill="#8cc8ff" text-anchor="end">トリムの位置</text></g>
+<text x="110" y="13" font-size="11" fill="#adb7c1" text-anchor="middle">押す（機首下げ）</text><text x="110" y="215" font-size="11" fill="#adb7c1" text-anchor="middle">引く（機首上げ）</text>
+<text x="10" y="114" font-size="11" fill="#adb7c1" text-anchor="middle">左</text><text x="210" y="114" font-size="11" fill="#adb7c1" text-anchor="middle">右</text>
+<g id="yk-k"><circle r="18" fill="#e9edf1" stroke="#111" stroke-width="2"/><g id="yk-g"><path d="M-10,-3 V3 H10 V-3" fill="none" stroke="#2a2d31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle r="2.6" fill="#2a2d31"/></g></g></svg></div>
+<div class="yks"><p class="ykl">手を離したとき</p><div class="ykm" role="group" aria-label="手を離したとき"><button type="button" data-ym="keep" aria-pressed="true">そのまま残る</button><button type="button" data-ym="ret" aria-pressed="false">戻る（実機に近い）</button></div>
+<button type="button" class="tb ykc" id="yk-c">中立に戻す</button>
+<details class="ykd"><summary>実機では？</summary><p>飛んでいるとき、操縦輪には空気の力でいつも押し返す力がかかっていて、手を離すとトリムを合わせた位置へひとりでに戻る。トリムが正しく合っていれば、手を離しても姿勢が保てる。だからパイロットは、操縦輪を「動かす」より「力を加える」と考えるよう教わる。「戻る」にすると、前後はトリムの位置（青い点線）へ、左右は真ん中へ戻る。キーボードで動かしたときは、どちらでも位置がそのまま残る。</p></details>
+<div class="vh">${rng('pin','操縦輪の前後（小さい値＝押す・大きい値＝引く）',.01)}${rng('rin','操縦輪を左右に回す',.01)}</div></div></div>
+<div class="cw cw-rud"><b>ラダーペダル</b><svg id="w-rud" viewBox="0 0 160 72" aria-hidden="true"><rect id="rd-l" x="30" y="6" width="34" height="34" rx="6" fill="#3a3f46"/><rect id="rd-r" x="96" y="6" width="34" height="34" rx="6" fill="#3a3f46"/><text x="47" y="28" font-size="12" fill="#e9edf1" text-anchor="middle">左</text><text x="113" y="28" font-size="12" fill="#e9edf1" text-anchor="middle">右</text><rect id="rd-z" x="16" y="50" width="0" height="16" rx="4" fill="#ffd166" fill-opacity=".5"/><rect x="16" y="55" width="128" height="6" rx="3" fill="#3a3f46"/><circle id="rd-k" cx="80" cy="58" r="8" fill="#e9edf1" stroke="#111" stroke-width="2"/></svg>${rng('rud','左右のペダル',.01)}<span class="v" id="v-rud"></span></div>
+<div class="cw cw-thr"><b>スロットル</b>${trk('thr','アイドル','全開','#111')}${rng('thr','開き',.01)}<span class="v" id="v-thr"></span></div>
+<div class="cw cw-mix"><b>ミクスチャー</b>${trk('mix','薄い（停止）','濃い RICH','#c8102e')}${rng('mix','燃料の濃さ',.01)}<span class="v" id="v-mix"></span></div>
+<div class="cw cw-flp"><b>フラップ</b>${trk('flaps','0°','30°','#e9edf1')}${rng('flaps','角度（10°ごと）',10)}<span class="v" id="v-flaps"></span></div>
+<div class="cw cw-trm"><b>トリム</b>${trk('trim','機首下げ','機首上げ','#6b4a2b')}${rng('trim','トリム',.01)}<span class="v" id="v-trim"></span></div>
+<div class="cw cw-brk"><b>ブレーキ</b><button type="button" class="bk" id="b-brake" aria-pressed="false">ブレーキを踏む</button><span class="v" id="v-brake"></span></div>`;
 const zbg=(k,z)=>{const[a,b]=RG[k],p=v=>fx(cl((v-a)/(b-a),0,1)*100)+'%';return `linear-gradient(to right,#3a3f46 ${p(z[0])},#ffd166 ${p(z[0])},#ffd166 ${p(z[1])},#3a3f46 ${p(z[1])})`};
-let rDrag=null;
+let rDrag=null,ykA=0;
+/* 手を離したときの操縦輪：トリムを合わせた位置（前後）と真ん中（左右） */
+const ykRest=c=>({pin:cl((c.trim-.1)*.35,-1,1),rin:0});
+function ykMode(m){F.ykm=m==='ret'?'ret':'keep';try{localStorage.setItem('c172-ykm',F.ykm)}catch(e){}document.querySelectorAll('.ykm [data-ym]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ym===F.ykm));if(F.ctl)wUpdate(F.ctl)}
+function ykReturn(){if(F.ykm!=='ret'||!T.act)return;cancelAnimationFrame(ykA);const tg=ykRest(F.ctl),t0=performance.now(),p0=F.ctl.pin,r0=F.ctl.rin;
+const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-(1-k)**3;setC('pin',p0+(tg.pin-p0)*e);setC('rin',r0*(1-e));if(k<1&&T.act)ykA=requestAnimationFrame(st)};ykA=requestAnimationFrame(st)}
 function wUpdate(c){const Z=F.fm==='try'?T.zones:{};
 for(const k in RG){const el=$('r-'+k);if(rDrag!==el)el.value=c[k];el.style.setProperty('--trk',Z[k]?zbg(k,Z[k]):'#3a3f46')}
 for(const k of ['thr','mix','flaps','trim']){const[a,b]=RG[k],f=v=>(cl(v,a,b)-a)/(b-a);$(k+'-k').setAttribute('cx',fx(16+f(c[k])*128));$(k+'-f').setAttribute('width',k==='thr'||k==='mix'?fx(f(c[k])*128):0);
 const z=Z[k],zr=$(k+'-z');if(z){zr.setAttribute('x',fx(16+f(z[0])*128));zr.setAttribute('width',fx(Math.max(4,(f(z[1])-f(z[0]))*128)))}else zr.setAttribute('width',0)}
-$('yk-k').setAttribute('transform',`translate(${fx(100+c.rin*55)} ${fx(62+c.pin*44)}) rotate(${fx(c.rin*30)})`);
-const zp=Z.pin,zr=Z.rin;if(zp){$('yk-zp').setAttribute('y',fx(62+cl(zp[0],-1,1)*44));$('yk-zp').setAttribute('height',fx(Math.max(3,(cl(zp[1],-1,1)-cl(zp[0],-1,1))*44)))}else $('yk-zp').setAttribute('height',0);
-if(zr){$('yk-zr').setAttribute('x',fx(100+cl(zr[0],-1,1)*55));$('yk-zr').setAttribute('width',fx(Math.max(3,(cl(zr[1],-1,1)-cl(zr[0],-1,1))*55)))}else $('yk-zr').setAttribute('width',0);
+$('yk-k').setAttribute('transform',`translate(${fx(110+c.rin*85)} ${fx(110+c.pin*85)})`);$('yk-g').setAttribute('transform',`rotate(${fx(c.rin*40)})`);
+const rp=ykRest(c).pin;$('yk-tr').style.display=F.ykm==='ret'?'':'none';$('yk-tr').setAttribute('transform',`translate(0 ${fx(110+cl(rp,-1,1)*85)})`);
+const zp=Z.pin,zr=Z.rin,Y0=v=>110+cl(v,-1,1)*85;if(zp){$('yk-zp').setAttribute('y',fx(Y0(zp[0])));$('yk-zp').setAttribute('height',fx(Math.max(3,Y0(zp[1])-Y0(zp[0]))))}else $('yk-zp').setAttribute('height',0);
+if(zr){$('yk-zr').setAttribute('x',fx(Y0(zr[0])));$('yk-zr').setAttribute('width',fx(Math.max(3,Y0(zr[1])-Y0(zr[0]))))}else $('yk-zr').setAttribute('width',0);
+const zx=$('yk-zx'),pa=zp||[-1,1],ra=zr||[-1,1];if(zp||zr){zx.setAttribute('x',fx(Y0(ra[0])));zx.setAttribute('width',fx(Math.max(3,Y0(ra[1])-Y0(ra[0]))));zx.setAttribute('y',fx(Y0(pa[0])));zx.setAttribute('height',fx(Math.max(3,Y0(pa[1])-Y0(pa[0]))))}else zx.setAttribute('width',0);
 $('rd-k').setAttribute('cx',fx(80+c.rud*64));$('rd-l').setAttribute('y',fx(6+Math.max(0,-c.rud)*12));$('rd-r').setAttribute('y',fx(6+Math.max(0,c.rud)*12));
 $('rd-l').setAttribute('fill',c.rud<-.04?DN:'#3a3f46');$('rd-r').setAttribute('fill',c.rud>.04?DN:'#3a3f46');
 const zd=Z.rud;if(zd){$('rd-z').setAttribute('x',fx(80+cl(zd[0],-1,1)*64));$('rd-z').setAttribute('width',fx(Math.max(4,(cl(zd[1],-1,1)-cl(zd[0],-1,1))*64)))}else $('rd-z').setAttribute('width',0);
@@ -1162,10 +1272,13 @@ addEventListener('pointercancel',()=>{rDrag=null});
 $('ctls').addEventListener('input',e=>{const k=e.target.dataset.k;if(k)setC(k,+e.target.value)});
 $('b-brake').onclick=()=>setC('brake',F.ctl.brake>.5?0:1);
 const svgPt=(el,e)=>{const r=el.getBoundingClientRect(),vb=el.viewBox.baseVal;return[(e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height]};
-function dragW(id,fn){const el=$(id);el.addEventListener('pointerdown',e=>{if(!T.act)return;e.preventDefault();el.setPointerCapture(e.pointerId);fn(svgPt(el,e));
-const mv=ev=>fn(svgPt(el,ev)),up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};
+function dragW(id,fn,onDn,onUp){const el=$(id);el.addEventListener('pointerdown',e=>{if(!T.act)return;e.preventDefault();el.setPointerCapture(e.pointerId);if(onDn)onDn();fn(svgPt(el,e));
+const mv=ev=>fn(svgPt(el,ev)),up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);if(onUp)onUp()};
 el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
-dragW('w-yoke',([x,y])=>{setC('rin',(x-100)/55);setC('pin',(y-62)/44)});
+dragW('w-yoke',([x,y])=>{setC('rin',(x-110)/85);setC('pin',(y-110)/85)},()=>cancelAnimationFrame(ykA),ykReturn);
+document.querySelectorAll('.ykm [data-ym]').forEach(b=>b.onclick=()=>ykMode(b.dataset.ym));
+$('yk-c').onclick=()=>{cancelAnimationFrame(ykA);setC('pin',0);setC('rin',0)};
+ykMode(F.ykm);
 dragW('w-rud',([x])=>setC('rud',(x-80)/64));
 for(const k of ['thr','mix','flaps','trim'])dragW('w-'+k,([x])=>{const[a,b]=RG[k];setC(k,a+(x-16)/128*(b-a))});
 addEventListener('keydown',e=>{const isR=e.target.type==='range';if(mode!=='fly'||F.fm!=='try'||!T.act||(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!isR))return;
@@ -1570,7 +1683,7 @@ const gKeep=()=>{if(!gPop)return;if(!gPop.isConnected){gClose();return}const r=g
 addEventListener('scroll',gKeep,{passive:true});addEventListener('resize',gKeep);
 /* 用語集タブの表示 */
 let gl=false;
-function tabsSel(){$('t-learn').setAttribute('aria-selected',!gl&&mode==='learn');$('t-fly').setAttribute('aria-selected',!gl&&mode==='fly');$('t-gloss').setAttribute('aria-selected',gl==='gloss');$('t-basic').setAttribute('aria-selected',gl==='basic')}
+function tabsSel(){$('t-learn').setAttribute('aria-selected',!gl&&mode==='learn');$('t-fly').setAttribute('aria-selected',!gl&&mode==='fly');$('t-gloss').setAttribute('aria-selected',gl==='gloss');$('t-basic').setAttribute('aria-selected',gl==='basic');ckSync()}
 function setPage(p){p=p||false;if(p===gl)return;gl=p;document.body.toggleAttribute('data-gl',!!p);$('gloss').hidden=p!=='gloss';$('basic').hidden=p!=='basic';gClose();
 if(p){fPause();tStop();try{history.replaceState(null,'','#'+(p==='basic'?'basic-'+B.ch:'gloss'))}catch(e){}}tabsSel()}
 const setGloss=on=>setPage(on?'gloss':false);
@@ -1807,6 +1920,36 @@ fForces();fAoa();fAxes();fTurn();fAtm();fMetar(0);fWind();fCloud();
 $('t-basic').onclick=()=>setPage('basic');
 
 
+
+/* ===== 操縦席型の表示（飛行の場面） ===== */
+const CKQ=matchMedia('(min-width:700px) and (min-height:560px)');
+function ckSync(){const on=mode==='fly'&&!gl;document.body.classList.toggle('ck',on);if(!on)ckMenu(false);requestAnimationFrame(ckFit)}
+function ckFit(){const pc=document.querySelector('.pcol'),pn=$('panel'),dg=document.querySelector('.dgrid');if(!pc||!pn)return;
+if(!document.body.classList.contains('ck')||!CKQ.matches){pn.style.width='';dg.style.gridTemplateColumns='';return}
+const land=!matchMedia('(max-aspect-ratio:1/1)').matches;
+if(land){pn.style.width='600px';const ratio=pn.offsetHeight/600,H=pc.getBoundingClientRect().height,W=dg.clientWidth-28;
+const pw=Math.floor(Math.max(300,Math.min(H/ratio,W*.64,W-330)))+'px minmax(0,1fr)';if(dg.style.gridTemplateColumns!==pw)dg.style.gridTemplateColumns=pw}else dg.style.gridTemplateColumns='';
+const r=pc.getBoundingClientRect();if(r.width<50||r.height<50)return;let w=r.width;for(let i=0;i<4;i++){pn.style.width=w+'px';const h=pn.offsetHeight;if(h<=r.height+.5)break;w=Math.max(120,w*Math.min(.995,r.height/h))}pn.style.width=Math.floor(w)+'px'}
+if(window.ResizeObserver)new ResizeObserver(()=>ckFit()).observe(document.querySelector('.pcol'));
+addEventListener('resize',()=>requestAnimationFrame(ckFit));
+function ckMenu(o){$('ckm').hidden=!o;$('ckmb').setAttribute('aria-expanded',!!o)}
+$('ckmb').onclick=e=>{e.stopPropagation();ckMenu($('ckm').hidden)};
+$('ckm').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;ckMenu(false);
+if(g==='basic'||g==='gloss'){setPage(g);return}
+setMode('learn');if(g==='learn')return;
+requestAnimationFrame(()=>{if(g==='#top')scrollTo(0,0);else{const el=document.querySelector(g);if(el)el.scrollIntoView({block:'start'})}})});
+document.addEventListener('click',e=>{if(!$('ckm').hidden&&!e.target.closest('#ckm,#ckmb'))ckMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ckm').hidden){ckMenu(false);$('ckmb').focus()}});
+/* 全画面 */
+const fsE=document.documentElement,fsOK=!!(fsE.requestFullscreen||fsE.webkitRequestFullscreen)&&document.fullscreenEnabled!==false&&document.webkitFullscreenEnabled!==false;
+const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$('ckfs').hidden=!fsOK;
+$('ckfs').onclick=()=>{try{if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(fsE.requestFullscreen||fsE.webkitRequestFullscreen).call(fsE);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
+const fsLab=()=>{$('ckfs').textContent=fsOn()?'全画面をやめる':'全画面'};
+document.addEventListener('fullscreenchange',fsLab);document.addEventListener('webkitfullscreenchange',fsLab);
+/* 指示欄のタブ */
+function ftab(t){document.querySelectorAll('.ftabs [data-ft]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ft===t));document.querySelectorAll('.ftp').forEach(p=>p.hidden=p.id!=='ft-'+t)}
+document.querySelector('.ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(b)ftab(b.dataset.ft)});
 /* 起動 */
 document.body.dataset.mode='learn';
 ORDER.forEach(id=>{pv(id).innerHTML=INS[id].d(S)});
