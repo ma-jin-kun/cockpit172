@@ -49,7 +49,7 @@ button{font:inherit;cursor:pointer}
 <div class="in">
 <h1>セスナ172 コックピット教室</h1>
 <p>操縦席のアナログ計器を、針を動かしながら読み解こう。計器をタップすると、読み方・しくみ・注意点が出てくる。目盛りの数値はセスナ172S（アナログ計器版）の公開資料にもとづいている。</p>
-<nav class="links scroll" aria-label="ページ内リンク"><a href="#panel-area">計器パネル</a><a href="#fly-takeoff">飛行の場面</a><a href="#gloss">用語集</a><a href="#vspeed">172Sの速度</a><a href="#links-sys">計器のつながり</a><a href="#scan-sec">計器の見回し方</a><a href="#next-up">これから追加</a></nav>
+<nav class="links scroll" aria-label="ページ内リンク"><a href="#panel-area">計器パネル</a><a href="#fly-takeoff">飛行の場面</a><a href="#basic-1">基礎知識</a><a href="#gloss">用語集</a><a href="#vspeed">172Sの速度</a><a href="#links-sys">計器のつながり</a><a href="#scan-sec">計器の見回し方</a><a href="#next-up">これから追加</a></nav>
 </div>
 </header>
 
@@ -193,6 +193,41 @@ fieldset.ctls{border:0;padding:0;margin:0;min-width:0;grid-template-columns:repe
 .keys{font-size:13px;color:var(--dmute);margin:8px 0 0}
 [data-fm=view] .keys{display:none}
 @media(max-width:600px){.keys{display:none}}
+/* 基礎知識 */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.basic h2{font-size:clamp(24px,3vw,32px);margin:4px 0 0;color:#fff}
+.btoc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.btoc button{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid #4d5258;background:#30343a;color:var(--dink);font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.btoc button[aria-selected=true]{background:#ffd166;color:#111;border-color:transparent}
+.btoc button:disabled{opacity:.5;font-weight:400;cursor:default}.btoc small{font-size:11px;font-weight:400}
+.bintro{color:#dfe4e9;max-width:48em;margin:12px 0 6px;line-height:1.7}
+.bjump{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-bottom:6px}.bjump a{color:#8cc8ff}
+.bsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px 28px;padding:24px 0;border-top:1px solid #3a3f46;scroll-margin-top:10px}
+@media(max-width:900px){.bsec{grid-template-columns:minmax(0,1fr)}}
+.btxt h3{font-size:21px;margin:0 0 10px;color:#fff}
+.btxt p,.btxt li{color:#dfe4e9;line-height:1.75;margin:0 0 10px}.btxt ul{padding-left:1.2em;margin:0 0 10px}.btxt strong{color:#fff}
+.btxt .bsmall{font-size:14px;color:var(--dmute)}
+.bfaa{border-left:3px solid #8cc8ff;padding:6px 12px;background:#2b3035;border-radius:0 8px 8px 0;font-size:14px}.bfaa b{display:block;color:#8cc8ff;font-size:13px}
+.bfig{margin:0;background:#2d3136;border-radius:12px;padding:12px;align-self:start;min-width:0}
+.bfig svg{width:100%;height:auto;display:block;border-radius:10px}
+.bfig figcaption{font-size:13px;color:var(--dmute);margin-top:8px;line-height:1.6}
+.bseg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.bseg button{min-height:40px;padding:4px 14px;border-radius:8px;border:1px solid #4d5258;background:#30343a;color:var(--dink);font-size:14px;cursor:pointer}.bseg button[aria-pressed=true]{background:#ffd166;color:#111;font-weight:700;border-color:transparent}
+.bsl{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#dfe4e9;margin-top:10px}.bsl output{font-family:B612,Arial,sans-serif;font-weight:700;color:#fff;text-align:right}
+.bfig input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0;cursor:pointer}
+.bfig input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#4d5258}
+.bfig input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#4d5258}
+.bfig input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#ffd166;margin-top:-9px;border:2px solid #111}
+.bfig input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ffd166;border:2px solid #111}
+.bfig input[type=range]:focus-visible{outline:2px solid #ffd166;outline-offset:2px}
+.brd{display:grid;gap:0;margin:10px 0 0}.brd div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #3a3f46;padding:6px 0;font-size:14px}.brd dt{color:var(--dmute)}.brd dd{margin:0;font-weight:700;color:#fff;text-align:right}
+.bout{margin:10px 0 0;color:#ffd166;font-size:14px;min-height:1.5em;line-height:1.6}
+.mraw{font-family:B612,monospace;line-height:2.3;margin:4px 0 10px;word-break:break-word}
+.mtk{font:inherit;font-size:14px;color:#fff;background:#3a3f46;border:1px solid #545a61;border-radius:6px;padding:2px 7px;cursor:pointer;min-height:34px}
+.mtk.on{background:#ffd166;color:#111}
+.mtab{width:100%;border-collapse:collapse;font-size:14px}.mtab th,.mtab td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid #3a3f46;vertical-align:top;color:#dfe4e9}.mtab thead th{color:var(--dmute);font-weight:400}
+.mtab tbody th{font-family:B612,monospace;color:#fff;white-space:nowrap;font-weight:700}.mtab tr.on td,.mtab tr.on th{background:rgba(255,209,102,.15)}
+.mono{font-family:B612,monospace}
+.bmeta{margin-top:6px}.bmeta .gl{line-height:1.9}
 /* 用語集 */
 body[data-gl] .pcol,body[data-gl] #info,body[data-gl] #fly{display:none!important}
 body[data-gl] .dgrid{display:block}
@@ -233,6 +268,7 @@ button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 <div class="modes" role="tablist" aria-label="モード">
 <button role="tab" id="t-learn" aria-selected="true">計器を1つずつ学ぶ</button>
 <button role="tab" id="t-fly" aria-selected="false">飛行の場面</button>
+<button role="tab" id="t-basic" aria-selected="false">基礎知識</button>
 <button role="tab" id="t-gloss" aria-selected="false">用語集</button>
 </div>
 <div class="dgrid">
@@ -328,6 +364,194 @@ button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 <div id="glist"></div>
 <p class="gfoot">説明はこのアプリのために書いたもの。「原典を見る」は、FAA（アメリカ連邦航空局）が無料で公開している英語のハンドブック（PDF）を開く。iPadなどでは指定のページが開かないことがあるので、そのときは案内のページ番号を目安にしよう。</p>
 </section>
+<section class="basic" id="basic" hidden aria-labelledby="btitle">
+<h2 id="btitle">航空の基礎知識</h2>
+<p class="glead">飛行機が飛ぶしくみと、空のようす。図を動かしながら確かめよう。点線の付いた言葉はタップすると説明が出る。</p>
+<div class="btoc" id="btoc" role="tablist" aria-label="章">
+<button role="tab" data-ch="1" aria-selected="true" aria-controls="bch1">1 飛ぶしくみ</button>
+<button role="tab" data-ch="2" aria-selected="false" aria-controls="bch2">2 大気と気象</button>
+<button role="tab" data-ch="3" aria-selected="false" disabled>3 空のルール<small>準備中</small></button>
+<button role="tab" data-ch="4" aria-selected="false" disabled>4 空港と場周経路<small>準備中</small></button>
+</div>
+
+<div class="bchap" id="bch1" data-ch="1" role="tabpanel" aria-label="第1章 飛ぶしくみ">
+<p class="bintro">飛行機は、翼で空気を下へ押し曲げて浮かび、プロペラで前へ進み、舵で向きを変える。そのしくみを4つの図で確かめよう。</p>
+<nav class="bjump" aria-label="第1章の目次"><a href="#b-forces">1-1 4つの力</a><a href="#b-aoa">1-2 迎え角と失速</a><a href="#b-axes">1-3 3つの軸と舵</a><a href="#b-turn">1-4 旋回と荷重</a></nav>
+
+<section class="bsec" id="b-forces" aria-labelledby="bh-forces">
+<div class="btxt">
+<h3 id="bh-forces">1-1 飛行機にはたらく4つの力</h3>
+<p>飛んでいる飛行機には、いつも4つの力がはたらいている。翼が生む上向きの<strong>揚力</strong>、地球が引っぱる<strong>重力</strong>（重さ）、プロペラが生む前向きの<strong>推力</strong>、空気が進むのをじゃまする<strong>抗力</strong>だ。</p>
+<p>まっすぐ一定の速さで水平に飛んでいるときは、揚力と重さ、推力と抗力が、それぞれつり合っている。</p>
+<p>一定の速さで上昇しているときも、力はつり合っている。ただし進む向きが上を向くので、重さの一部が後ろ向きにはたらき、その分だけ推力を多くしなければならない。降下ではその逆で、重さの一部が前向きにはたらくので、推力を減らしても速さを保てる。</p>
+<p class="bsmall">細かく見ると、上昇中の揚力は重さより少しだけ小さい。重さの残りの分は推力が支えている。</p>
+<div class="bmeta" data-sec="forces"></div>
+</div>
+<figure class="bfig">
+<div class="bseg" role="group" aria-label="飛び方"><button type="button" data-fm="climb" aria-pressed="false">上昇</button><button type="button" data-fm="level" aria-pressed="true">水平飛行</button><button type="button" data-fm="desc" aria-pressed="false">降下</button></div>
+<svg id="fg-forces" viewBox="0 0 400 270" role="img" aria-label="4つの力の矢印"></svg>
+<p class="bout" id="fo-forces" aria-live="polite"></p>
+<figcaption>矢印の長さは、重さを100としたときの目安（学習用の値）。推力と抗力は見やすいよう、揚力と重さの2倍の縮尺で描いている。</figcaption>
+</figure>
+</section>
+
+<section class="bsec" id="b-aoa" aria-labelledby="bh-aoa">
+<div class="btxt">
+<h3 id="bh-aoa">1-2 迎え角と揚力・失速</h3>
+<p>翼を横から切った形（<strong>翼型</strong>）は、前が丸く、後ろがとがっている。前の端と後ろの端を結んだ線が<strong>翼弦線</strong>。飛行機が進むと翼には前から空気が当たり、この空気の流れを<strong>相対風</strong>という。</p>
+<p>翼弦線と相対風の間の角度が<strong>迎え角</strong>。迎え角を大きくすると、翼は空気をより強く下へ曲げ、その反動で揚力が大きくなる。</p>
+<p>揚力は速さの2乗に比例する。速さが半分になると、同じ迎え角での揚力は4分の1。だから遅く飛ぶほど、重さを支えるのに大きな迎え角が必要になる。</p>
+<p>ところが迎え角には限界がある。ある角度（<strong>臨界迎え角</strong>。多くの小型機で16〜20°くらい）を超えると、翼の上面から空気の流れがはがれて渦になり、揚力が急に減る。これが<strong>失速</strong>だ。</p>
+<p>失速は「遅すぎる」からではなく「迎え角が大きすぎる」から起きる。だから、どんな速さや姿勢でも起こりうる。172Sの速度計の緑帯の下端48kt（Vs1）は、フラップを上げて水平に飛ぶときに失速する速さの目安だ。</p>
+<div class="bmeta" data-sec="aoa"></div>
+</div>
+<figure class="bfig">
+<svg id="fg-aoa" viewBox="0 0 400 250" role="img" aria-label="翼の迎え角と揚力"></svg>
+<label class="bsl" for="r-aoa"><span>迎え角</span><output id="o-aoa"></output></label>
+<input type="range" id="r-aoa" min="-2" max="22" step="1" value="2">
+<label class="bsl" for="r-spd"><span>速さ（対気速度）</span><output id="o-spd"></output></label>
+<input type="range" id="r-spd" min="40" max="130" step="1" value="100">
+<dl class="brd" id="rd-aoa"></dl>
+<p class="bout" id="fo-aoa" aria-live="polite"></p>
+<figcaption>この図では16°で失速する（学習用の値）。揚力は、重さと同じ大きさを100%として表す。</figcaption>
+</figure>
+</section>
+
+<section class="bsec" id="b-axes" aria-labelledby="bh-axes">
+<div class="btxt">
+<h3 id="bh-axes">1-3 3つの軸と舵</h3>
+<p>飛行機は、重心を通る3本の軸のまわりに回る。どの軸のまわりに回すかで、使う舵が決まっている。</p>
+<ul>
+<li><strong>縦軸</strong>（機首から尾まで）のまわりの回転が<strong>ロール</strong>。操縦輪を左右に回すと補助翼が動き、機体が傾く。</li>
+<li><strong>横軸</strong>（左の翼端から右の翼端まで）のまわりの回転が<strong>ピッチ</strong>。操縦輪を引く・押すと昇降舵が動き、機首が上下する。</li>
+<li><strong>垂直軸</strong>（機体を上下に貫く）のまわりの回転が<strong>ヨー</strong>。ラダーペダルを踏むと方向舵が動き、機首が左右に向く。</li>
+</ul>
+<p>補助翼で機体を傾けると、上がっていく側の翼（補助翼が下がった翼）の抗力が増えて、機首が傾けたのと反対へ向こうとする。これを<strong>逆偏揺れ</strong>といい、ラダーを同じ向きに合わせて踏んで打ち消す。</p>
+<div class="bmeta" data-sec="axes"></div>
+</div>
+<figure class="bfig">
+<svg id="fg-axes" viewBox="0 0 600 230" role="img" aria-label="横から・後ろから・上から見た機体と舵"></svg>
+<label class="bsl" for="r-ap"><span>操縦輪 前後（左＝押す・右＝引く）</span><output id="o-ap"></output></label>
+<input type="range" id="r-ap" min="-1" max="1" step=".05" value="0">
+<label class="bsl" for="r-ar"><span>操縦輪 左右</span><output id="o-ar"></output></label>
+<input type="range" id="r-ar" min="-1" max="1" step=".05" value="0">
+<label class="bsl" for="r-ay"><span>ラダーペダル 左右</span><output id="o-ay"></output></label>
+<input type="range" id="r-ay" min="-1" max="1" step=".05" value="0">
+<p class="bout" id="fo-axes" aria-live="polite"></p>
+<p><button type="button" class="tb" id="ax-reset">舵を中立に戻す</button></p>
+<figcaption>オレンジは下がった舵、青は上がった舵（または右へ動いた方向舵）。図は向きの関係だけを示していて、実際の機体は舵を戻すまで回り続ける。</figcaption>
+</figure>
+</section>
+
+<section class="bsec" id="b-turn" aria-labelledby="bh-turn">
+<div class="btxt">
+<h3 id="bh-turn">1-4 旋回と荷重</h3>
+<p>飛行機は、翼を傾けて揚力を斜めに向け、その横向きの分を使って曲がる。</p>
+<p>傾けると、重さを支える上向きの分が減る。高度を保つには、操縦輪を引いて迎え角を増やし、揚力全体を大きくする。このとき機体と乗っている人にかかる力が重さの何倍になるかを表すのが<strong>荷重倍数</strong>（単位はG）。傾き30°で約1.15G、45°で約1.41G、60°で2Gになる。</p>
+<p>荷重倍数が大きくなると、失速する速さも上がる（荷重倍数の平方根に比例）。60°傾けると失速速度は約1.4倍で、172Sのフラップ上げなら48ktが約68ktになる。</p>
+<p>172Sの制限荷重倍数は、ノーマル区分・フラップ上げで+3.8G。このアプリの旋回の場面（標準率旋回、傾き約16°）なら、荷重倍数は約1.04Gだ。</p>
+<div class="bmeta" data-sec="turn"></div>
+</div>
+<figure class="bfig">
+<div class="bseg" role="group" aria-label="傾きの例"><button type="button" data-bk="16">16°</button><button type="button" data-bk="30">30°</button><button type="button" data-bk="45">45°</button><button type="button" data-bk="60">60°</button></div>
+<svg id="fg-turn" viewBox="0 0 400 270" role="img" aria-label="旋回中の揚力と重さ"></svg>
+<label class="bsl" for="r-bk"><span>傾き（バンク角）</span><output id="o-bk"></output></label>
+<input type="range" id="r-bk" min="0" max="75" step="1" value="30">
+<dl class="brd" id="rd-turn"></dl>
+<p class="bout" id="fo-turn" aria-live="polite"></p>
+<figcaption>後ろから見た図。点線は、揚力を上向きの分（重さを支える）と横向きの分（曲がる力）に分けたもの。高度を保って旋回しているとして計算している。</figcaption>
+</figure>
+</section>
+</div>
+
+<div class="bchap" id="bch2" data-ch="2" role="tabpanel" aria-label="第2章 大気と気象" hidden>
+<p class="bintro">空気の重さや温度、風、雲や視程は、飛行機の性能と安全に大きく関わる。パイロットは飛ぶ前に、空港の気象通報（METAR）で確かめる。</p>
+<nav class="bjump" aria-label="第2章の目次"><a href="#b-atm">2-1 気圧と気温</a><a href="#b-metar">2-2 METAR</a><a href="#b-wind">2-3 風と滑走路</a><a href="#b-cloud">2-4 雲と視程</a></nav>
+
+<section class="bsec" id="b-atm" aria-labelledby="bh-atm">
+<div class="btxt">
+<h3 id="bh-atm">2-1 高さと気圧・気温</h3>
+<p>空気にも重さがある。上に積み重なった空気の重さで押される力が<strong>気圧</strong>だ。高く上がるほど上にある空気が少なくなり、気圧は下がる。</p>
+<p>世界共通の基準として決められた<strong>標準大気</strong>では、海面の気温は15°C、気圧は1013.25hPa（29.92inHg）。海面近くでは、1,000ft上がるごとに気温は約2°C、気圧は約1inHg（約36hPa）下がる。</p>
+<p>高度計は、この気圧の下がり方を使って高さを表示している。実際の気圧は日や場所で変わるので、その日の気圧（QNH）に合わせて使う。</p>
+<p>気温が高い日や、標高の高い空港では、空気が薄く（密度が小さく）なる。飛行機にとってはもっと高い所にいるのと同じで、この「空気の濃さで見た高さ」を<strong>密度高度</strong>という。密度高度が高いと、エンジンの力も揚力も弱くなり、離陸距離が長くなって上昇率が下がる。</p>
+<div class="bmeta" data-sec="atm"></div>
+</div>
+<figure class="bfig">
+<svg id="fg-atm" viewBox="0 0 400 280" role="img" aria-label="高さと気圧・気温・空気の濃さ"></svg>
+<label class="bsl" for="r-alt2"><span>高度</span><output id="o-alt2"></output></label>
+<input type="range" id="r-alt2" min="0" max="12000" step="500" value="0">
+<label class="bsl" for="r-dt"><span>その日の気温（標準との差）</span><output id="o-dt"></output></label>
+<input type="range" id="r-dt" min="-20" max="20" step="1" value="0">
+<dl class="brd" id="rd-atm"></dl>
+<figcaption>気圧は標準大気で計算している。気温が標準より10°C高いと、密度高度はおよそ1,200ft高くなる（1°Cあたり約120ftが目安）。</figcaption>
+</figure>
+</section>
+
+<section class="bsec bwide" id="b-metar" aria-labelledby="bh-metar">
+<div class="btxt">
+<h3 id="bh-metar">2-2 METAR（空港の気象通報）を読み解く</h3>
+<p><strong>METAR</strong>（定時飛行場実況気象通報）は、空港の天気を決まった順番と略語で伝える通報。羽田では30分ごとに出される。地点、時刻、風、視程、天気、雲、気温と露点、気圧の順に並ぶ。</p>
+<p>時刻は<strong>協定世界時</strong>（UTC）で、最後にZが付く。日本時間は9時間足す。風向は、真北を0°として、風が吹いてくる方角を示す。視程の「9999」は10km以上という意味だ。</p>
+<p>日本のMETARでは、気圧をQ（hPa）で書き、RMK（国内記事）の後ろに、雲のくわしい情報とA（inHg）を付ける。</p>
+<p class="bfaa"><b>FAAとの違い</b>アメリカのMETARは、視程を法定マイル（SM、1SMは約1.6km）で、気圧をA（inHg）で本文に書く。</p>
+<div class="bmeta" data-sec="metar"></div>
+</div>
+<figure class="bfig">
+<div class="bseg" id="mt-ex" role="group" aria-label="例文"></div>
+<p class="mraw" id="mt-raw" lang="en"></p>
+<table class="mtab"><caption class="vh">METARの読み解き</caption><thead><tr><th scope="col">通報</th><th scope="col">意味</th></tr></thead><tbody id="mt-tb"></tbody></table>
+<p><button type="button" class="tb" id="mt-wind">この風を「2-3 風と滑走路」の図で見る</button></p>
+<figcaption>例文はこのアプリのために作ったもので、実際の通報ではない。略語のボタンを押すと、その行に印が付く。</figcaption>
+</figure>
+</section>
+
+<section class="bsec" id="b-wind" aria-labelledby="bh-wind">
+<div class="btxt">
+<h3 id="bh-wind">2-3 風と滑走路の向き</h3>
+<p><strong>風向</strong>は「風が吹いてくる方角」で表す。340°の風は北北西から吹いてくる。</p>
+<p>飛行機は、できるだけ向かい風で離着陸する。向かい風だと対地速度が小さくなり、短い距離で浮き上がり、短い距離で止まれるからだ。</p>
+<p>風は、滑走路にまっすぐな成分（向かい風・<strong>追い風</strong>）と、横からの成分（<strong>横風</strong>）に分けて考える。風と滑走路の角度が30°なら横風は風速の半分、60°なら約0.9倍になる。</p>
+<p>172Sの飛行規程には、最大実証横風速度として15ktが書かれている。これは試験飛行で実際に確かめた値で、制限ではない。練習中のパイロットは、それより弱い値を自分の限界にする。</p>
+<p class="bsmall">滑走路番号と管制塔が伝える風向は磁北が基準、METARの風向は真北が基準なので、東京では数度ずれる。この図は、管制塔が伝える風（磁北が基準）で考える。</p>
+<div class="bmeta" data-sec="wind"></div>
+</div>
+<figure class="bfig">
+<svg id="fg-wind" viewBox="0 0 400 300" role="img" aria-label="滑走路と風の向き"></svg>
+<label class="bsl" for="r-wd"><span>風向</span><output id="o-wd"></output></label>
+<input type="range" id="r-wd" min="0" max="350" step="10" value="340">
+<label class="bsl" for="r-ws"><span>風速</span><output id="o-ws"></output></label>
+<input type="range" id="r-ws" min="0" max="35" step="1" value="12">
+<table class="mtab wtab"><thead><tr><th scope="col">滑走路</th><th scope="col">向かい風・追い風</th><th scope="col">横風</th></tr></thead><tbody id="wd-tb"></tbody></table>
+<p class="bout" id="fo-wind" aria-live="polite"></p>
+<figcaption>羽田のC滑走路（16L／34R、向き157°／337°）。どちらの向きに離着陸するかで、同じ風が向かい風にも追い風にもなる。</figcaption>
+</figure>
+</section>
+
+<section class="bsec" id="b-cloud" aria-labelledby="bh-cloud">
+<div class="btxt">
+<h3 id="bh-cloud">2-4 雲と視程</h3>
+<p>雲は、空気中の水蒸気が冷えて、小さな水や氷の粒になったもの。気温が<strong>露点</strong>（それ以上冷えると水滴ができる温度）に近いほど、雲や霧ができやすい。</p>
+<p>雲は高さと形で分けられる。低い所には層雲・層積雲・積雲、中くらいの高さには高積雲・高層雲、高い所には巻雲などがある。縦に大きく伸びる<strong>積乱雲</strong>の中や近くには、激しい上昇気流や下降気流、雷、ひょうがあり、小型機は近づかない。</p>
+<p>雲の量（<strong>雲量</strong>）は、空を8つに分けて何個分を覆っているか（オクタ）で表す。METARでは1〜2がFEW、3〜4がSCT、5〜7がBKN、8がOVC。BKNかOVCの雲のうち、いちばん低い雲の高さを<strong>シーリング</strong>（雲高）という。</p>
+<p><strong>視程</strong>は、どれだけ遠くまで見えるか。日本の航空気象では、霧やもやで見えにくいとき、視程1,000m未満なら<strong>霧</strong>、1,000m以上5,000m以下なら<strong>もや</strong>として通報する。</p>
+<p>有視界飛行で飛ぶには、決められた視程と雲からの距離が必要だ（第3章で扱う予定）。</p>
+<div class="bmeta" data-sec="cloud"></div>
+</div>
+<figure class="bfig">
+<svg id="fg-cloud" viewBox="0 0 400 250" role="img" aria-label="雲と視程のようす"></svg>
+<label class="bsl" for="r-ok"><span>雲量</span><output id="o-ok"></output></label>
+<input type="range" id="r-ok" min="0" max="8" step="1" value="3">
+<label class="bsl" for="r-cb"><span>雲底の高さ</span><output id="o-cb"></output></label>
+<input type="range" id="r-cb" min="500" max="5000" step="100" value="2500">
+<label class="bsl" for="r-vis"><span>視程</span><output id="o-vis"></output></label>
+<input type="range" id="r-vis" min="200" max="10000" step="100" value="10000">
+<dl class="brd" id="rd-cloud"></dl>
+<figcaption>霧やもやは、湿った空気で見えにくいときの名前。この図では、見えにくい原因を湿った空気として扱っている。</figcaption>
+</figure>
+</section>
+</div>
+</section>
 </div>
 </div>
 </section>
@@ -420,7 +644,8 @@ button.gt:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 <div class="now"><b>飛行の場面（完成）</b><span>離陸・上昇、水平飛行・旋回、着陸で計器がどう動くか</span></div>
 <div class="now"><b>操縦装置・自分でやってみる（完成）</b><span>3つの場面すべてで、操縦輪・ラダー・スロットル・ミクスチャーなどを自分で動かせる。難しさは「やさしい」「ふつう」から選べる</span></div>
 <div class="now"><b>航空用語集（完成）</b><span>英語・読み方・意味。本文の言葉をタップして説明、英語の読み上げ、FAAのハンドブックの該当ページへ</span></div>
-<div><b>航空の基礎知識</b><span>揚力、気象、空のルール</span></div>
+<div class="now"><b>航空の基礎知識 第1・2章（完成）</b><span>飛ぶしくみ（4つの力・迎え角と失速・3つの軸・旋回と荷重）、大気と気象（気圧と気温・METAR・風と滑走路・雲と視程）</span></div>
+<div><b>航空の基礎知識 第3・4章</b><span>空のルール（日本の航空法が基本）、空港と場周経路</span></div>
 <div><b>写真と資格への道のり</b><span>実機の写真、自家用操縦士までの流れ、参考リンク</span></div>
 </div>
 </div>
@@ -445,7 +670,9 @@ footer a{color:var(--blue)}
 <li><a href="https://aircraftspruce.com/catalog/inpages/sliTach3.php">Aircraft Spruce 回転計一覧（172Sの3段の緑帯）</a></li>
 <li><a href="https://simtuts.com/type-rating/c172/fuel-system">C172S Fuel System（燃料タンクの容量と切り替えレバー）</a></li>
 <li><a href="https://www.data.jma.go.jp/haneda-airport/weather_topics/file/rjtt_wt20151030.pdf">東京航空地方気象台「WEATHER TOPICS」（QNHの説明）</a></li>
-<li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">FAA Pilot's Handbook of Aeronautical Knowledge（FAA-H-8083-25C、各章のPDF・英語）</a>：用語集と「原典を見る」で第5〜8章・第14章を使用</li>
+<li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">FAA Pilot's Handbook of Aeronautical Knowledge（FAA-H-8083-25C、各章のPDF・英語）</a>：用語集・基礎知識と「原典を見る」で第4〜8章・第12〜14章を使用</li>
+<li><a href="https://www.data.jma.go.jp/haneda-airport/weather_topics/file/rjtt_wt20240326.pdf">気象庁 東京航空地方気象台「羽田空港 WEATHER TOPICS」2024年3月26日</a>：日本のMETARの視程・雲の通報のしかた</li>
+<li><a href="https://www.faa.gov/sites/faa.gov/files/2022-01/Personal%20Minimums%20for%20Wind.pdf">FAA「Personal Minimums for Wind」</a>：最大実証横風速度は制限ではないこと</li>
 <li><a href="https://faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook">FAA Airplane Flying Handbook（FAA-H-8083-3C、各章のPDF・英語）</a>：用語集と「原典を見る」で第3章・第6章・第9章を使用</li>
 <li><a href="https://manualslib.com/manual/1065017/Cessna-172s-Nav-Iii.html?page=131">Cessna 172S NAV III 飛行規程（離陸滑走中の回転数 約2,300〜2,400rpm）</a></li>
 <li><a href="https://www.manualslib.com/manual/1447153/Cessna-172r.html?page=94">Cessna 172R 飛行規程（通常の離陸の手順。172Sと同じ内容）</a></li>
@@ -581,7 +808,7 @@ b:`<h3>何がわかる？</h3><p>飛行機が<strong>まわりの空気に対し
 <h3>英語で言うと</h3><p class="en">KIAS (Knots Indicated Airspeed) / Stall / Flaps / Never-exceed speed</p>`},
 ai:{ja:'姿勢指示器',en:'Attitude Indicator（AI）',sys:'vac',d:dAI,
 c:[['pitch','ピッチ（機首の上げ下げ）',-25,25,1,'°'],['bank','バンク（傾き）',-60,60,1,'°']],
-r:s=>{const p=s.pitch,b=s.bank;return [['ピッチ',p>0?'機首上げ '+p+'°':p<0?'機首下げ '+(-p)+'°':'水平'],['バンク',b>0?'右へ '+b+'°':b<0?'左へ '+(-b)+'°':'傾きなし'],['標準率旋回のバンク角の目安','約 '+Math.round(s.asi*.15)+'°（'+s.asi+'kt のとき）']]},
+r:s=>{const p=s.pitch,b=s.bank;return [['ピッチ',p>0?'機首上げ '+p+'°':p<0?'機首下げ '+(-p)+'°':'水平'],['バンク',b>0?'右へ '+b+'°':b<0?'左へ '+(-b)+'°':'傾きなし'],(()=>{const v=s.asi>=48&&s.asi<=163?s.asi:105;return['標準率旋回のバンク角の目安','約 '+Math.round(v*.15)+'°（'+v+'kt のとき）']})()]},
 b:`<h3>何がわかる？</h3><p>機体が水平線に対してどれだけ機首を上げ下げしているか（ピッチ）と、左右にどれだけ傾いているか（バンク）。雲の中など外が見えないときは、この計器が窓の外の景色の代わりになる。計器で飛ぶときの中心となる計器。</p>
 <h3>読み方</h3><p>中央のオレンジ色の小さな飛行機は計器に固定されていて、自分の機体を表す。後ろの青（空）と茶（地面）の境目が人工の水平線。小さな飛行機が水平線より上にあれば機首上げ。中の白い線は5°ごとのピッチ目盛り。上の目盛りはバンク角で、10°・20°・30°・60°・90°に線、45°に小さな三角がある。空の側についた白い三角が指す目盛りが、いまのバンク角。</p>
 <h3>しくみ</h3><p>中にある<strong>ジャイロ</strong>（高速で回るこま）は、回っている間ずっと同じ向きを保とうとする（剛性）。機体が傾いてもジャイロは傾かないので、そのずれが表示になる。172Sでは、エンジンで回るバキュームポンプが空気を吸い出し、その空気の流れでジャイロを回している。</p>
@@ -618,7 +845,7 @@ b:`<h3>何がわかる？</h3><p>機首が向いている方位。北を000°（
 <h3>英語で言うと</h3><p class="en">Heading / Lubber line / Precession / Magnetic compass</p>`},
 vsi:{ja:'昇降計',en:'Vertical Speed Indicator（VSI）',sys:'ps',d:dVSI,
 c:[['vs','実際の昇降率',-2000,2000,50,'ft/分']],
-r:s=>{const gap=Math.abs(s.vs-s.vsShow);return [['実際の昇降率',(s.vs>0?'+':'')+n0(s.vs)+' ft/分'],['計器の表示',(s.vsShow>0.5?'+':'')+n0(s.vsShow)+' ft/分'],['針の状態',gap>40?ch('c-y','追いかけている途中（遅れ）'):ch('c-g','落ち着いた')]]},
+r:s=>{const gap=Math.abs(s.vs-s.vsShow),v=s.vs;const rows=[['実際の昇降率',(v>0?'+':'')+n0(v)+' ft/分'],['飛行機の動き',v>50?'上昇している':v<-50?'降下している':'ほぼ水平に飛んでいる'],['計器の表示',(s.vsShow>0.5?'+':'')+n0(s.vsShow)+' ft/分'],['針の遅れ',gap>40?ch('c-y','実際の値を追いかけている途中（数秒遅れて動く）'):ch('c-g','実際の値に追いついた')]];if(v>730)rows.push(['172Sでは',ch('c-n','海面での最大上昇率（毎分約730ft）より大きい')]);return rows},
 b:`<h3>何がわかる？</h3><p>1分あたり何フィート上昇・降下しているか（昇降率）。</p>
 <h3>読み方</h3><p>左の0が水平飛行。針が上へ動けば上昇（UP）、下へ動けば降下（DOWN）。数字は100倍して読む：5なら毎分500ft。</p>
 <h3>しくみ</h3><p>中の袋には静圧が直接入り、ケースには細い穴（キャリブレーテッド・リーク）を通ってゆっくり入る。上昇や降下で外の気圧が変わると、袋とケースの圧力に差ができて針が動く。</p>
@@ -627,7 +854,8 @@ b:`<h3>何がわかる？</h3><p>1分あたり何フィート上昇・降下し�
 tach:{ja:'回転計',en:'Tachometer（TACH）',sys:'eng',d:dTACH,
 c:[['rpm','エンジン回転数',0,3000,10,'rpm']],
 r:s=>{const r=s.rpm;let st;
-if(r<1000)st=ch('c-n','アイドル付近（低い回転）');
+if(r<300)st=ch('c-n','エンジンが止まっている');
+else if(r<1000)st=ch('c-n','アイドル付近（低い回転）');
 else if(r<2100)st=ch('c-n','緑帯より下（点検・降下など）');
 else if(r<=2500)st=ch('c-g','緑帯：どの高度でも通常範囲');
 else if(r<=2600)st=ch('c-g','緑帯：約5,000ft以上での範囲');
@@ -1097,6 +1325,11 @@ $('spd').onchange=e=>{F.spd=+e.target.value;if(F.play){fPause();fPlay()}};
 
 /* ===== 用語集・原典 ===== */
 const BK={
+P4:['https://www.faa.gov/sites/faa.gov/files/06_phak_ch4.pdf','パイロットの航空知識ハンドブック','第4章 飛行の原理'],
+P12:['https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf','パイロットの航空知識ハンドブック','第12章 気象の理論'],
+P13:['https://www.faa.gov/sites/faa.gov/files/15_phak_ch13.pdf','パイロットの航空知識ハンドブック','第13章 航空気象サービス'],
+J1:['https://www.data.jma.go.jp/haneda-airport/weather_topics/file/rjtt_wt20240326.pdf','羽田空港 WEATHER TOPICS（2024年3月26日）','','日本語','気象庁 東京航空地方気象台'],
+FW:['https://www.faa.gov/sites/faa.gov/files/2022-01/Personal%20Minimums%20for%20Wind.pdf','Personal Minimums for Wind（風についての自分の限界）','','英語','FAA'],
 P5:['https://www.faa.gov/sites/faa.gov/files/07_phak_ch5.pdf','パイロットの航空知識ハンドブック','第5章 飛行の空気力学'],
 P6:['https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf','パイロットの航空知識ハンドブック','第6章 操縦装置'],
 P7:['https://www.faa.gov/sites/faa.gov/files/09_phak_ch7.pdf','パイロットの航空知識ハンドブック','第7章 機体のシステム'],
@@ -1105,7 +1338,7 @@ P14:['https://www.faa.gov/sites/faa.gov/files/16_phak_ch14.pdf','パイロット
 A3:['https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/04_afh_ch3.pdf','飛行機の操縦ハンドブック','第3章 基本の飛行操作'],
 A6:['https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf','飛行機の操縦ハンドブック','第6章 離陸と出発上昇'],
 A9:['https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf','飛行機の操縦ハンドブック','第9章 進入と着陸']};
-const GC=[['ins','計器'],['ctl','操縦装置'],['spd','速度と単位'],['pro','飛び方と手順'],['rad','無線']];
+const GC=[['ins','計器'],['ctl','操縦装置'],['spd','速度と単位'],['pro','飛び方と手順'],['phy','飛ぶしくみ'],['wx','大気と気象'],['rad','無線']];
 /* id, 分類, 英語, 略語, カタカナ, 日本語, 説明, 本文で探す語, アプリ内の場所, 原典, 読み上げ用 */
 const G=[
 ['asi','ins','airspeed indicator','ASI','エアスピード・インディケーター','速度計','まわりの空気に対する速さ（対気速度）を示す計器。単位はノット。',['速度計'],['L:asi'],[['P8','8-8','速度計']]],
@@ -1195,7 +1428,7 @@ const G=[
 ['std','pro','standard rate turn','','スタンダード・レート・ターン','標準率旋回','1秒に3°ずつ向きを変える旋回。2分で360°回る。',['標準率旋回','標準率'],['F:turn.3'],[['P8','8-17','旋回計']]],
 ['rollout','pro','roll out','','ロール・アウト','旋回から戻す（ロールアウト）','傾きを戻して旋回をやめること。目標の方位より、傾きの半分くらい手前から始める。',['傾きを戻'],['F:turn.5'],[['A3','3-11','水平旋回']]],
 ['coord','pro','coordinated flight','','コーディネーテッド・フライト','釣り合った飛行','補助翼とラダーを合わせて使い、横に滑らずに飛ぶこと。ボールが真ん中にある。',['釣り合'],['L:tc'],[['A3','3-15','旋回の始め方']]],
-['slip','pro','slip','','スリップ','横滑り（スリップ）','傾きに対して向きの変わり方が足りず、旋回の内側へ滑ること。ボールは内側へずれる。',['横滑り','スリップ'],['L:tc'],[['P8','8-18','ボール（傾斜計）']]],
+['slip','pro','slip','','スリップ','内滑り（スリップ）','傾きに対して向きの変わり方が足りず、旋回の内側へ滑ること。ボールは内側へずれる。',['内滑り','スリップ'],['L:tc'],[['P8','8-18','ボール（傾斜計）']]],
 ['skid','pro','skid','','スキッド','外滑り（スキッド）','傾きに対して向きの変わり方が強すぎ、旋回の外側へ滑ること。ボールは外側へずれる。',['外滑り','スキッド'],['L:tc'],[['P8','8-18','ボール（傾斜計）']]],
 ['pitch','pro','pitch attitude','','ピッチ・アティテュード','機首の角度（ピッチ）','水平に対して機首がどれだけ上や下を向いているか。姿勢指示器で読む。',['機首の角度'],['L:ai'],[['A3','3-4','姿勢で飛ぶ']]],
 ['pf','pro','P-factor','','ピー・ファクター','Pファクター','機首が上を向いているとき、プロペラの右側の羽根がより強く空気を押して、機首を左へ向けようとする力。離陸や上昇では右のラダーで打ち消す。',['Pファクター','プロペラの影響'],['F:takeoff.5'],[['P5','5-32','Pファクター']]],
@@ -1219,7 +1452,47 @@ const G=[
 ['calm','rad','wind calm','','ウィンド・カーム','無風','風がほとんど吹いていないこと。管制は離着陸の許可といっしょに風を知らせる。',['wind calm','無風'],['F:takeoff.1'],[]],
 ['hdg','rad','heading','HDG','ヘディング','方位','機首の向いている方向。北を0°（360°）として時計回りに測る。',['方位','heading'],['F:turn.2'],[['P8','8-19','方向指示器']]],
 ['contact','rad','contact','','コンタクト','（周波数を）切り替えて呼ぶ','「contact ～」は、無線の周波数を～に切り替えて呼び出しなさい、という指示。',['contact'],['F:landing.7'],[['P14','14-22','無線通信']]],
-['qnh','ins','QNH','','キュー・エヌ・エイチ','QNH','その地点の気圧を海面の高さに直した値。高度計に合わせると、海面からの高さが表示される。',['QNH'],['L:alt'],[['P8','8-5','高度計の気圧の合わせ方']],'Q N H']
+['qnh','ins','QNH','','キュー・エヌ・エイチ','QNH','その地点の気圧を海面の高さに直した値。高度計に合わせると、海面からの高さが表示される。',['QNH'],['L:alt'],[['P8','8-5','高度計の気圧の合わせ方']],'Q N H'],
+['lift','phy','lift','','リフト','揚力','翼が空気を下へ曲げることで生まれる、進む向きに直角な力。速さの2乗と迎え角で大きさが変わる。',['揚力'],['B:b-forces','B:b-aoa'],[['P5','5-3','揚力']]],
+['weight','phy','weight','','ウェイト','重力（重さ）','地球が飛行機を下へ引っぱる力。いつも真下にはたらく。',['重力'],['B:b-forces'],[['P5','5-8','重さ']]],
+['thrust','phy','thrust','','スラスト','推力','プロペラが空気を後ろへ押して生む、前へ進む力。',['推力'],['B:b-forces'],[['P5','5-2','推力']]],
+['drag','phy','drag','','ドラッグ','抗力','空気が、飛行機が進むのをじゃまする力。進む向きと反対にはたらく。',['抗力'],['B:b-forces'],[['P5','5-6','抗力']]],
+['aoa','phy','angle of attack','AOA','アングル・オブ・アタック','迎え角','翼弦線と相対風（翼に当たる空気の流れ）の間の角度。大きくするほど揚力が増えるが、限界を超えると失速する。',['迎え角'],['B:b-aoa'],[['P5','5-25','失速']]],
+['cra','phy','critical angle of attack','','クリティカル・アングル・オブ・アタック','臨界迎え角','これを超えると失速する迎え角。翼の形で決まり、多くの小型機で16〜20°くらい。速さや姿勢には関係しない。',['臨界迎え角'],['B:b-aoa'],[['P5','5-25','失速']]],
+['airfoil','phy','airfoil','','エアフォイル','翼型','翼を横から切った断面の形。前が丸く、後ろがとがっている。',['翼型'],['B:b-aoa'],[['P4','4-6','翼型']]],
+['chord','phy','chord line','','コード・ライン','翼弦線','翼型の前の端と後ろの端を結んだまっすぐな線。迎え角を測る基準になる。',['翼弦線'],['B:b-aoa'],[['P4','4-6','翼型']]],
+['relw','phy','relative wind','','レラティブ・ウィンド','相対風','飛行機が進むことで翼に当たる空気の流れ。進む向きと反対向き。',['相対風'],['B:b-aoa'],[['P4','4-6','翼型']]],
+['lonax','phy','longitudinal axis','','ロンジチューディナル・アクシス','縦軸','機首から尾までを通る軸。このまわりの回転がロールで、補助翼で操作する。',['縦軸'],['B:b-axes'],[['P5','5-12','機体の3つの軸']]],
+['latax','phy','lateral axis','','ラテラル・アクシス','横軸','左右の翼端を結ぶ軸。このまわりの回転がピッチで、昇降舵で操作する。',['横軸'],['B:b-axes'],[['P5','5-12','機体の3つの軸']]],
+['vertax','phy','vertical axis','','バーティカル・アクシス','垂直軸','機体を上下に貫く軸。このまわりの回転がヨーで、方向舵で操作する。',['垂直軸'],['B:b-axes'],[['P5','5-12','機体の3つの軸']]],
+['rollm','phy','roll','','ロール','ロール（横の傾き）','縦軸のまわりの回転。操縦輪を左右に回して補助翼で操作する。',[],['B:b-axes'],[['P5','5-12','機体の3つの軸']]],
+['pitchm','phy','pitch','','ピッチ','ピッチ（機首の上げ下げ）','横軸のまわりの回転。操縦輪を引く・押すで昇降舵を使って操作する。',[],['B:b-axes'],[['P5','5-12','機体の3つの軸']]],
+['yawm','phy','yaw','','ヨー','ヨー（機首の左右の向き）','垂直軸のまわりの回転。ラダーペダルで方向舵を使って操作する。',[],['B:b-axes'],[['P5','5-12','機体の3つの軸']]],
+['ayaw','phy','adverse yaw','','アドバース・ヨー','逆偏揺れ','補助翼で傾けたとき、上がっていく側の翼の抗力が増えて、機首が傾けたのと反対へ向こうとすること。ラダーで打ち消す。',['逆偏揺れ'],['B:b-axes'],[['P6','6-2','主操縦装置']]],
+['lf','phy','load factor','G','ロード・ファクター','荷重倍数','機体にかかる力が重さの何倍かを表す数。単位はG。水平旋回では、傾き60°で2G。',['荷重倍数'],['B:b-turn'],[['P5','5-33','荷重倍数'],['P5','5-34','急旋回の荷重倍数と失速速度']]],
+
+['press','wx','atmospheric pressure','','アトモスフェリック・プレッシャー','気圧','上に積み重なった空気の重さで押される力。高く上がるほど下がる。',['気圧'],['B:b-atm'],[['P4','4-3','気圧と標準大気']]],
+['isa','wx','standard atmosphere','','スタンダード・アトモスフィア','標準大気','世界共通の基準として決められた大気。海面で気温15°C、気圧1013.25hPa（29.92inHg）。',['標準大気'],['B:b-atm'],[['P4','4-3','気圧と標準大気']]],
+['da','wx','density altitude','','デンシティ・アルティテュード','密度高度','空気の濃さで見た高さ。暑い日や高い所の空港では高くなり、離陸距離が長く、上昇率が小さくなる。',['密度高度'],['B:b-atm'],[['P4','4-4','密度高度']]],
+['metar','wx','aviation routine weather report','METAR','エビエーション・ルーティーン・ウェザー・リポート','METAR（定時飛行場実況気象通報）','空港の天気を決まった順番と略語で伝える通報。羽田では30分ごとに出される。',['METAR'],['B:b-metar'],[['P13','13-6','METAR']],'METAR'],
+['utc','wx','Coordinated Universal Time','UTC','コーディネーテッド・ユニバーサル・タイム','協定世界時','航空で使う世界共通の時刻。METARでは数字の後ろにZを付ける。日本時間は9時間足す。',['協定世界時','UTC'],['B:b-metar'],[['P13','13-6','METAR']]],
+['wdir','wx','wind direction','','ウィンド・ディレクション','風向','風が吹いてくる方角。340°の風は北北西から吹いてくる。',['風向'],['B:b-wind'],[['P12','12-7','風と気流']]],
+['xwind','wx','crosswind','','クロスウィンド','横風','滑走路に対して横から吹く風の成分。172Sの最大実証横風速度は15kt（制限ではない）。',['横風'],['B:b-wind'],[['FW','','最大実証横風速度は制限ではない']]],
+['twind','wx','tailwind','','テイルウィンド','追い風','後ろから吹く風。離着陸では滑走距離が長くなるので避ける。',['追い風'],['B:b-wind'],[]],
+['gust','wx','gust','G','ガスト','突風','急に強まる風。METARでは「19022G34KT」のようにGの後ろに最大瞬間風速を書く。',['突風'],['B:b-metar'],[['P13','13-6','METAR']]],
+['vis','wx','visibility','','ビジビリティ','視程','どれだけ遠くまで見えるか。METARではメートルで書き、9999は10km以上。',['視程'],['B:b-cloud'],[['P12','12-17','シーリングと視程']]],
+['ceil','wx','ceiling','','シーリング','シーリング（雲高）','BKNかOVCの雲のうち、いちばん低い雲の高さ。',['シーリング'],['B:b-cloud'],[['P12','12-17','シーリングと視程']]],
+['okta','wx','cloud cover','','クラウド・カバー','雲量（オクタ）','空を8つに分けて、雲が何個分を覆っているかで表した量。',['雲量'],['B:b-cloud'],[['J1','4','雲の観測と通報']]],
+['few','wx','few','FEW','フュー','少しの雲（FEW）','雲量1〜2/8。',['FEW'],['B:b-cloud'],[['J1','4','雲の観測と通報']]],
+['sct','wx','scattered','SCT','スキャッタード','散らばった雲（SCT）','雲量3〜4/8。',['SCT'],['B:b-cloud'],[['J1','4','雲の観測と通報']]],
+['bkn','wx','broken','BKN','ブロークン','切れ間のある雲（BKN）','雲量5〜7/8。これより多い雲のいちばん低い高さがシーリングになる。',['BKN'],['B:b-cloud'],[['J1','4','雲の観測と通報']]],
+['ovc','wx','overcast','OVC','オーバーキャスト','空全体を覆う雲（OVC）','雲量8/8。',['OVC'],['B:b-cloud'],[['J1','4','雲の観測と通報']]],
+['cavok','wx','ceiling and visibility OK','CAVOK','キャブ・オーケー','CAVOK','視程10km以上で、低い雲や積乱雲、雷雨などの天気がないこと。',['CAVOK'],['B:b-metar'],[['P13','13-6','METAR']],'CAVOK'],
+['nosig','wx','no significant change','NOSIG','ノー・シグニフィカント・チェンジ','NOSIG','この先2時間、天気に大きな変化はない見込み、という意味。',['NOSIG'],['B:b-metar'],[]],
+['dew','wx','dew point','','デュー・ポイント','露点','空気をそれ以上冷やすと水滴ができる温度。気温と露点が近いと、霧や低い雲ができやすい。',['露点'],['B:b-cloud'],[['P12','12-13','気温と露点']]],
+['fog','wx','fog','FG','フォグ','霧','小さな水滴で見えにくくなること。日本の航空気象では視程1,000m未満。',['霧'],['B:b-cloud'],[['J1','2','視程の観測と通報']]],
+['mist','wx','mist','BR','ミスト','もや','霧より薄く、視程1,000m以上5,000m以下で見えにくいこと。',['もや'],['B:b-cloud'],[['J1','2','視程の観測と通報']]],
+['cb','wx','cumulonimbus','CB','キュムロニンバス','積乱雲','縦に大きく伸びる雲。激しい上昇気流・下降気流、雷、ひょうがあり、小型機は近づかない。',['積乱雲'],['B:b-cloud'],[['P12','12-15','雲']]]
 ];
 /* 計器ごとの原典 */
 const ISRC={asi:[['P8','8-8','速度計'],['P8','8-9','速度計の色帯と速度の制限']],ai:[['P8','8-18','姿勢指示器']],alt:[['P8','8-3','高度計'],['P8','8-5','高度計の気圧の合わせ方']],
@@ -1244,10 +1517,11 @@ const spk=t=>t.replace(/JA172S/g,'Juliett Alpha One Seven Two Sierra').replace(/
 function voice(){const v=speechSynthesis.getVoices();return v.find(x=>/^en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Zira/.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))}
 function say(t){if(!SAYOK)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spk(t));u.lang='en-US';u.rate=.9;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 /* 原典ボタン */
-function srcH(list){return(list||[]).map(([k,pg,t])=>{const b=BK[k];return `<p class="src"><a class="srcb" href="${b[0]}#page=${+pg.split('-')[1]}" target="_blank" rel="noopener">原典を見る</a><span>FAA「${b[1]}」${b[2]}／${t}（英語PDF・${pg}ページ）</span></p>`}).join('')}
+function srcH(list){return(list||[]).map(([k,pg,t])=>{const b=BK[k],n=pg?+String(pg).split('-').pop():0;return `<p class="src"><a class="srcb" href="${b[0]}${n?'#page='+n:''}" target="_blank" rel="noopener">原典を見る</a><span>${b[4]||'FAA'}「${b[1]}」${b[2]?b[2]+'／':''}${t}（${b[3]||'英語'}PDF${pg?'・'+pg+'ページ':''}）</span></p>`}).join('')}
 /* アプリ内の場所 */
 const SECN={vspeed:'172Sの速度の表','scan-sec':'計器の見回し方'};
 function appL(a){const k=a.slice(2);
+if(a[0]==='B'){const h=document.getElementById('bh-'+k.slice(2));return `<a href="#${k}">基礎知識：${h?h.textContent:''}</a>`}
 if(a[0]==='L')return `<a href="#${k}">計器：${INS[k].ja}</a>`;
 if(a[0]==='F'){const[sc,i]=k.split('.');return `<a href="#fly-${sc}.${i}">${SC[sc].name}・手順${+i+1}「${SC[sc].steps[+i].t}」</a>`}
 return `<a href="#${k}">${SECN[k]}</a>`}
@@ -1296,17 +1570,248 @@ const gKeep=()=>{if(!gPop)return;if(!gPop.isConnected){gClose();return}const r=g
 addEventListener('scroll',gKeep,{passive:true});addEventListener('resize',gKeep);
 /* 用語集タブの表示 */
 let gl=false;
-function tabsSel(){$('t-learn').setAttribute('aria-selected',!gl&&mode==='learn');$('t-fly').setAttribute('aria-selected',!gl&&mode==='fly');$('t-gloss').setAttribute('aria-selected',gl)}
-function setGloss(on){if(on===gl)return;gl=on;document.body.toggleAttribute('data-gl',on);$('gloss').hidden=!on;gClose();
-if(on){fPause();tStop();try{history.replaceState(null,'','#gloss')}catch(e){}}tabsSel()}
+function tabsSel(){$('t-learn').setAttribute('aria-selected',!gl&&mode==='learn');$('t-fly').setAttribute('aria-selected',!gl&&mode==='fly');$('t-gloss').setAttribute('aria-selected',gl==='gloss');$('t-basic').setAttribute('aria-selected',gl==='basic')}
+function setPage(p){p=p||false;if(p===gl)return;gl=p;document.body.toggleAttribute('data-gl',!!p);$('gloss').hidden=p!=='gloss';$('basic').hidden=p!=='basic';gClose();
+if(p){fPause();tStop();try{history.replaceState(null,'','#'+(p==='basic'?'basic-'+B.ch:'gloss'))}catch(e){}}tabsSel()}
+const setGloss=on=>setPage(on?'gloss':false);
 $('t-gloss').onclick=()=>setGloss(true);
 gBuild();
 document.querySelectorAll('#fly .rnote').forEach(e=>gMark(e));
+/* ===== 航空の基礎知識 ===== */
+const B={ch:1};
+const BC={L:'#6fdc8c',W:'#ff8a65',T:'#64b5ff',D:'#ffd166'};
+function arw(x1,y1,x2,y2,c,w,dash){w=w||4;const L=Math.hypot(x2-x1,y2-y1);if(L<3)return '';const a=Math.atan2(y2-y1,x2-x1),h=Math.min(L*.6,9+w*1.6),bx=x2-Math.cos(a)*h,by=y2-Math.sin(a)*h,px=Math.sin(a)*h*.55,py=-Math.cos(a)*h*.55;
+return `<line x1="${fx(x1)}" y1="${fx(y1)}" x2="${fx(bx)}" y2="${fx(by)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?' stroke-dasharray="6 5"':''}/><polygon points="${fx(x2)},${fx(y2)} ${fx(bx+px)},${fx(by+py)} ${fx(bx-px)},${fx(by-py)}" fill="${c}"/>`}
+const btx=(x,y,t,c,a,s)=>`<text x="${fx(x)}" y="${fx(y)}" fill="${c||'#e9edf1'}" font-size="${s||13}" text-anchor="${a||'middle'}" font-family="Noto Sans JP,sans-serif" font-weight="700" paint-order="stroke" stroke="rgba(0,0,0,.35)" stroke-width="3">${t}</text>`;
+const SKY=(id,w,h)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6aad"/><stop offset="1" stop-color="#86bce8"/></linearGradient></defs><rect width="${w}" height="${h}" rx="10" fill="url(#${id})"/>`;
+/* 横から見た172（右向き、原点が重心） */
+const SIDE=el=>`<path d="M-70,-3 L-62,-27 L-50,-27 L-40,-6 Z" fill="#e9edf1" stroke="#2a2d31" stroke-width="1.2"/>
+<path d="M-74,-2 L46,-8 Q62,-7 66,0 Q62,7 46,8 L-30,6 Q-60,4 -74,2 Z" fill="#f4f5f7" stroke="#2a2d31" stroke-width="1.2"/>
+<path d="M16,-6 L38,-6 L36,1 L18,2 Z" fill="#8fb6d9"/><rect x="-14" y="-13" width="36" height="5" rx="2" fill="#cfd5db" stroke="#2a2d31"/>
+<line x1="6" y1="-8" x2="14" y2="6" stroke="#2a2d31" stroke-width="1.5"/><rect x="-80" y="-2" width="22" height="4" fill="#e9edf1" stroke="#2a2d31"/>
+<line x1="68" y1="-17" x2="68" y2="17" stroke="#444" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="12" r="4" fill="#333"/><circle cx="56" cy="12" r="3" fill="#333"/>${el||''}`;
+const cgMark=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c||'#ffd166'}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.5" fill="${c||'#ffd166'}"/>`+(t?btx(x,y+22,t,c||'#ffd166','middle',12):'');
+function bOut(id,h){const e=$(id);if(e.innerHTML!==h)e.innerHTML=h}
+const rdl=a=>a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+/* 1-1 4つの力 */
+let bFm='level';
+function fForces(){const g={climb:8,level:0,desc:-5}[bFm],r=g*R,W=100,D=30,L=W*Math.cos(r),T=D+W*Math.sin(r),s=1,s2=2.2,cx=200,cy=135;
+const v=(a,l)=>[Math.cos(a)*l,-Math.sin(a)*l];let o=SKY('bsk1',400,270);
+const [px,py]=v(r,220);o+=`<line x1="${fx(cx-px)}" y1="${fx(cy-py)}" x2="${fx(cx+px)}" y2="${fx(cy+py)}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="8 6"/>`+btx(cx+px*.86,cy+py*.86-10,'進む向き','#fff','middle',12);
+o+=`<g transform="translate(${cx} ${cy}) rotate(${fx(-(g+3))})">${SIDE()}</g>`;
+let [a,b]=v(r+Math.PI/2,L*s);o+=arw(cx,cy,cx+a,cy+b,BC.L,5)+btx(cx+a,cy+b-8,'揚力 '+Math.round(L),BC.L);
+o+=arw(cx,cy,cx,cy+W*s,BC.W,5)+btx(cx+10,cy+W*s-6,'重さ '+W,BC.W,'start');
+let [nx,ny]=v(r,72);[a,b]=v(r,T*s2);o+=arw(cx+nx,cy+ny,cx+nx+a,cy+ny+b,BC.T,5)+btx(cx+nx+a,cy+ny+b-12,'推力 '+Math.round(T),BC.T,'end');
+[nx,ny]=v(r,-76);[a,b]=v(r,-D*s2);o+=arw(cx+nx,cy+ny,cx+nx+a,cy+ny+b,BC.D,5)+btx(cx+nx+a,cy+ny+b-12,'抗力 '+D,BC.D,'start');
+if(g){const c=W*Math.sin(r)*s2;[a,b]=v(r,-c);o+=arw(cx,cy+34,cx+a,cy+34+b,BC.W,3,1)+btx(cx+a/2,cy+58,g>0?'重さの後ろ向きの分':'重さの前向きの分',BC.W,'middle',12)}
+$('fg-forces').innerHTML=o+cgMark(cx,cy);
+document.querySelectorAll('#b-forces [data-fm]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.fm===bFm));
+bOut('fo-forces',{level:'水平飛行：揚力（100）＝重さ（100）、推力（30）＝抗力（30）。',
+climb:`上昇：推力（${Math.round(T)}）＝抗力（30）＋重さの後ろ向きの分（${Math.round(T-D)}）。揚力（${Math.round(L)}）は重さより少しだけ小さい。`,
+desc:`降下：推力（${Math.round(T)}）＝抗力（30）−重さの前向きの分（${Math.round(D-T)}）。推力が少なくても速さを保てる。`}[bFm])}
+document.querySelectorAll('#b-forces [data-fm]').forEach(e=>e.onclick=()=>{bFm=e.dataset.fm;fForces()});
+
+/* 1-2 迎え角と揚力・失速 */
+const AF=(()=>{const u=[],l=[];for(let i=0;i<=30;i++){const x=(1-Math.cos(i/30*Math.PI))/2,yt=.6*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4),yc=x<.4?.02/.16*(.8*x-x*x):.02/.36*(.2+.8*x-x*x);u.push([x,yc+yt]);l.push([x,yc-yt])}return{u,l}})();
+const BVS=48,ACR=16;
+const clF=a=>a<=ACR?(a+2)/(ACR+2):Math.max(.55,1-.045*(a-ACR));
+const crp=pts=>{let d=`M${fx(pts[0][0])},${fx(pts[0][1])}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${fx(p1[0]+(p2[0]-p0[0])/6)},${fx(p1[1]+(p2[1]-p0[1])/6)} ${fx(p2[0]-(p3[0]-p1[0])/6)},${fx(p2[1]-(p3[1]-p1[1])/6)} ${fx(p2[0])},${fx(p2[1])}`}return d};
+function fAoa(){const al=+$('r-aoa').value,V=+$('r-spd').value,st=al>ACR,lift=Math.round(clF(al)*(V/BVS)**2*100),need=V>=BVS?-2+(ACR+2)*(BVS/V)**2:null;
+$('o-aoa').textContent=al+'°';$('o-spd').textContent=V+' kt';
+const C=190,cx=215,cy=140,th=al*R,P=(x,y)=>{const dx=(x-.25)*C,dy=-y*C;return[cx+dx*Math.cos(th)-dy*Math.sin(th),cy+dx*Math.sin(th)+dy*Math.cos(th)]};
+const pl=a=>a.map(p=>fx(p[0])+','+fx(p[1])).join(' ');
+let o=SKY('bsk2',400,250);
+/* 流れの線（翼に沿って曲がる） */
+const IX=[0,5,10,16,22,27,30],dw=Math.max(-4,Math.min(al,ACR))*.5*R;
+const sl=(up,h,k)=>{const sur=up?AF.u:AF.l,sg=up?1:-1,raw=IX.map(i=>P(sur[i][0],sur[i][1]+sg*h/C)),le=raw[0],te=raw[raw.length-1],y0=le[1],y1=te[1]+60*Math.tan(dw);
+const pts=raw.map(([x,y])=>{const f=(x-le[0])/Math.max(1,te[0]-le[0]),yl=y0+(y1-y0)*f;return[x,yl+(y-yl)*k]});
+if(up&&st)return crp([[0,y0],[le[0]-90,y0],pts[0],pts[1],[pts[2][0]+40,pts[1][1]-14-h*.3],[400,pts[1][1]-20-h*.3]]);
+return crp([[0,y0],[le[0]-90,y0],...pts,[te[0]+60,y1],[400,y1+(340-te[0])*Math.tan(dw)]])};
+o+='<g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6">'+[[1,12,1],[1,40,.55],[0,12,1],[0,40,.55]].map(([u,h,k])=>`<path d="${sl(u,h,k)}"/>`).join('')+'</g>';
+if(st){[[.4,.12,9],[.65,.15,11],[.9,.13,9]].forEach(([x,y,r])=>{const[p,q]=P(x,y);o+=`<circle cx="${fx(p)}" cy="${fx(q)}" r="${r}" fill="none" stroke="#ffd0c9" stroke-width="1.8" stroke-dasharray="9 4"/>`});o+=btx(390,240,'流れがはがれて渦になる','#ffd0c9','end',12)}
+/* 翼型・翼弦線・迎え角 */
+o+=`<polygon points="${pl(AF.u.map(p=>P(...p)).concat(AF.l.slice().reverse().map(p=>P(...p))))}" fill="#eef1f4" stroke="#2a2d31" stroke-width="1.3"/>`;
+const le=P(0,0),te=P(1,0),ex=P(-.4,0);
+o+=`<line x1="${fx(ex[0])}" y1="${fx(ex[1])}" x2="${fx(te[0])}" y2="${fx(te[1])}" stroke="#163453" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="${fx(le[0]-80)}" y1="${fx(le[1])}" x2="${fx(le[0])}" y2="${fx(le[1])}" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+if(Math.abs(al)>=1){const r=62,a2=[le[0]-r*Math.cos(th),le[1]-r*Math.sin(th)];o+=`<path d="M${fx(le[0]-r)},${fx(le[1])} A${r},${r} 0 0 ${al>0?1:0} ${fx(a2[0])},${fx(a2[1])}" fill="none" stroke="#ffd166" stroke-width="2.2"/>`}
+o+=btx(le[0]-66,le[1]+(al>=0?-Math.max(26,62*Math.sin(th)+12):22),'迎え角 '+al+'°','#ffd166','middle',13)+btx(ex[0]-4,ex[1]+(al>=0?18:-8),'翼弦線','#e3edf8','end',11)+btx(12,24,'相対風 →','#fff','start',13);
+/* 揚力と重さ（同じ縮尺：重さ＝50px） */
+const tp=P(.25,AF.u[8][1]),bt=P(.25,AF.l[8][1]),Lp=Math.min(lift,220)*.5,col=st?'#ff8a80':lift>=95?BC.L:'#ffd166';
+o+=arw(tp[0],tp[1],tp[0],tp[1]-Lp,col,6)+btx(tp[0]+12,Math.max(16,tp[1]-Lp+10),'揚力 '+lift+'%',col,'start',13);
+o+=`<line x1="${fx(tp[0]-12)}" y1="${fx(tp[1]-50)}" x2="${fx(tp[0]+12)}" y2="${fx(tp[1]-50)}" stroke="#fff" stroke-width="2"/>`+btx(tp[0]-16,tp[1]-46,'重さと同じ','#fff','end',11);
+o+=arw(bt[0],bt[1],bt[0],bt[1]+50,BC.W,4)+btx(bt[0]+10,bt[1]+46,'重さ','#ff8a65','start',12);
+$('fg-aoa').innerHTML=o;
+const mx=Math.round((V/BVS)**2*100);$('rd-aoa').innerHTML=rdl([['揚力（重さ＝100%）',lift+'%'+(st?'（16°のときの'+mx+'%から減った）':'')],['この速さで水平に飛ぶのに必要な迎え角',need==null?'なし（48ktより遅いと支えきれない）':'約'+Math.round(need)+'°'],['失速速度（フラップ上げの目安）','48 kt']]);
+bOut('fo-aoa',st?'失速：迎え角が16°を超え、翼の上の流れがはがれて揚力が急に減った。速さがあっても迎え角が大きすぎれば失速する。操縦輪を押して迎え角を小さくすれば、流れが戻る。':lift>=105?'揚力が重さより大きいので、上へ向かう（上昇していく）。':lift>=95?'揚力と重さがつり合う。この迎え角と速さで水平に飛べる。':'揚力が重さより小さいので、下へ向かう（降下していく）。')}
+const r2=al=>al>10?40:30;
+['r-aoa','r-spd'].forEach(i=>$(i).addEventListener('input',fAoa));
+
+/* 1-3 3つの軸と舵 */
+function fAxes(){const p=+$('r-ap').value,r=+$('r-ar').value,y=+$('r-ay').value,pitch=p*15,bank=r*30,yaw=y*20-r*6;
+const ud=v=>Math.abs(v)<.03?'中立':'';
+$('o-ap').textContent=Math.abs(p)<.03?'中立':(p>0?'引く ':'押す ')+Math.round(Math.abs(p)*100)+'%';
+$('o-ar').textContent=Math.abs(r)<.03?'中立':(r>0?'右 ':'左 ')+Math.round(Math.abs(r)*100)+'%';
+$('o-ay').textContent=Math.abs(y)<.03?'中立':(y>0?'右 ':'左 ')+Math.round(Math.abs(y)*100)+'%';
+let o=SKY('bsk3',600,230)+`<line x1="200" y1="8" x2="200" y2="222" stroke="#fff" stroke-opacity=".5"/><line x1="400" y1="8" x2="400" y2="222" stroke="#fff" stroke-opacity=".5"/>`;
+o+=btx(10,22,'横から：ピッチ','#fff','start',13)+btx(210,22,'後ろから：ロール','#fff','start',13)+btx(410,22,'上から：ヨー','#fff','start',13);
+/* 横から（昇降舵） */
+const el=`<g transform="rotate(${fx(p*25)} -80 0)"><rect x="-94" y="-2" width="14" height="4" fill="${dcol(-p)}" fill-opacity="${dop(p)}" stroke="#2a2d31" stroke-width=".8"/></g>`;
+o+=`<g transform="translate(108 125) rotate(${fx(-pitch)})">${SIDE(el)}</g>`+cgMark(108,125)+btx(108,206,'横軸（紙に垂直）','#ffd166','middle',12);
+/* 後ろから（補助翼） */
+o+=`<g transform="translate(300 128) rotate(${fx(bank)})"><rect x="-88" y="-14" width="176" height="6" rx="2" fill="#f4f5f7" stroke="#2a2d31"/>
+<rect x="-88" y="${fx(-11+r*6)}" width="30" height="5" fill="${dcol(r)}" fill-opacity="${dop(r)}" stroke="#2a2d31" stroke-width=".8"/>
+<rect x="58" y="${fx(-11-r*6)}" width="30" height="5" fill="${dcol(-r)}" fill-opacity="${dop(r)}" stroke="#2a2d31" stroke-width=".8"/>
+<rect x="-26" y="10" width="52" height="4" fill="#f4f5f7" stroke="#2a2d31"/><rect x="-2.5" y="-44" width="5" height="40" fill="#f4f5f7" stroke="#2a2d31"/>
+<circle r="13" fill="#f4f5f7" stroke="#2a2d31" stroke-width="1.2"/><line x1="-6" y1="14" x2="-14" y2="30" stroke="#333" stroke-width="2"/><line x1="6" y1="14" x2="14" y2="30" stroke="#333" stroke-width="2"/></g>`+cgMark(300,128)+btx(300,206,'縦軸（紙に垂直）','#ffd166','middle',12);
+/* 上から（方向舵） */
+o+=`<g transform="translate(500 120) rotate(${fx(yaw)})"><rect x="-86" y="-24" width="172" height="13" rx="3" fill="#f4f5f7" stroke="#2a2d31"/>
+<path d="M0,-66 C7,-62 8,-50 8,-30 L5,40 L3,62 L-3,62 L-5,40 L-8,-30 C-8,-50 -7,-62 0,-66Z" fill="#f4f5f7" stroke="#2a2d31"/>
+<rect x="-28" y="50" width="56" height="8" rx="2" fill="#f4f5f7" stroke="#2a2d31"/><line x1="-14" y1="-68" x2="14" y2="-68" stroke="#444" stroke-width="3" stroke-linecap="round"/>
+<g transform="rotate(${fx(-y*25)} 0 62)"><rect x="-2.5" y="62" width="5" height="16" fill="${Math.abs(y)<.04?WH:UP}" fill-opacity="${dop(y)}" stroke="#2a2d31" stroke-width=".8"/></g></g>`+cgMark(500,120)+btx(500,206,'垂直軸（紙に垂直）','#ffd166','middle',12);
+$('fg-axes').innerHTML=o;
+const dg=v=>Math.round(Math.abs(v));
+let t=`ピッチ：${dg(pitch)?(pitch>0?'機首上げ ':'機首下げ ')+dg(pitch)+'°':'0°'} ／ ロール：${dg(bank)?(bank>0?'右 ':'左 ')+dg(bank)+'°':'0°'} ／ ヨー：${dg(yaw)?(yaw>0?'右 ':'左 ')+dg(yaw)+'°':'0°'}`;
+if(Math.abs(r)>.15&&Math.abs(y)<.1)t+='<br>補助翼だけで傾けたので、機首が傾けたのと反対へ少し向いた（逆偏揺れ）。ラダーを同じ向きに少し踏んでみよう。';
+else if(Math.abs(r)>.15&&Math.sign(y)===Math.sign(r)&&yaw*r>0)t+='<br>ラダーを合わせて踏んだので、機首が傾けた方へそろった。';
+bOut('fo-axes',t)}
+['r-ap','r-ar','r-ay'].forEach(i=>$(i).addEventListener('input',fAxes));
+$('ax-reset').onclick=()=>{['r-ap','r-ar','r-ay'].forEach(i=>$(i).value=0);fAxes()};
+
+/* 1-4 旋回と荷重 */
+function fTurn(){const b=+$('r-bk').value,n=1/Math.cos(b*R),vs=BVS*Math.sqrt(n),rate=1091*Math.tan(b*R)/105,cx=200,cy=170,W=48;
+$('o-bk').textContent=b+'°';let o=SKY('bsk4',400,270)+`<line x1="0" y1="${cy}" x2="400" y2="${cy}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 6"/>`;
+o+=`<g transform="translate(${cx} ${cy}) rotate(${b})"><rect x="-88" y="-14" width="176" height="6" rx="2" fill="#f4f5f7" stroke="#2a2d31"/><rect x="-26" y="10" width="52" height="4" fill="#f4f5f7" stroke="#2a2d31"/><rect x="-2.5" y="-44" width="5" height="40" fill="#f4f5f7" stroke="#2a2d31"/><circle r="13" fill="#f4f5f7" stroke="#2a2d31" stroke-width="1.2"/></g>`;
+const Lx=Math.sin(b*R)*n*W,Ly=-Math.cos(b*R)*n*W;
+if(b>0){o+=arw(cx,cy,cx,cy-W,BC.L,3,1)+arw(cx,cy-W,cx+Lx,cy-W,'#c9f2d4',3,1)+btx(cx-8,cy-W/2,'重さを支える分','#c9f2d4','end',12)+(Lx>40?btx(cx+Lx/2,cy-W-8,'曲がる力','#c9f2d4','middle',12):'')}
+o+=arw(cx,cy,cx+Lx,cy+Ly,BC.L,5)+btx(b>40?Math.min(390,cx+Lx+4):cx+Lx+10,b>40?cy+Ly-14:cy+Ly+4,'揚力 '+n.toFixed(2)+'倍',BC.L,b>40?'end':'start',13);
+o+=arw(cx,cy+14,cx,cy+14+W,BC.W,5)+btx(cx+10,cy+W+10,'重さ','#ff8a65','start',12);
+o+=`<text x="16" y="44" font-size="34" font-weight="700" fill="${n>3.8?'#ff8a80':'#fff'}" font-family="B612,Arial,sans-serif">${n.toFixed(2)} G</text>`+btx(18,64,'荷重倍数','#fff','start',12);
+$('fg-turn').innerHTML=o+cgMark(cx,cy);
+document.querySelectorAll('#b-turn [data-bk]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.bk===b));
+$('rd-turn').innerHTML=rdl([['荷重倍数',n.toFixed(2)+' G'],['必要な揚力（重さ＝100%）',Math.round(n*100)+'%'],['失速速度（172S・フラップ上げの目安）','約'+Math.round(vs)+' kt'],['105ktでの向きの変わる速さ',b?rate.toFixed(1)+'°/秒（360°に約'+Math.round(360/rate)+'秒）':'まっすぐ']]);
+bOut('fo-turn',n>3.8?'荷重倍数が172Sの制限（+3.8G）を超えている。この傾きで高度を保つ旋回はしてはいけない。':b>=45?'急な旋回。荷重倍数と失速速度が大きく上がるので、速度に気をつけよう。':b>=14&&b<=18?'このくらいが105ktでの標準率旋回（1秒に3°）。このアプリの旋回の場面と同じ。':'傾けるほど揚力を大きくしないと高度が下がる。')}
+$('r-bk').addEventListener('input',fTurn);
+document.querySelectorAll('#b-turn [data-bk]').forEach(e=>e.onclick=()=>{$('r-bk').value=e.dataset.bk;fTurn()});
+
+/* 2-1 高さと気圧・気温 */
+const ATD=(()=>{let s=7,a=[];const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let y=30;y<250;y+=10){const h=(250-y)/220*12000,n=Math.round(16*(1-6.8756e-6*h)**4.2559);for(let i=0;i<n;i++)a.push([70+rnd()*105,y+rnd()*10])}return a})();
+function fAtm(){const h=+$('r-alt2').value,dT=+$('r-dt').value,Ts=15-.0019812*h,T=Ts+dT,P=1013.25*(1-6.8756e-6*h)**5.2559,rho=(P/1013.25)*(288.15/(T+273.15)),DA=(1-rho**(1/4.2559))/6.8756e-6;
+$('o-alt2').textContent=n0(h)+' ft';$('o-dt').textContent=(dT>0?'+':'')+dT+'°C';
+const Y=a=>250-a/12000*220;let o=`<defs><linearGradient id="bsk5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a63"/><stop offset="1" stop-color="#86bce8"/></linearGradient></defs><rect width="400" height="280" rx="10" fill="#2d3136"/><rect x="60" y="30" width="125" height="220" fill="url(#bsk5)"/><rect x="60" y="250" width="125" height="16" fill="#6b7a4f"/>`;
+ATD.forEach(([x,y])=>o+=`<circle cx="${fx(x)}" cy="${fx(y)}" r="2" fill="#fff" fill-opacity=".7"/>`);
+for(let a=0;a<=12000;a+=2000)o+=`<line x1="54" y1="${Y(a)}" x2="60" y2="${Y(a)}" stroke="#adb7c1"/>`+btx(50,Y(a)+4,n0(a),'#adb7c1','end',11);
+o+=btx(8,18,'高度（ft）','#adb7c1','start',11)+btx(185,18,'空気の粒（イメージ）','#adb7c1','end',11);
+o+=`<line x1="60" y1="${fx(Y(h))}" x2="185" y2="${fx(Y(h))}" stroke="#ffd166" stroke-width="2"/><g transform="translate(122 ${fx(Y(h)-8)}) scale(.38)">${SIDE()}</g>`;
+const bar=(y,lab,v,lo,hi,txt,c,mk)=>{const w=170,f=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));let s=btx(210,y-8,lab,'#e9edf1','start',12)+`<rect x="210" y="${y}" width="${w}" height="14" rx="7" fill="#454b52"/><rect x="210" y="${y}" width="${fx(w*f)}" height="14" rx="7" fill="${c}"/>`;
+if(mk!=null){const m=210+w*Math.max(0,Math.min(1,(mk-lo)/(hi-lo)));s+=`<line x1="${fx(m)}" y1="${y-3}" x2="${fx(m)}" y2="${y+17}" stroke="#fff" stroke-width="2"/>`}return s+btx(380,y+32,txt,'#fff','end',13)};
+o+=bar(60,'気温（白い線は標準）',T,-30,40,T.toFixed(1)+'°C','#ff8a65',Ts)+bar(130,'気圧',P,600,1050,Math.round(P)+' hPa ／ '+(P/33.8639).toFixed(2)+' inHg','#64b5ff')+bar(200,'空気の濃さ（海面の標準＝100%）',rho*100,50,115,Math.round(rho*100)+'%','#6fdc8c');
+$('fg-atm').innerHTML=o;
+$('rd-atm').innerHTML=rdl([['気温',T.toFixed(1)+'°C（標準 '+Ts.toFixed(1)+'°C）'],['気圧',Math.round(P)+' hPa（'+(P/33.8639).toFixed(2)+' inHg）'],['空気の濃さ',Math.round(rho*100)+'%'],['密度高度','約'+n0(Math.round(DA/100)*100)+' ft']])}
+['r-alt2','r-dt'].forEach(i=>$(i).addEventListener('input',fAtm));
+
+/* 2-2 METAR */
+const MEX=[['冬の晴れ','METAR RJTT 150300Z 34012KT 9999 FEW030 09/M02 Q1021 NOSIG RMK 1CU030 A3015'],
+['春の快晴','METAR RJTT 150000Z 32005KT CAVOK 14/03 Q1018 NOSIG RMK A3006'],
+['南の強風','METAR RJTT 150300Z 19022G34KT 9999 FEW020 BKN040 18/13 Q1003 NOSIG RMK 1CU020 6SC040 A2962'],
+['雨と低い雲','METAR RJTT 150300Z 05010KT 4000 -RA BR FEW005 BKN010 OVC020 12/11 Q1009 RMK 1ST005 5ST010 8SC020 A2980'],
+['夏の雷雨','METAR RJTT 150700Z 22008KT 180V260 6000 TSRA FEW015 FEW025CB BKN030 27/23 Q1006 RMK 1CU015 1CB025 5CU030 A2971 MOD TS 10KM W MOV E']];
+const D16=['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'];
+const dname=d=>D16[Math.round(d/22.5)%16];
+const D8={N:'北',NE:'北東',E:'東',SE:'南東',S:'南',SW:'南西',W:'西',NW:'北西'};
+const CAM={FEW:['少しの雲','1〜2/8'],SCT:['散らばった雲','3〜4/8'],BKN:['切れ間のある雲','5〜7/8'],OVC:['空全体を覆う雲','8/8']};
+const CTY={CU:'積雲',ST:'層雲',SC:'層積雲',CB:'積乱雲',AC:'高積雲',AS:'高層雲',NS:'乱層雲',CI:'巻雲',TCU:'塔状積雲'};
+const WXP={RA:'雨',DZ:'霧雨',SN:'雪',BR:'もや（視程1,000〜5,000m）',FG:'霧（視程1,000m未満）',HZ:'煙霧'};
+let mWind=null;
+function mDec(toks){let rmk=false,ceil=false;mWind=null;return toks.map((t,j)=>{let m;
+if(t==='METAR')return '定時の気象通報（METAR）';
+if(t==='RMK'){rmk=true;return 'ここから国内記事（日本向けの追加の情報）'}
+if(!rmk){
+if(j===1&&/^[A-Z]{4}$/.test(t))return t==='RJTT'?'地点：東京国際空港（羽田）。世界共通の4文字の空港コード':'地点の空港コード';
+if((m=t.match(/^(\d\d)(\d\d)(\d\d)Z$/))){const d=+m[1],hh=+m[2]+9;return `時刻：${d}日 ${m[2]}:${m[3]}（UTC）＝日本時間 ${hh>=24?d+1:d}日 ${String(hh%24).padStart(2,'0')}:${m[3]}`}
+if(t==='00000KT'){mWind=[0,0];return '風：無風'}
+if((m=t.match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT$/))){const sp=+m[2];if(m[1]!=='VRB')mWind=[+m[1],sp];return `風：${m[1]==='VRB'?'風向が定まらない':m[1]+'°（'+dname(+m[1])+'）から'}、${sp}kt${m[3]?'。最大瞬間'+(+m[3])+'kt（突風）':''}`}
+if((m=t.match(/^(\d{3})V(\d{3})$/)))return `風向が${m[1]}°から${m[2]}°の間で変わっている`;
+if(t==='CAVOK')return '視程10km以上で、5,000ft（またはその空港で決められた高さ）より下に雲がなく、積乱雲や雷雨などの天気もない（Ceiling And Visibility OK）';
+if(/^\d{4}$/.test(t))return t==='9999'?'視程：10km以上':`視程：${n0(+t)}m（${+t/1000}km）`;
+if((m=t.match(/^(-|\+)?(TS|SH)?(RA|DZ|SN|BR|FG|HZ)$/))){const pr=/RA|DZ|SN/.test(m[3]);return '天気：'+(m[2]==='TS'?'雷電を伴う':m[2]==='SH'?'にわか（しゅう雨性）の':'')+(pr?(m[1]==='-'?'弱い':m[1]==='+'?'強い':'並の'):'')+WXP[m[3]]+'（'+t+'）'}
+if((m=t.match(/^(FEW|SCT|BKN|OVC)(\d{3})(CB|TCU)?$/))){const c=CAM[m[1]],h=+m[2]*100;let s=`雲：${c[0]}（雲量${c[1]}）、雲底${n0(h)}ft${m[3]?'。'+CTY[m[3]]+'がある':''}`;if(/BKN|OVC/.test(m[1])&&!ceil){ceil=true;s+='。これがシーリング'}return s}
+if((m=t.match(/^(M?)(\d\d)\/(M?)(\d\d)$/))){const a=(m[1]?-1:1)*+m[2],b=(m[3]?-1:1)*+m[4];return `気温${a}°C、露点${b}°C`+(a-b<=2?'。差が小さいので、霧や低い雲ができやすい':'')}
+if((m=t.match(/^Q(\d{4})$/)))return `QNH（高度計に合わせる気圧）：${+m[1]}hPa`;
+if(t==='NOSIG')return 'この先2時間、大きな変化はない見込み（No Significant change）';}
+else{
+if((m=t.match(/^(\d)([A-Z]{2,3})(\d{3})$/)))return `雲量${m[1]}/8の${CTY[m[2]]||m[2]}、雲底${n0(+m[3]*100)}ft`;
+if((m=t.match(/^A(\d{4})$/)))return `QNHをinHgで表したもの：${(+m[1]/100).toFixed(2)}inHg（Qの値と同じ気圧）`;
+if((m=t.match(/^(FBL|MOD|SEV) TS (\d+)KM ([NSEW]{1,2}) MOV ([NSEW]{1,2})$/)))return `${{FBL:'弱い',MOD:'並の強さの',SEV:'強い'}[m[1]]}雷電が${D8[m[3]]}${m[2]}kmにあり、${D8[m[4]]}へ移動中`;}
+return ''})}
+function fMetar(i){const t=MEX[i][1].replace(/((?:FBL|MOD|SEV) TS \d+KM [NSEW]{1,2} MOV [NSEW]{1,2})/,s=>s.replace(/ /g,'_')).split(' ').map(s=>s.replace(/_/g,' ')),d=mDec(t);
+$('mt-raw').innerHTML=t.map((s,j)=>`<button type="button" class="mtk" data-i="${j}">${s}</button>`).join(' ');
+$('mt-tb').innerHTML=t.map((s,j)=>`<tr data-i="${j}"><th scope="row" lang="en">${s}</th><td>${d[j]}</td></tr>`).join('');
+document.querySelectorAll('#mt-ex button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('mt-wind').disabled=!mWind}
+$('mt-ex').innerHTML=MEX.map((e,i)=>`<button type="button" data-i="${i}">${e[0]}</button>`).join('');
+$('mt-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fMetar(+b.dataset.i)});
+$('mt-raw').addEventListener('click',e=>{const b=e.target.closest('.mtk');if(!b)return;const i=b.dataset.i;
+document.querySelectorAll('#mt-raw .mtk').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#mt-tb tr').forEach(r=>r.classList.toggle('on',r.dataset.i===i))});
+$('mt-wind').onclick=()=>{if(!mWind)return;$('r-wd').value=Math.round(mWind[0]/10)*10%360;$('r-ws').value=Math.min(35,mWind[1]);fWind();$('b-wind').scrollIntoView({block:'start'})};
+
+/* 2-3 風と滑走路 */
+function fWind(){const d=+$('r-wd').value,s=+$('r-ws').value,cx=200,cy=150,P=(b,r)=>[cx+Math.sin(b*R)*r,cy-Math.cos(b*R)*r];
+$('o-wd').textContent=String(d===0?360:d).padStart(3,'0')+'°（'+dname(d)+'から）';$('o-ws').textContent=s?s+' kt':'無風';
+let o=`<rect width="400" height="300" rx="10" fill="#4f6b3f"/><circle cx="${cx}" cy="${cy}" r="122" fill="none" stroke="#fff" stroke-opacity=".5"/>`;
+for(let a=0;a<360;a+=10){const[x1,y1]=P(a,122),[x2,y2]=P(a,a%90?116:110);o+=`<line x1="${fx(x1)}" y1="${fx(y1)}" x2="${fx(x2)}" y2="${fx(y2)}" stroke="#fff" stroke-opacity=".6"/>`}
+[['北',0],['東',90],['南',180],['西',270]].forEach(([t,a])=>{const[x,y]=P(a,136);o+=btx(x,y+5,t,'#fff','middle',13)});
+o+=`<g transform="translate(${cx} ${cy}) rotate(157)"><rect x="-12" y="-100" width="24" height="200" fill="#3a3d42" stroke="#d9dde2"/><line x1="0" y1="-88" x2="0" y2="88" stroke="#fff" stroke-width="1.5" stroke-dasharray="8 7"/></g>`;
+let[x,y]=P(337,112);o+=btx(x,y+5,'16L','#fff','middle',13);[x,y]=P(157,112);o+=btx(x,y+5,'34R','#fff','middle',13);
+if(s){const[a1,b1]=P(d,150),[a2,b2]=P(d,40);o+=arw(a1,b1,a2,b2,'#64b5ff',6);const[tx2,ty2]=P(d,95);o+=btx(tx2+(Math.sin(d*R)>0?14:-14),ty2,s+'kt','#cfe6ff',Math.sin(d*R)>0?'start':'end',13)}
+$('fg-wind').innerHTML=o;
+const row=(n,h)=>{const rel=((d-h+540)%360)-180,hw=s*Math.cos(rel*R),xw=s*Math.sin(rel*R);return{n,h,hw,xw,html:`<tr><th scope="row">${n}（${h}°向き）</th><td>${Math.abs(hw)<.5?'なし':(hw>0?'向かい風 ':'追い風 ')+Math.round(Math.abs(hw))+' kt'}</td><td>${Math.abs(xw)<.5?'なし':Math.round(Math.abs(xw))+' kt（'+(xw>0?'右':'左')+'から）'}</td></tr>`}};
+const a=row('16L',157),b=row('34R',337);$('wd-tb').innerHTML=a.html+b.html;
+let t=!s?'無風なので、どちらの向きでも使える。':Math.abs(a.hw)<.5?'風が真横から吹いている。どちらの向きでも横風になる。':`向かい風になる${a.hw>0?'16L':'34R'}の向きが向いている。`;
+if(Math.abs(a.xw)>=15)t+='横風が15kt以上で、172Sの最大実証横風速度を超えている。練習中のパイロットなら、飛ぶのを見合わせることが多い強さだ。';
+bOut('fo-wind',t)}
+['r-wd','r-ws'].forEach(i=>$(i).addEventListener('input',fWind));
+
+/* 2-4 雲と視程 */
+const SLOT=[3,6,0,5,1,7,2,4];
+function fCloud(){const ok=+$('r-ok').value,hb=+$('r-cb').value,vis=+$('r-vis').value;
+const am=ok===0?null:ok<=2?'FEW':ok<=4?'SCT':ok<=7?'BKN':'OVC';
+$('o-ok').textContent=ok+'/8'+(am?'（'+am+'）':'（雲なし）');$('o-cb').textContent=n0(hb)+' ft';$('o-vis').textContent=vis>=10000?'10km以上':vis>=1000?(vis/1000).toFixed(1)+' km':vis+' m';
+const yb=190-(hb-500)/4500*150;let o=`<defs><linearGradient id="bsk6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c0"/><stop offset="1" stop-color="#bcd6ee"/></linearGradient></defs><rect width="400" height="250" rx="10" fill="url(#bsk6)"/>`;
+o+=`<path d="M0,206 L50,188 L95,200 L150,182 L210,198 L265,180 L330,197 L400,186 L400,212 L0,212Z" fill="#6f7f8e"/><rect x="0" y="206" width="400" height="44" fill="#56704a"/><path d="M180,250 L220,250 L206,208 L194,208Z" fill="#3a3d42"/><line x1="200" y1="248" x2="200" y2="210" stroke="#fff" stroke-dasharray="4 4"/>`;
+for(let i=0;i<ok;i++){const sx=SLOT[i]*50+25;o+=`<g fill="#fff" fill-opacity=".95"><ellipse cx="${sx}" cy="${fx(yb)}" rx="34" ry="12"/><circle cx="${sx-12}" cy="${fx(yb-8)}" r="12"/><circle cx="${sx+6}" cy="${fx(yb-12)}" r="15"/><circle cx="${sx+20}" cy="${fx(yb-5)}" r="10"/></g>`}
+const hz=vis>=10000?0:Math.max(0,Math.min(.92,.92*(1-Math.log(vis/200)/Math.log(50))**.6));o+=`<rect width="400" height="250" rx="10" fill="#e6eaee" fill-opacity="${fx(hz)}"/>`;
+if(ok)o+=`<line x1="6" y1="${fx(yb+12)}" x2="40" y2="${fx(yb+12)}" stroke="#163453" stroke-width="2"/>`+btx(8,yb+28,'雲底 '+n0(hb)+'ft','#163453','start',12);
+$('fg-cloud').innerHTML=o;
+const vc=vis>=10000?'9999':vis>5000?String(Math.floor(vis/1000)*1000):String(vis).padStart(4,'0'),ph=vis<1000?'FG':vis<=5000?'BR':'';
+const code=[vc,ph,am?am+String(Math.round(hb/100)).padStart(3,'0'):''].filter(Boolean).join(' ');
+$('rd-cloud').innerHTML=rdl([['雲量',ok+'/8'+(am?'：'+am+'（'+CAM[am][0]+'）':'：雲なし')],['シーリング',am==='BKN'||am==='OVC'?'あり：'+n0(hb)+'ft':'なし'],['視程',vis>=10000?'10km以上':n0(vis)+'m'+(ph?'（'+(ph==='FG'?'霧':'もや')+'）':'')],['METARでは',`<span lang="en" class="mono">${code}</span>`]])}
+['r-ok','r-cb','r-vis'].forEach(i=>$(i).addEventListener('input',fCloud));
+
+/* 章・リンク・原典 */
+const BSEC={forces:{a:['F:takeoff.6','F:turn.0','F:landing.2'],s:[['P5','5-1','飛行機にはたらく力'],['P5','5-23','上昇中の力'],['P5','5-24','降下中の力']]},
+aoa:{a:['L:asi','S:vspeed','F:takeoff.4'],s:[['P4','4-6','翼型'],['P5','5-3','揚力'],['P5','5-25','失速']]},
+axes:{a:['F:takeoff.4','F:turn.3'],s:[['P5','5-12','機体の3つの軸'],['P6','6-2','主操縦装置']]},
+turn:{a:['F:turn.3','L:tc','L:ai'],s:[['P5','5-22','旋回中の力'],['P5','5-34','急旋回の荷重倍数と失速速度']]},
+atm:{a:['L:alt','F:takeoff.6'],s:[['P4','4-3','気圧と標準大気'],['P4','4-4','密度高度']]},
+metar:{a:['L:alt','B:b-wind'],s:[['P13','13-6','METAR'],['J1','2','視程の観測と通報'],['J1','4','雲の観測と通報']]},
+wind:{a:['F:takeoff.0','F:landing.0'],s:[['P12','12-7','風と気流'],['FW','','最大実証横風速度は制限ではない']]},
+cloud:{a:['B:b-metar'],s:[['P12','12-13','気温と露点'],['P12','12-15','雲'],['P12','12-17','シーリングと視程'],['J1','4','雲の観測と通報']]}};
+function bCh(n){if(!$('bch'+n)||$('btoc').querySelector(`[data-ch="${n}"]`).disabled)return;B.ch=n;
+document.querySelectorAll('.bchap').forEach(e=>e.hidden=e.id!=='bch'+n);
+document.querySelectorAll('#btoc [data-ch]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.ch===n));
+if(gl==='basic'){try{history.replaceState(null,'','#basic-'+n)}catch(e){}}}
+$('btoc').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b&&!b.disabled){bCh(+b.dataset.ch);$('basic').scrollIntoView({block:'start'})}});
+document.querySelectorAll('#basic .btxt').forEach(e=>gMark(e));
+document.querySelectorAll('.bmeta').forEach(e=>{const m=BSEC[e.dataset.sec];e.innerHTML=`<p class="gl">アプリで見る：${m.a.map(appL).join(' ')}</p><p class="srch">原典</p>${srcH(m.s)}`});
+fForces();fAoa();fAxes();fTurn();fAtm();fMetar(0);fWind();fCloud();
+$('t-basic').onclick=()=>setPage('basic');
+
 
 /* 起動 */
 document.body.dataset.mode='learn';
 ORDER.forEach(id=>{pv(id).innerHTML=INS[id].d(S)});
 function route(sc){const k=location.hash.slice(1);
+if(/^basic(-\d)?$/.test(k)||/^b-[a-z]+$/.test(k)){const el=k.startsWith('b-')?document.getElementById(k):null,cp=el&&el.closest('.bchap');if(k.startsWith('b-')&&!cp){}else{setPage('basic');const m=k.match(/^basic-(\d)$/);if(m)bCh(+m[1]);if(cp){bCh(+cp.dataset.ch);el.scrollIntoView({block:'start'})}else $('basic').scrollIntoView({block:'start'});return}}
 if(k==='gloss'||/^gc?-/.test(k)){setGloss(true);const el=k==='gloss'?$('gloss'):document.getElementById(k);if(el){el.scrollIntoView({block:'start'});if(k.startsWith('g-')){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2500)}}return}
 const fm=k.match(/^fly-(\w+)(?:\.(\d+))?$/);
 if(fm&&SC[fm[1]]){setMode('fly',fm[1]);if(fm[2]!=null){const j=Math.min(+fm[2],SC[fm[1]].steps.length-1);if(F.fm==='try')tGo(j);else fJump(j)}if(sc)$('panel-area').scrollIntoView({behavior:RM?'auto':'smooth'})}
