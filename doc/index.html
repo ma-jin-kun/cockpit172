@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>使い方 | セスナ172 コックピット教室</title>
+<meta name="description" content="セスナ172 コックピット教室の画面の見方と操作のしかた">
+<style>
+:root{--hline:light-dark(#d6dbe1,#3d4349);--hcard:light-dark(#f3f5f8,#2b2f35);--hink:light-dark(#1d2329,#e9edf1);--hmute:light-dark(#5b6570,#a9b2bb);--hacc:light-dark(#1764c0,#8cc8ff)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:light-dark(#fff,#1b1e22);color:var(--hink);font-size:16px}
+.in{max-width:1020px;margin:0 auto;padding:0 20px}
+a{color:var(--hacc)}
+.dh{background:light-dark(#eef3f9,#22272d);border-bottom:1px solid var(--hline);padding:18px 0 14px}
+.dh .dk{margin:0;font-size:14px}.dh .dk a{text-decoration:none;font-weight:700}
+.dh h1{font-size:clamp(28px,4vw,40px);margin:4px 0 6px}
+.dh .lead{max-width:46em;line-height:1.8;margin:0 0 10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:var(--hacc);color:light-dark(#fff,#111);font-weight:700;text-decoration:none}
+main{padding:6px 0 30px}
+footer{border-top:1px solid var(--hline);padding:14px 20px 30px;color:var(--hmute);font-size:14px}
+.hp{max-width:980px}
+.hp h3.hh{font-size:clamp(22px,2.6vw,28px);margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--hline)}
+.hp h4{font-size:18px;margin:26px 0 6px}
+.hp p,.hp li,.hp dd{line-height:1.8}
+.hp .htoc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;padding:0;list-style:none}
+.hp .htoc a{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid var(--hline);background:var(--hcard);color:var(--hink);text-decoration:none;font-weight:700;font-size:15px}
+.hp .htoc a:hover{border-color:var(--hacc)}
+.hp dl.htabs{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:8px 0}
+.hp dl.htabs dt{font-weight:700}.hp dl.htabs dd{margin:0}
+@media(max-width:560px){.hp dl.htabs{grid-template-columns:1fr}.hp dl.htabs dd{margin:0 0 8px}}
+.hshot{margin:14px 0 6px}
+.hsw{position:relative;display:block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--hline);background:#202428}
+.hsw img{display:block;width:100%;height:auto}
+.hcn{position:absolute;transform:translate(-50%,-50%);width:var(--hb);height:var(--hb);border-radius:50%;background:#e8453c;color:#fff;font-weight:700;font-size:calc(var(--hb)*.56);line-height:var(--hb);text-align:center;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.55);font-family:system-ui,sans-serif}
+.hp{--hb:clamp(18px,2.4vw,26px)}
+.hshot figcaption{font-size:14px;color:var(--hmute);margin-top:6px}
+.hcl{list-style:none;counter-reset:hc;padding:0;margin:8px 0 14px}
+.hcl li{counter-increment:hc;position:relative;padding-left:36px;margin:8px 0}
+.hcl li::before{content:counter(hc);position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:#e8453c;color:#fff;font:700 13px/24px system-ui,sans-serif;text-align:center}
+.hcl li b{margin-right:.6em}
+.hp ol.hsteps{padding-left:1.6em}.hp ol.hsteps li{margin:4px 0}
+.hp ul.hlist{padding-left:1.3em}.hp ul.hlist li{margin:5px 0}
+.hkeys{border-collapse:collapse;margin:8px 0 6px;min-width:min(100%,560px)}
+.hkeys th,.hkeys td{border:1px solid var(--hline);padding:8px 12px;text-align:left;vertical-align:top}
+.hkeys th{background:var(--hcard)}
+.hkeys td:first-child{white-space:nowrap;font-weight:700;font-family:system-ui,sans-serif}
+.hgo{display:inline-block;margin:4px 0 10px;padding:9px 16px;border-radius:10px;border:1px solid var(--hacc);background:transparent;color:var(--hacc);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.hgo:hover{background:var(--hacc);color:#111}
+
+@media print{
+:root{color-scheme:light}
+.btn,.hgo,.htoc{display:none!important}
+.hshot,.hcl li,.hkeys{break-inside:avoid}
+h3.hh{break-before:page;border-top:0}
+body{font-size:12pt}
+}
+</style>
+</head>
+<body>
+<header class="dh"><div class="in">
+<p class="dk"><a href="../">セスナ172 コックピット教室</a></p>
+<h1>使い方</h1>
+<p class="lead">アプリの画面の見方と、操作のしかたをまとめました。画面写真の番号と、その下の説明の番号が対応しています。画面写真はパソコンの横長の画面で撮ったものです。スマホでは並び方が変わりますが、使い方は同じです。</p>
+<p><a class="btn" href="../">アプリを開く</a></p>
+<nav aria-label="目次" class="hp" style="max-width:none"><ul class="htoc"><li><a href="#h-tabs">1 画面の見方とタブ</a></li><li><a href="#h-fly">2 飛行の場面の画面</a></li><li><a href="#h-ctl">3 操縦装置とキーボード</a></li><li><a href="#h-try">4 「自分でやってみる」の進め方とコツ</a></li></ul></nav>
+</div></header>
+<main class="in hp">
+<h3 class="hh" id="h-tabs">1 画面の見方とタブ</h3>
+<p>画面の上のタブで、5つの画面を切り替えます。</p>
+<dl class="htabs"><dt>計器を1つずつ学ぶ</dt><dd>計器盤の計器を1つ選び、針を動かしながら読み方としくみを学びます。</dd><dt>飛行の場面</dt><dd>離陸・上昇、水平飛行・旋回、着陸の3つの場面を、お手本の再生で見たり、自分で操縦したりします。</dd><dt>基礎知識</dt><dd>飛行機が飛ぶしくみや大気と気象を、動かせる図で学びます。</dd><dt>用語集</dt><dd>アプリに出てくる航空用語を、英語・読み方・意味でまとめています。</dd><dt>使い方</dt><dd>このページです。</dd></dl>
+<p>本文の中で点線の下線が付いた言葉は、タップ（クリック）すると用語の説明が出ます。</p>
+<h4>1-1 計器を1つずつ学ぶ</h4>
+<figure class="hshot"><div class="hsw"><img src="img/learn.webp" width="1280" height="800" alt="「計器を1つずつ学ぶ」の画面の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:3.83%;top:11.76%" aria-hidden="true">1</span><span class="hcn" style="left:6.09%;top:19.13%" aria-hidden="true">2</span><span class="hcn" style="left:66.25%;top:31.47%" aria-hidden="true">3</span><span class="hcn" style="left:59.14%;top:77.94%" aria-hidden="true">4</span><span class="hcn" style="left:3.83%;top:92.07%" aria-hidden="true">5</span><span class="hcn" style="left:3.83%;top:98.25%" aria-hidden="true">6</span></div><figcaption>「計器を1つずつ学ぶ」の画面</figcaption></figure><ol class="hcl" aria-label="「計器を1つずつ学ぶ」の画面の各部"><li><b>タブ</b>画面を切り替えます。</li><li><b>計器盤</b>計器をタップすると、その計器が選ばれて青い枠が付き、解説が右側（スマホでは下）に出ます。灰色の計器（VOR・ADF）は置き場所だけを示していて、このアプリでは扱いません。</li><li><b>拡大表示</b>選んだ計器を大きく表示します。</li><li><b>スライダー</b>値を変えると針が動きます。その下に、今の値の読み方と範囲が出ます。解説はさらに下へ続きます。</li><li><b>系統で見る</b>ピトー静圧系・真空系・電気・エンジンのどれにつながる計器かを、色分けして示します。</li><li><b>スキャンを再生</b>計器を見回す順番（スキャン）を再生します。「最初の状態に戻す」で表示を元に戻します。</li></ol>
+<p><a class="hgo" href="../#asi">「計器を1つずつ学ぶ」を開く</a></p>
+<h4>1-2 基礎知識</h4>
+<figure class="hshot"><div class="hsw"><img src="img/basic.webp" width="1280" height="800" alt="「基礎知識」の画面の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:3.83%;top:19.3%" aria-hidden="true">1</span><span class="hcn" style="left:22.5%;top:51.23%" aria-hidden="true">2</span><span class="hcn" style="left:95.23%;top:41.95%" aria-hidden="true">3</span><span class="hcn" style="left:92.97%;top:47.2%" aria-hidden="true">4</span><span class="hcn" style="left:3.83%;top:88.9%" aria-hidden="true">5</span></div><figcaption>「基礎知識」の画面</figcaption></figure><ol class="hcl" aria-label="「基礎知識」の画面の各部"><li><b>章</b>章を切り替えます（第3章・第4章は準備中）。</li><li><b>点線の言葉</b>タップすると用語の説明が出ます。</li><li><b>図のボタン</b>条件を切り替えると、図が変わります。スライダーの付いた図もあります。</li><li><b>図</b>力の大きさや空気の流れなどを、図で示します。</li><li><b>アプリで見る</b>その内容が出てくる飛行の場面や計器へ移ります。その下の「原典を見る」は、FAA（アメリカ連邦航空局）の資料を開きます。</li></ol>
+<p><a class="hgo" href="../#basic-1">「基礎知識」を開く</a></p>
+<h4>1-3 用語集</h4>
+<figure class="hshot"><div class="hsw"><img src="img/gloss.webp" width="1280" height="800" alt="「用語集」の画面の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:3.83%;top:26.18%" aria-hidden="true">1</span><span class="hcn" style="left:3.83%;top:32.93%" aria-hidden="true">2</span><span class="hcn" style="left:25.89%;top:47.43%" aria-hidden="true">3</span><span class="hcn" style="left:22.03%;top:64.6%" aria-hidden="true">4</span><span class="hcn" style="left:4.92%;top:69.11%" aria-hidden="true">5</span></div><figcaption>「用語集」の画面</figcaption></figure><ol class="hcl" aria-label="「用語集」の画面の各部"><li><b>用語をさがす</b>日本語・英語・読み方（ひらがな）でさがせます。</li><li><b>分類</b>押すと、その分類の用語へ移ります。</li><li><b>発音</b>英語の発音を聞けます。端末の読み上げ機能を使うので、声は端末によって違います。</li><li><b>アプリで見る</b>その用語が出てくる画面へ移ります。</li><li><b>原典</b>FAAが無料で公開している英語のハンドブック（PDF）の該当ページを開きます。iPadなどでは指定のページが開かないことがあるので、そのときは表示されているページ番号を目安にしてください。</li></ol>
+<p><a class="hgo" href="../#gloss">「用語集」を開く</a></p>
+<h3 class="hh" id="h-fly">2 飛行の場面の画面</h3>
+<p>「飛行の場面」では、羽田空港の滑走路16Lを使った3つの場面を、手順ごとに学びます。「見る（再生）」はお手本の再生、「自分でやってみる」は自分での操縦です。</p>
+<p>パソコンやタブレットの横向きの画面では、計器・指示・操縦装置が1つの画面に収まる「操縦席」の表示になり、ページの見出しは隠れます。スマホなどの小さい画面では、計器・指示・操縦装置が縦に並び、スクロールして使います。</p>
+<figure class="hshot"><div class="hsw"><img src="img/view.webp" width="1280" height="800" alt="「飛行の場面」の画面（見る（再生））の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:2.58%;top:7.88%" aria-hidden="true">1</span><span class="hcn" style="left:16.64%;top:7.88%" aria-hidden="true">2</span><span class="hcn" style="left:39.04%;top:7.88%" aria-hidden="true">3</span><span class="hcn" style="left:92.97%;top:3.62%" aria-hidden="true">4</span><span class="hcn" style="left:28.94%;top:9.57%" aria-hidden="true">5</span><span class="hcn" style="left:63.75%;top:12.19%" aria-hidden="true">6</span><span class="hcn" style="left:96.72%;top:10.38%" aria-hidden="true">7</span><span class="hcn" style="left:63.75%;top:18.91%" aria-hidden="true">8</span><span class="hcn" style="left:63.75%;top:23.37%" aria-hidden="true">9</span><span class="hcn" style="left:63.75%;top:27.56%" aria-hidden="true">10</span><span class="hcn" style="left:1.88%;top:71.85%" aria-hidden="true">11</span></div><figcaption>「飛行の場面」の画面（見る（再生））</figcaption></figure><ol class="hcl" aria-label="「飛行の場面」の画面（見る（再生））の各部"><li><b>☰メニュー</b>ほかのタブや、ページ内の項目（172Sの速度、計器のつながり、計器の見回し方など）へ移ります。</li><li><b>場面</b>離陸・上昇／水平飛行・旋回／着陸を選びます。</li><li><b>見る・やってみる</b>「見る（再生）」と「自分でやってみる」を切り替えます。</li><li><b>全画面</b>ブラウザーの枠を隠して、画面を広く使います。対応している端末だけに表示されます。</li><li><b>計器盤</b>今の状態を示します。黄色い枠は、その手順で注目する計器です。</li><li><b>手順の操作</b>最初の手順へ・前の手順へ・再生（一時停止）・次の手順へ。</li><li><b>速さ</b>再生の速さを「実際の速さ」「2倍」「4倍」から選びます。経過時間も表示されます。</li><li><b>今の状態</b>高度（地面からの高さ）・速度・機首の角度を数字で示します。</li><li><b>指示欄のタブ</b>「指示」は手順の説明、「3面図」は機体を上・横・後ろから見た図（舵の動きと機首の角度・傾き）、「手順一覧」はすべての手順の一覧です。一覧の手順を押すと、その手順へ移ります。</li><li><b>手順の説明</b>手順の名前と説明、注目する計器、管制との無線（英文と日本語訳）が出ます。スピーカーのボタンで英文を読み上げます。</li><li><b>操縦装置</b>再生中は、お手本の操作に合わせて動きます。</li></ol>
+<p><a class="hgo" href="../#fly-takeoff">「飛行の場面」を開く</a></p>
+<h3 class="hh" id="h-ctl">3 操縦装置とキーボード</h3>
+<p>操縦装置は「自分でやってみる」のときに動かせます。マウスやタッチでドラッグするか、キーボードを使います。</p>
+<h4>3-1 操縦輪</h4>
+<figure class="hshot" style="max-width:567px"><div class="hsw"><img src="img/yoke.webp" width="405" height="229" alt="操縦輪の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:5.43%;top:8.73%" aria-hidden="true">1</span><span class="hcn" style="left:33.21%;top:49.37%" aria-hidden="true">2</span><span class="hcn" style="left:12.4%;top:58.84%" aria-hidden="true">3</span><span class="hcn" style="left:84.44%;top:10.47%" aria-hidden="true">4</span><span class="hcn" style="left:51.36%;top:25.76%" aria-hidden="true">5</span><span class="hcn" style="left:51.36%;top:39.31%" aria-hidden="true">6</span><span class="hcn" style="left:51.36%;top:67.49%" aria-hidden="true">7</span></div><figcaption>操縦輪</figcaption></figure><ol class="hcl" aria-label="操縦輪の各部"><li><b>パッド</b>四角の中のつまみの位置が、操縦輪の位置です。上へ動かすと「押す」（機首が下がる）、下へ動かすと「引く」（機首が上がる）、左右に動かすと「回す」（機体が傾く）です。</li><li><b>つまみ</b>つまみをつかんで動かすと、指の動きの半分だけ動きます。細かく合わせたいときに使います。つまみ以外の所を触ると、つまみがそこへ移ります。</li><li><b>黄色の帯</b>目標になる操縦輪の位置の目安です。前後の帯と左右の帯が重なる所が目標です。</li><li><b>⚙（手を離したとき）</b>手を離したときの操縦輪の動きを選びます（下の図）。</li><li><b>今の位置</b>操縦輪をどちらへどれだけ動かしているかを示します。</li><li><b>手の力</b>トリムが合っていない分、操縦輪を引いたり押したりし続ける力です。トリムを合わせると「要らない」になります。</li><li><b>中立に戻す</b>操縦輪を真ん中に戻します。</li></ol>
+<figure class="hshot" style="max-width:567px"><div class="hsw"><img src="img/yokeset.webp" width="405" height="229" alt="⚙を押したところ（「戻る」を選んだとき）の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:59.38%;top:35.51%" aria-hidden="true">1</span><span class="hcn" style="left:94.81%;top:35.51%" aria-hidden="true">2</span><span class="hcn" style="left:6.35%;top:43.83%" aria-hidden="true">3</span><span class="hcn" style="left:96.54%;top:61.26%" aria-hidden="true">4</span></div><figcaption>⚙を押したところ（「戻る」を選んだとき）</figcaption></figure><ol class="hcl" aria-label="⚙を押したところ（「戻る」を選んだとき）の各部"><li><b>そのまま残る</b>手を離しても、操縦輪はその位置に残ります。最初はこちらです。</li><li><b>戻る（実機に近い）</b>手を離すと、前後はトリムで決まる位置へ、左右は真ん中へ戻ります。選んだ方は次に開いたときも残ります。</li><li><b>トリムの位置</b>「戻る」のとき、手を離した操縦輪が戻る位置を青い点線で示します。</li><li><b>実機では？</b>実機の操縦輪が、手を離したときにどう動くかの説明です。</li></ol>
+<h4>3-2 そのほかの操縦装置</h4>
+<figure class="hshot"><div class="hsw"><img src="img/ctls.webp" width="1260" height="229" alt="操縦装置の段の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:1.11%;top:6.11%" aria-hidden="true">1</span><span class="hcn" style="left:48.65%;top:6.11%" aria-hidden="true">2</span><span class="hcn" style="left:48.65%;top:58.29%" aria-hidden="true">3</span><span class="hcn" style="left:73.77%;top:6.11%" aria-hidden="true">4</span><span class="hcn" style="left:73.77%;top:58.29%" aria-hidden="true">5</span><span class="hcn" style="left:98.89%;top:6.11%" aria-hidden="true">6</span><span class="hcn" style="left:98.89%;top:58.29%" aria-hidden="true">7</span></div><figcaption>操縦装置の段</figcaption></figure><ol class="hcl" aria-label="操縦装置の段の各部"><li><b>操縦輪</b>上の3-1を見てください。</li><li><b>ラダーペダル</b>つまみを左右にドラッグすると、左右のペダルを踏みます。空中では旋回計のボール（横滑り）を真ん中に保つのに使い、地上では向きを変えます。</li><li><b>ブレーキ</b>押すたびに「踏む」と「離す」が切り替わります。</li><li><b>スロットル</b>エンジンの出力です。右へ動かすと開き（全開）、左へ動かすと絞ります（アイドル）。</li><li><b>ミクスチャー</b>燃料の濃さです。右端が最も濃く（RICH）、左へ動かすと薄くなり、左端ではエンジンが止まります。</li><li><b>フラップ</b>0°〜30°を10°ずつ下げます。</li><li><b>トリム</b>右へ動かすと機首上げ側です。手を離したときの操縦輪の位置が変わり、「手の力」が減ります。</li></ol>
+<h4>3-3 キーボード操作</h4>
+<p>パソコンでは、キーボードでも操縦装置を動かせます（「自分でやってみる」のときだけ）。1回押すごとに少しずつ動きます。</p>
+<table class="hkeys"><thead><tr><th scope="col">キー</th><th scope="col">操作</th></tr></thead><tbody><tr><td>↓ ／ ↑</td><td>操縦輪を引く（機首上げ）／押す（機首下げ）</td></tr><tr><td>← ／ →</td><td>操縦輪を左／右に回す</td></tr><tr><td>Z ／ X</td><td>左／右のラダーを踏む</td></tr><tr><td>W ／ S</td><td>スロットルを開ける／絞る</td></tr><tr><td>M ／ N</td><td>ミクスチャーを濃く／薄くする</td></tr><tr><td>T ／ G</td><td>トリムを機首上げ側／機首下げ側へ</td></tr><tr><td>F ／ R</td><td>フラップを下げる／上げる（10°ずつ）</td></tr><tr><td>B</td><td>ブレーキを踏む／離す（押すたびに切り替え）</td></tr></tbody></table>
+<h3 class="hh" id="h-try">4 「自分でやってみる」の進め方とコツ</h3>
+<h4>進め方</h4>
+<ol class="hsteps"><li>場面を選び、「自分でやってみる」を押します。</li><li>指示を読み、黄色い枠の計器を見ます。</li><li>操縦装置を動かして、条件をすべて目標の範囲に入れます。黄色の帯が目安です。</li><li>すべての条件をしばらく保つと「OK！」になり、お手本の結果が再生されます。</li><li>「できました」と出たら、「次へ」で次の手順へ進みます。</li></ol>
+<p>無線を聞いたり計器の変化を見たりするだけの手順は、そのまま「次へ」で進めます。「次へ」は、その手順ができてから押せます。先の手順を試したいときは、指示欄の「手順一覧」から選んでください。</p>
+<figure class="hshot"><div class="hsw"><img src="img/try.webp" width="1280" height="800" alt="「自分でやってみる」の画面の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:43.65%;top:7.88%" aria-hidden="true">1</span><span class="hcn" style="left:84.69%;top:26.92%" aria-hidden="true">2</span><span class="hcn" style="left:64.69%;top:31.3%" aria-hidden="true">3</span><span class="hcn" style="left:64.69%;top:45.65%" aria-hidden="true">4</span><span class="hcn" style="left:64.69%;top:52.27%" aria-hidden="true">5</span><span class="hcn" style="left:79.22%;top:57.38%" aria-hidden="true">6</span><span class="hcn" style="left:63.75%;top:10.44%" aria-hidden="true">7</span><span class="hcn" style="left:60.19%;top:73.99%" aria-hidden="true">8</span><span class="hcn" style="left:5.02%;top:84.86%" aria-hidden="true">9</span></div><figcaption>「自分でやってみる」の画面</figcaption></figure><ol class="hcl" aria-label="「自分でやってみる」の画面の各部"><li><b>自分でやってみる</b>このボタンで「自分でやってみる」になります。</li><li><b>やさしい・ふつう</b>「やさしい」は目標の範囲が広く、保つ時間も短めです。「ふつう」は実際の目安に近い範囲です。</li><li><b>指示</b>この手順でやることです。</li><li><b>条件と今の値</b>条件ごとの目標と今の値です。範囲に入ると緑色になり、✓が付きます。</li><li><b>ヒント</b>どの操縦装置をどちらへ動かせばよいかを示します。</li><li><b>この手順をやり直す</b>その手順の最初の状態に戻します。失敗したときもここからやり直します。</li><li><b>手順の移動</b>前の手順へ戻ったり、できた手順の次へ進んだりします。</li><li><b>黄色の帯（レバー）</b>その条件に合うレバーの位置の目安です。</li><li><b>黄色の帯（操縦輪）</b>その条件に合う操縦輪の位置の目安です。</li></ol>
+<p><a class="hgo" href="../#try-takeoff">「自分でやってみる」を開く（離陸・上昇）</a></p>
+<h4>うまくいかないとき</h4>
+<ul class="hlist"><li>速度が上がりすぎた、強く接地した、などのときは失敗のメッセージが出ます。「この手順をやり直す」で最初からやり直せます。</li><li>「やさしい」にすると、目標の範囲が広がります。</li><li>黄色の帯は、今の状態から計算した目安です。状態が変わると帯も動くので、帯の中に入れたら少し待って計器を確かめてください。</li></ul>
+<h4>コツ</h4>
+<ul class="hlist"><li>操縦輪は少しずつ動かし、数秒待って計器の変化を見ます。飛行機はすぐには落ち着かず、速度が変わるまで数秒から十数秒かかります。</li><li>機首の角度は姿勢指示器にすぐ表れます。昇降計の針は約3秒遅れて動くので、昇降計だけを見て操縦輪を動かしすぎないようにします。</li><li>目安として、操縦輪の前後で速度を、スロットルで上昇・降下の量を合わせます。</li><li>上昇中のように操縦輪を引き続ける場面では、トリムを回して「手の力」を「要らない」にします。</li><li>スロットルを開けると機首が左へ偏り、旋回計のボールが右へずれます。右のラダーを踏んで、ボールを真ん中に戻します。</li><li>旋回中は機首が下がりやすいので、操縦輪を少しだけ引いて高度を保ちます。</li><li>⚙で「戻る（実機に近い）」を選ぶと、手を離した操縦輪がトリムの位置へ戻ります。トリムの効き方を確かめる練習になります。</li></ul>
+</main>
+<footer class="in">セスナ172 コックピット教室 ／ <a href="../">アプリを開く</a></footer>
+</body>
+</html>
